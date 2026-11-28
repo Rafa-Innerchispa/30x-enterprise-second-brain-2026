@@ -1,0 +1,26 @@
+[
+  {
+    "incident_id": "INC-20261014-01",
+    "timestamp": "2026-10-14T03:15:00Z",
+    "severity": "P0",
+    "client": "Grand Hotel Guayaquil",
+    "system": "Core Backbone Network & Guest WiFi",
+    "symptoms": "Caída completa de WiFi en torres norte y sur tras corte de energía local.",
+    "root_cause": "La UPS del rack 3 agotó baterías tras 45 minutos de apagón. Al restaurar suministro eléctrico, el switch troncal MikroTik levantó con bucle Spanning Tree porque un access point en recepción tenía doble uplink conectado accidentalmente.",
+    "resolution_applied": "Ingeniero Senior aisló interfaz ether6 en MikroTik, reconfiguró RSTP y restauró troncal en 12 minutos. Se documentó cambio de puerto en rack.",
+    "engineer": "Rafael Lopez / Lead DevOps",
+    "lessons_learned": "Habilitar BPDU Guard en todos los puertos de acceso hacia puntos de acceso de invitados para prevenir bucles involuntarios."
+  },
+  {
+    "incident_id": "INC-20261102-04",
+    "timestamp": "2026-11-02T19:40:00Z",
+    "severity": "P1",
+    "client": "Distribuidora Médica del Pacífico",
+    "system": "Servidor de Facturación Contífico & Enlace VPN",
+    "symptoms": "Las facturas electrónicas tardaban más de 90 segundos en timbrar; VPN con sucursal secundaria intermitente.",
+    "root_cause": "Saturación del canal WAN primario por sincronización no programada de backups locales hacia el storage de nube en horas pico.",
+    "resolution_applied": "Se reconfiguró la cola de calidad de servicio (QoS) asignando prioridad estricta al tráfico HTTPS hacia la API de Contífico y limitando backups a un máximo de 5 Mbps durante horario diurno.",
+    "engineer": "Equipo NOC N2",
+    "lessons_learned": "Implementar schedule estricto para jobs de réplica de datos de 22:00 a 06:00."
+  }
+]

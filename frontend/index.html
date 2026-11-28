@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enterprise Second Brain — InnerChispa AI Labs</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: { 500: '#0284C7', 600: '#0369A1', 400: '#38BDF8' },
+            accent: { 400: '#10B981', 500: '#059669' }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased selection:bg-brand-500 selection:text-white">
+
+  <!-- Header -->
+  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-50 px-6 py-4 flex flex-wrap justify-between items-center gap-4">
+    <div class="flex items-center space-x-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-accent-400 flex items-center justify-center text-white shadow-lg shadow-brand-500/20">
+        <i class="fa-solid fa-network-wired text-xl"></i>
+      </div>
+      <div>
+        <h1 class="text-lg font-bold tracking-tight bg-gradient-to-r from-white via-slate-200 to-brand-400 bg-clip-text text-transparent">
+          Enterprise Second Brain (Mycelium)
+        </h1>
+        <p class="text-xs text-slate-400">Hackathon 30X Makers · InnerChispa AI Labs</p>
+      </div>
+    </div>
+
+    <!-- Badges -->
+    <div class="flex items-center space-x-3 text-xs">
+      <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        AMD ROCm Qwen 30B Local
+      </span>
+      <span class="px-2.5 py-1 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/30 font-semibold uppercase tracking-wider">
+        <i class="fa-solid fa-cube text-[10px] mr-1"></i> PROTOTYPE_INDEPENDENT
+      </span>
+      <span class="px-2.5 py-1 rounded-full bg-purple-500/10 text-purple-300 border border-purple-500/30">
+        <i class="fa-solid fa-quote-left text-[10px] mr-1"></i> Grounded Citations
+      </span>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="border-b border-slate-800 bg-slate-900/40 px-6">
+    <div class="max-w-7xl mx-auto flex space-x-6 text-xs font-medium">
+      <button onclick="switchTab('tab-diagnostics')" id="nav-diagnostics" class="py-3 border-b-2 border-brand-500 text-white flex items-center gap-2">
+        <i class="fa-solid fa-stethoscope text-brand-400"></i> Caso A: Diagnóstico Técnico
+      </button>
+      <button onclick="switchTab('tab-onboarding')" id="nav-onboarding" class="py-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2">
+        <i class="fa-solid fa-user-graduate text-accent-400"></i> Caso B: Onboarding & Validación
+      </button>
+      <button onclick="switchTab('tab-handoff')" id="nav-handoff" class="py-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2">
+        <i class="fa-solid fa-clock-rotate-left text-amber-400"></i> Caso C: Relevo Operacional
+      </button>
+      <button onclick="switchTab('tab-search')" id="nav-search" class="py-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2">
+        <i class="fa-solid fa-magnifying-glass text-indigo-400"></i> Explorador del Cerebro
+      </button>
+      <button onclick="switchTab('tab-audit')" id="nav-audit" class="py-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2">
+        <i class="fa-solid fa-shield-halved text-emerald-400"></i> Auditoría SHA-256
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="max-w-7xl mx-auto px-6 py-8">
+
+    <!-- TAB 1: DIAGNOSTICS (CASE A) -->
+    <div id="tab-diagnostics" class="space-y-6">
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6">
+        <h2 class="text-base font-bold text-white mb-2 flex items-center gap-2">
+          <i class="fa-solid fa-wrench text-brand-400"></i> Motor de Diagnóstico Guiado con Citación de SOPs
+        </h2>
+        <p class="text-xs text-slate-400 mb-6">
+          Ingresa los síntomas observados en un cliente. El sistema recuperará los SOPs de fabricantes (Cisco Meraki, MikroTik), verificará SLAs y generará los pasos de resolución citando hashes exactos.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1">Cliente</label>
+            <input id="diag-client" type="text" value="Grand Hotel Guayaquil"
+              class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-500">
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs font-medium text-slate-400 mb-1">Síntomas / Incidente</label>
+            <input id="diag-symptoms" type="text" value="Agotamiento de pool DHCP en VLAN 10 y estaciones no reciben IP"
+              class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-500">
+          </div>
+        </div>
+
+        <div class="flex justify-between items-center pt-2">
+          <div class="flex gap-2">
+            <button onclick="setSampleDiag('Agotamiento de pool DHCP en VLAN 10 y estaciones con IP 169.254.x.x')" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 rounded-lg">
+              Ejemplo: Meraki DHCP
+            </button>
+            <button onclick="setSampleDiag('Bucle de capa 2 en MikroTik con CPU al 100% y tormenta broadcast')" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 rounded-lg">
+              Ejemplo: MikroTik STP
+            </button>
+          </div>
+          <button onclick="runDiagnosis()" id="btn-diag"
+            class="px-5 py-2.5 bg-brand-600 hover:bg-brand-500 text-white font-semibold text-xs rounded-xl shadow-lg shadow-brand-500/20 transition flex items-center gap-2">
+            <i class="fa-solid fa-play"></i> Diagnosticar con Evidencias
+          </button>
+        </div>
+      </div>
+
+      <!-- Diagnosis Results -->
+      <div id="diag-results-container" class="hidden space-y-4">
+        <!-- Dynamically filled -->
+      </div>
+    </div>
+
+    <!-- TAB 2: ONBOARDING (CASE B) -->
+    <div id="tab-onboarding" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left: Curriculum Progress -->
+        <div class="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl p-6 space-y-4">
+          <div class="flex justify-between items-center">
+            <div>
+              <h2 class="text-base font-bold text-white">Curriculum de Onboarding</h2>
+              <p class="text-xs text-slate-400">Técnico: <span class="text-white font-mono">TECH-042 (Nuevo Ingreso)</span></p>
+            </div>
+            <span id="onboarding-pct" class="text-xl font-bold text-accent-400 font-mono">44.4%</span>
+          </div>
+          <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+            <div id="onboarding-bar" class="bg-gradient-to-r from-brand-500 to-accent-400 h-full rounded-full" style="width: 44.4%"></div>
+          </div>
+          <div id="curriculum-modules" class="space-y-3 pt-2 text-xs">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Right: Interactive Knowledge Validation -->
+        <div class="lg:col-span-7 bg-slate-900/90 border border-slate-800 rounded-2xl p-6 space-y-4">
+          <h2 class="text-base font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-graduation-cap text-accent-400"></i> Examen de Comprensión con Validación de Citaciones
+          </h2>
+          <p class="text-xs text-slate-400">
+            El modelo Qwen 30B evalúa la respuesta del técnico contra los SOPs oficiales, detecta errores y cita las directrices no cumplidas.
+          </p>
+
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Pregunta Técnica</label>
+            <input id="quiz-question" type="text"
+              value="¿Cuál es el procedimiento si el pool DHCP de una VLAN en Meraki MX se agota al 90%?"
+              class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-500">
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Respuesta del Técnico</label>
+            <textarea id="quiz-answer" rows="3"
+              class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-brand-500"
+              placeholder="Escribe la respuesta...">Reducir el tiempo de concesión de 1 día a 4 horas y expandir la máscara de subred de /24 a /23 para liberar 510 IPs utilizables.</textarea>
+          </div>
+
+          <div class="flex justify-end">
+            <button onclick="validateKnowledge()" id="btn-validate"
+              class="px-5 py-2.5 bg-accent-600 hover:bg-accent-500 text-white font-semibold text-xs rounded-xl shadow-lg shadow-accent-500/20 transition flex items-center gap-2">
+              <i class="fa-solid fa-check-double"></i> Evaluar contra SOPs
+            </button>
+          </div>
+
+          <div id="quiz-result-container" class="hidden p-4 rounded-xl border border-slate-800 bg-slate-950/80 text-xs space-y-2">
+            <!-- Results injected here -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB 3: OPERATIONAL HANDOFF (CASE C) -->
+    <div id="tab-handoff" class="hidden space-y-6">
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6">
+        <div class="flex justify-between items-center mb-4">
+          <div>
+            <h2 class="text-base font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-handshake text-amber-400"></i> Relevo de Turno con Memoria Histórica de Incidentes
+            </h2>
+            <p class="text-xs text-slate-400 mt-0.5">
+              Genera la directiva de entrega de guardia NOC consolidando incidentes activos, advertencias preventivas y decisiones de ingenieros senior.
+            </p>
+          </div>
+          <button onclick="generateShiftHandoff()" id="btn-handoff"
+            class="px-4 py-2 bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold rounded-xl shadow-lg shadow-amber-500/20 transition">
+            <i class="fa-solid fa-file-signature mr-1"></i> Sellar Relevo con Hash
+          </button>
+        </div>
+
+        <div id="handoff-content" class="space-y-4">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: KNOWLEDGE SEARCH & MYCELIUM GRAPH -->
+    <div id="tab-search" class="hidden space-y-6">
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6">
+        <h2 class="text-base font-bold text-white mb-2">Explorador de Documentos y Grafo Mycelium</h2>
+        <div class="flex gap-2">
+          <input id="search-input" type="text" placeholder="Buscar por palabra clave, código SOP o síntomas..."
+            class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-brand-500"
+            onkeydown="if(event.key==='Enter') executeSearch()">
+          <button onclick="executeSearch()" class="px-5 py-2.5 bg-brand-600 hover:bg-brand-500 text-white text-xs rounded-xl font-medium transition">
+            <i class="fa-solid fa-magnifying-glass"></i> Buscar
+          </button>
+        </div>
+        <div id="search-results-container" class="mt-6 space-y-3">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: AUDIT LEDGER -->
+    <div id="tab-audit" class="hidden space-y-6">
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6">
+        <div class="flex justify-between items-center mb-4">
+          <div>
+            <h2 class="text-base font-bold text-white">Cadena Criptográfica de Auditoría (SHA-256)</h2>
+            <p class="text-xs text-slate-400">Cada diagnóstico, evaluación de examen y relevo de turno sellado matemáticamente.</p>
+          </div>
+          <button onclick="loadAuditTrail()" class="text-xs text-slate-400 hover:text-white transition">
+            <i class="fa-solid fa-arrows-rotate"></i> Actualizar
+          </button>
+        </div>
+        <div id="audit-blocks-list" class="space-y-2 font-mono text-[11px] p-3 bg-slate-950/70 rounded-xl border border-slate-800 max-h-96 overflow-y-auto">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    function switchTab(tabId) {
+      ['tab-diagnostics', 'tab-onboarding', 'tab-handoff', 'tab-search', 'tab-audit'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      ['nav-diagnostics', 'nav-onboarding', 'nav-handoff', 'nav-search', 'nav-audit'].forEach(id => {
+        const el = document.getElementById(id);
+        el.className = 'py-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2';
+      });
+
+      document.getElementById(tabId).classList.remove('hidden');
+      const navKey = 'nav-' + tabId.replace('tab-', '');
+      document.getElementById(navKey).className = 'py-3 border-b-2 border-brand-500 text-white flex items-center gap-2';
+
+      if (tabId === 'tab-onboarding') loadOnboarding();
+      if (tabId === 'tab-handoff') loadHandoffs();
+      if (tabId === 'tab-audit') loadAuditTrail();
+      if (tabId === 'tab-search') executeSearch();
+    }
+
+    function setSampleDiag(val) {
+      document.getElementById('diag-symptoms').value = val;
+    }
+
+    async function runDiagnosis() {
+      const btn = document.getElementById('btn-diag');
+      btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Razonando en Qwen 30B...';
+      btn.disabled = true;
+
+      const client = document.getElementById('diag-client').value;
+      const symptoms = document.getElementById('diag-symptoms').value;
+
+      try {
+        const res = await fetch('/api/diagnose', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ client, symptoms })
+        });
+        const d = await res.json();
+
+        const container = document.getElementById('diag-results-container');
+        container.classList.remove('hidden');
+        container.innerHTML = `
+          <div class="bg-slate-900/90 border border-brand-500/40 rounded-2xl p-6 space-y-4">
+            <div class="flex justify-between items-start gap-4">
+              <div>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold ${
+                  d.severity === 'P0' ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30' : 'bg-amber-500/20 text-amber-300'
+                }">${d.severity}</span>
+                <span class="text-xs font-mono text-slate-400 ml-2">${d.diagnosis_id}</span>
+                <h3 class="text-base font-bold text-white mt-1">Diagnóstico Fundamentado para ${d.client}</h3>
+              </div>
+              <div class="text-right">
+                <span class="text-xs font-mono text-accent-400 font-semibold">${(d.confidence_score * 100).toFixed(0)}% Confianza</span>
+                <div class="text-[10px] text-slate-400">Basado en SOPs citados</div>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Pasos de Resolución Inmediata:</h4>
+              <ul class="space-y-1.5 text-xs text-slate-200">
+                ${d.recommended_actions.map(a => `<li class="flex items-start gap-2"><i class="fa-solid fa-angle-right text-brand-400 mt-0.5"></i> ${a}</li>`).join('')}
+              </ul>
+            </div>
+
+            <div class="pt-3 border-t border-slate-800">
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
+                <i class="fa-solid fa-quote-left text-brand-400"></i> Evidencias y Citaciones Exactas (Grounding):
+              </h4>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                ${d.citations.map(c => `
+                  <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-[11px] space-y-1">
+                    <div class="flex justify-between text-slate-400 font-mono text-[10px]">
+                      <span class="text-brand-300 truncate">${c.doc_id}</span>
+                      <span class="text-emerald-400">${c.chunk_hash.slice(0, 10)}...</span>
+                    </div>
+                    <div class="font-medium text-slate-200">${c.section}</div>
+                    <div class="text-slate-400 italic">"${c.quote}"</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      } catch (err) {
+        console.error('Diagnosis error:', err);
+      } finally {
+        btn.innerHTML = '<i class="fa-solid fa-play"></i> Diagnosticar con Evidencias';
+        btn.disabled = false;
+      }
+    }
+
+    async function loadOnboarding() {
+      try {
+        const res = await fetch('/api/onboarding/TECH-042');
+        const data = await res.json();
+        
+        document.getElementById('onboarding-pct').innerText = `${data.progress_percentage}%`;
+        document.getElementById('onboarding-bar').style.width = `${data.progress_percentage}%`;
+
+        const container = document.getElementById('curriculum-modules');
+        container.innerHTML = '';
+        data.modules.forEach(m => {
+          container.innerHTML += `
+            <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="font-semibold text-slate-200">${m.title}</span>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded ${
+                  m.status === 'COMPLETED' ? 'bg-emerald-500/20 text-emerald-300' :
+                  m.status === 'IN_PROGRESS' ? 'bg-brand-500/20 text-brand-300' : 'bg-slate-800 text-slate-400'
+                }">${m.status}</span>
+              </div>
+              <ul class="space-y-1 text-slate-400 text-[11px]">
+                ${m.tasks.map(t => `
+                  <li class="flex items-center gap-1.5">
+                    <i class="fa-solid ${t.done ? 'fa-square-check text-emerald-400' : 'fa-square text-slate-600'}"></i>
+                    <span class="${t.done ? 'line-through text-slate-500' : ''}">${t.desc}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          `;
+        });
+      } catch (err) {
+        console.error('Error loading onboarding:', err);
+      }
+    }
+
+    async function validateKnowledge() {
+      const btn = document.getElementById('btn-validate');
+      btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Evaluando...';
+      btn.disabled = true;
+
+      const question = document.getElementById('quiz-question').value;
+      const technician_answer = document.getElementById('quiz-answer').value;
+
+      try {
+        const res = await fetch('/api/onboarding/validate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ employee_id: 'TECH-042', question, technician_answer })
+        });
+        const d = await res.json();
+
+        const box = document.getElementById('quiz-result-container');
+        box.classList.remove('hidden');
+        box.innerHTML = `
+          <div class="flex justify-between items-center mb-1">
+            <span class="font-bold text-xs uppercase ${d.passed ? 'text-emerald-400' : 'text-amber-400'}">
+              <i class="fa-solid ${d.passed ? 'fa-check-circle' : 'fa-triangle-exclamation'} mr-1"></i>
+              ${d.passed ? 'Resultado: APROBADO' : 'Resultado: REQUIERE REPASO'}
+            </span>
+            <span class="font-mono text-[10px] text-slate-400">${d.source_model}</span>
+          </div>
+          <div class="text-slate-300 whitespace-pre-line">${d.evaluation_report}</div>
+        `;
+      } catch (err) {
+        console.error('Error validating knowledge:', err);
+      } finally {
+        btn.innerHTML = '<i class="fa-solid fa-check-double"></i> Evaluar contra SOPs';
+        btn.disabled = false;
+      }
+    }
+
+    async function loadHandoffs() {
+      try {
+        const res = await fetch('/api/handoff/history');
+        const history = await res.json();
+        const container = document.getElementById('handoff-content');
+
+        if (history.length === 0) {
+          container.innerHTML = '<div class="p-6 text-center text-slate-500 text-xs">No hay relevos registrados. Presiona "Sellar Relevo con Hash".</div>';
+          return;
+        }
+
+        container.innerHTML = '';
+        history.slice(-3).reverse().forEach(h => {
+          container.innerHTML += `
+            <div class="p-4 bg-slate-950 rounded-xl border border-slate-800 space-y-3 text-xs">
+              <div class="flex justify-between items-start">
+                <div>
+                  <span class="font-bold text-white">${h.handoff_id}</span>
+                  <p class="text-slate-400 text-[11px]">De: ${h.shift_lead} &rarr; A: ${h.target_shift}</p>
+                </div>
+                <div class="font-mono text-[10px] text-emerald-400">Hash: ${h.audit_hash.slice(0, 16)}...</div>
+              </div>
+              <div>
+                <h4 class="text-amber-400 font-semibold text-[11px]">Advertencias Críticas:</h4>
+                <ul class="list-disc list-inside text-slate-300 text-[11px]">
+                  ${h.critical_warnings.map(w => `<li>${w}</li>`).join('')}
+                </ul>
+              </div>
+            </div>
+          `;
+        });
+      } catch (err) {
+        console.error('Error loading handoffs:', err);
+      }
+    }
+
+    async function generateShiftHandoff() {
+      try {
+        const res = await fetch('/api/handoff/generate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({}) });
+        await res.json();
+        loadHandoffs();
+      } catch (err) {
+        console.error('Error generating handoff:', err);
+      }
+    }
+
+    async function executeSearch() {
+      const q = document.getElementById('search-input').value.trim() || 'Meraki DHCP pool';
+      try {
+        const res = await fetch('/api/knowledge/search', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query: q, top_k: 4 })
+        });
+        const data = await res.json();
+        const container = document.getElementById('search-results-container');
+        container.innerHTML = '';
+
+        data.results.forEach(r => {
+          container.innerHTML += `
+            <div class="p-4 bg-slate-950 rounded-xl border border-slate-800 text-xs space-y-1.5">
+              <div class="flex justify-between font-mono text-[10px] text-slate-400">
+                <span class="text-brand-300 font-semibold">${r.chunk.doc_id} &bull; ${r.chunk.section}</span>
+                <span class="text-emerald-400">${r.chunk.chunk_hash.slice(0, 12)}...</span>
+              </div>
+              <h3 class="text-white font-bold">${r.chunk.title}</h3>
+              <p class="text-slate-300">${r.chunk.content.slice(0, 220)}...</p>
+            </div>
+          `;
+        });
+      } catch (err) {
+        console.error('Search error:', err);
+      }
+    }
+
+    async function loadAuditTrail() {
+      try {
+        const res = await fetch('/api/audit-trail');
+        const data = await res.json();
+        const container = document.getElementById('audit-blocks-list');
+        container.innerHTML = '';
+
+        data.blocks.slice(-8).reverse().forEach(b => {
+          container.innerHTML += `
+            <div class="p-2 border-b border-slate-800/80 flex flex-col gap-0.5">
+              <div class="flex justify-between text-slate-400 text-[10px]">
+                <span class="text-brand-400 font-semibold">Bloque #${b.index} [${b.event_type}]</span>
+                <span>${b.timestamp.split('T')[1].slice(0, 8)} UTC</span>
+              </div>
+              <div class="text-slate-300 truncate">Actor: <span class="text-white">${b.actor}</span></div>
+              <div class="text-emerald-400/90 truncate text-[10px]">Hash: ${b.hash}</div>
+            </div>
+          `;
+        });
+      } catch (err) {
+        console.error('Audit error:', err);
+      }
+    }
+
+    // Load initial
+    switchTab('tab-diagnostics');
+  </script>
+</body>
+</html>
