@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.class
+*.so
+.Python
+env/
+venv/
+.venv*/
+
+# Testing & Linting
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment and Secrets
+.env
+.env.*
+*.pem
+*.key
+credentials*
+secret*
+
+# Local Runtime & DBs
+*.log
+*.sqlite3
+ledger_storage/
+tmp/
+*.tmp
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
