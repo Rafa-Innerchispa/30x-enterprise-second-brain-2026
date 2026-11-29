@@ -13,7 +13,7 @@
 
 **Enterprise Second Brain** transforma la base de conocimiento operacional, los manuales de procedimientos (SOPs), las guías de infraestructura y los registros históricos de incidentes de un Managed Service Provider (MSP) en un cerebro empresarial activo, verificado y contextual.
 
-Diseñado bajo la estética de herramientas empresariales de alto rendimiento (Linear / Notion / Vercel en Dark Mode `#0B0B16`), el sistema erradica las alucinaciones de la IA corporativa mediante dos garantías fundamentales:
+Diseñado bajo la estética de herramientas empresariales de alto rendimiento (Linear / Notion / Vercel en Dark Mode `#0B0B16`), el sistema mitiga activamente las alucinaciones de la IA corporativa mediante dos garantías de alta fidelidad:
 1. **Citaciones Basadas en Evidencias (Grounded Citations):** Cada respuesta, diagnóstico o recomendación técnica va obligatoriamente acompañada de su cita textual exacta (`quote`) y el hash SHA-256 de 64 caracteres del fragmento canónico fuente.
 2. **Rechazo Seguro por Insuficiencia:** Si la información solicitada no se encuentra explícitamente en el corpus corporativo validado, el modelo responde unívocamente indicando información insuficiente en lugar de inventar configuraciones de red o comandos de soporte.
 
@@ -36,7 +36,7 @@ Reduce el tiempo de integración de nuevos ingenieros de soporte de semanas a d�
 Resuelve la fuga de contexto entre turnos de guardia 24/7:
 - Agrega tickets resueltos, incidentes abiertos y notas de guardia.
 - Redacta el informe de relevo estructurado (*Incidentes Abiertos*, *Acciones Pendientes*, *Sistemas en Monitoreo Reforzado*).
-- Registra el relevo en el **Audit Ledger SHA-256**, garantizando trazabilidad total e inmutabilidad legal.
+- Registra el relevo en el **Audit Ledger SHA-256**, garantizando trazabilidad total e integridad verificable mediante SHA-256.
 
 ---
 
@@ -141,11 +141,11 @@ Ran 7 tests in 13.741s — OK (All tests passed)
 >
 > *Presentamos Enterprise Second Brain, desarrollado por InnerChispa AI Labs para el Hackathon 30X Makers.*
 >
-> *No es simplemente otro chat corporativo: es un motor de gestión del conocimiento de grado de misión crítica. Cuando ocurre un incidente de red, nuestro motor diagnostica la falla en segundos citando textualmente el manual oficial con un hash criptográfico SHA-256 que garantiza cero alucinaciones. Si el sistema no sabe la respuesta, lo declara con total transparencia en vez de arriesgar la infraestructura del cliente.*
+> *No es simplemente otro chat corporativo: es un motor de gestión del conocimiento de grado de misión crítica. Cuando ocurre un incidente de red, nuestro motor diagnostica la falla en segundos citando textualmente el manual oficial con un hash criptográfico SHA-256 que permite verificar la fuente con total fidelidad. Si el sistema no sabe la respuesta, lo declara con total transparencia en vez de arriesgar la infraestructura del cliente.*
 >
 > *Además, resuelve la rotación de personal mediante una academia interactiva que evalúa automáticamente a los nuevos técnicos contra los manuales oficiales, y genera relevos de turno auditables entre guardias de soporte.*
 >
-> *Todo se ejecuta de forma 100% soberana y privada en nuestro servidor AMD local con Qwen 30B, integrado a través de una arquitectura desacoplada lista para conectarse a Mycelium y al bus operacional de InnerOS. Conocimiento verificado, sin alucinaciones y con total soberanía corporativa."*
+> *Todo se ejecuta de forma 100% soberana y privada en nuestro servidor AMD local con Qwen 30B, integrado a través de una arquitectura desacoplada lista para conectarse a Mycelium y al bus operacional de InnerOS. Conocimiento verificado con citas textuales rigurosas y total soberanía corporativa."*
 
 ---
 

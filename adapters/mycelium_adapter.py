@@ -4,12 +4,15 @@ Complies with Hackathon 30X Guidelines:
 - Operates strictly in PROTOTYPE_INDEPENDENT mode until official challenge
   access and API credentials for Mycelium are certified.
 - Exposes standardized knowledge graph export with semantic entity relationships.
-- Incorporates Cognee memory persistent sessions and recall interface.
+- Incorporates Cognee memory persistent sessions and recall interface with disk persistence.
 """
 
 from __future__ import annotations
 from typing import Any, Dict, List, Optional
 from datetime import datetime, timezone
+from pathlib import Path
+import json
+import os
 import uuid
 
 
@@ -17,7 +20,7 @@ class MyceliumAdapter:
     def __init__(self, mode: str = "PROTOTYPE_INDEPENDENT"):
         self.mode = mode
         self.status = "PROTOTYPE_INDEPENDENT"
-        self.version = "2.0.0-hackathon30x"
+        self.version = "2.1.0-hackathon30x"
         self.synced_tenants: List[str] = ["innerchispa-msp-internal", "client-demo-tenant"]
 
     def get_status(self) -> Dict[str, Any]:
@@ -86,10 +89,20 @@ class MyceliumAdapter:
 
 
 class CogneeMemoryAdapter:
-    """Persistent hierarchical memory adapter inspired by Cognee."""
+    """Persistent hierarchical memory adapter inspired by Cognee with disk persistence."""
 
-    def __init__(self):
-        self._session_memories: List[Dict[str, Any]] = [
+    def __init__(self, storage_path: Optional[str] = None):
+        self.storage_path = storage_path
+        self._session_memories: List[Dict[str, Any]] = []
+        if self.storage_path and os.path.exists(self.storage_path):
+            self._load_from_disk()
+        else:
+            self._init_defaults()
+            if self.storage_path:
+                self._save_to_disk()
+
+    def _init_defaults(self) -> None:
+        self._session_memories = [
             {
                 "memory_id": "MEM-001",
                 "timestamp": "2026-11-28T22:30:00Z",
@@ -106,6 +119,30 @@ class CogneeMemoryAdapter:
             }
         ]
 
+    def _save_to_disk(self) -> None:
+        if not self.storage_path:
+            return
+        p = Path(self.storage_path)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        temp_file = p.with_suffix(".tmp")
+        temp_file.write_text(json.dumps(self._session_memories, indent=2), encoding="utf-8")
+        temp_file.replace(p)
+
+    def _load_from_disk(self) -> None:
+        if not self.storage_path or not os.path.exists(self.storage_path):
+            return
+        try:
+            with open(self.storage_path, "r", encoding="utf-8") as f:
+                loaded = json.load(f)
+            if isinstance(loaded, list) and len(loaded) > 0:
+                self._session_memories = loaded
+            else:
+                self._init_defaults()
+                self._save_to_disk()
+        except Exception:
+            self._init_defaults()
+            self._save_to_disk()
+
     def store_memory(self, category: str, content: str, importance: float = 0.8) -> Dict[str, Any]:
         mem = {
             "memory_id": f"MEM-{len(self._session_memories)+1:03d}",
@@ -115,6 +152,7 @@ class CogneeMemoryAdapter:
             "importance": importance
         }
         self._session_memories.append(mem)
+        self._save_to_disk()
         return mem
 
     def list_memories(self) -> List[Dict[str, Any]]:

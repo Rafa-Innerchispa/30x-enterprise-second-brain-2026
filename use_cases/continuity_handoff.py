@@ -1,11 +1,14 @@
 """Use Case C: Operational Continuity & Incident Handoff.
 
 Recalls historical senior engineer decisions, extracts operational context,
-and synthesizes structured shift handoffs stamped with SHA-256 hashes.
+and synthesizes structured shift handoffs stamped with SHA-256 hashes with disk persistence.
 """
 
 from __future__ import annotations
 from typing import Any, Dict, List, Optional
+from pathlib import Path
+import json
+import os
 import uuid
 
 from core.models import OperationalHandoff, Citation
@@ -19,12 +22,50 @@ class OperationalContinuityEngine:
         self,
         search_engine: GroundedSearchEngine,
         qwen_adapter: QwenBrainAdapter,
-        audit_ledger: AuditLedger
+        audit_ledger: AuditLedger,
+        storage_path: Optional[str] = None
     ):
         self.search = search_engine
         self.qwen = qwen_adapter
         self.ledger = audit_ledger
+        self.storage_path = storage_path
         self._handoff_history: List[OperationalHandoff] = []
+        if self.storage_path and os.path.exists(self.storage_path):
+            self._load_from_disk()
+
+    def _save_to_disk(self) -> None:
+        if not self.storage_path:
+            return
+        p = Path(self.storage_path)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        data = [h.to_dict() for h in self._handoff_history]
+        temp_file = p.with_suffix(".tmp")
+        temp_file.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        temp_file.replace(p)
+
+    def _load_from_disk(self) -> None:
+        if not self.storage_path or not os.path.exists(self.storage_path):
+            return
+        try:
+            with open(self.storage_path, "r", encoding="utf-8") as f:
+                loaded = json.load(f)
+            self._handoff_history = []
+            for h_dict in loaded:
+                self._handoff_history.append(
+                    OperationalHandoff(
+                        handoff_id=h_dict.get("handoff_id", f"HND-{uuid.uuid4().hex[:8].upper()}"),
+                        shift_lead=h_dict.get("shift_lead", "Rafael Lopez"),
+                        target_shift=h_dict.get("target_shift", "Turno Noche NOC"),
+                        active_incidents=h_dict.get("active_incidents", []),
+                        resolved_incidents=h_dict.get("resolved_incidents", []),
+                        pending_tasks=h_dict.get("pending_tasks", []),
+                        critical_warnings=h_dict.get("critical_warnings", []),
+                        audit_hash=h_dict.get("audit_hash", ""),
+                        created_at=h_dict.get("created_at", "")
+                    )
+                )
+        except Exception:
+            pass
 
     def recall_historical_decisions(self, query: str) -> List[Dict[str, Any]]:
         """Recalls historical senior engineer decisions matching incident patterns."""
@@ -120,9 +161,13 @@ class OperationalContinuityEngine:
             }
         )
         handoff.audit_hash = event["hash"]
-        self._handoff_history.append(handoff)
+        self._handoff_history.insert(0, handoff)
+        self._save_to_disk()
 
         return handoff
 
     def get_handoff_history(self) -> List[Dict[str, Any]]:
+        return [h.to_dict() for h in self._handoff_history]
+
+    def list_handoffs(self) -> List[Dict[str, Any]]:
         return [h.to_dict() for h in self._handoff_history]

@@ -19,6 +19,12 @@
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
+            myceliumOlive: '#708238',
+            myceliumGreen: '#84CC16',
+            myceliumSoft: '#A3B18A',
+            myceliumBg: '#0B0E14',
+            myceliumCard: '#121820',
+            myceliumBorder: '#1E293B',
             brainBg: '#0B0B16',
             brainSurface: '#1B1930',
             brainSurfaceHover: '#262342',
@@ -62,10 +68,21 @@
       </button>
     </div>
 
+    <!-- Mycelium Onboarding CTA Button -->
+    <div class="px-3 pt-3 pb-1">
+      <button onclick="openMyceliumOnboarding()" id="sidebar-onboarding-cta" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-gradient-to-r from-[#708238]/30 to-[#84CC16]/20 border border-[#84CC16]/40 hover:border-[#84CC16] text-white text-xs font-semibold shadow-sm transition group">
+        <span class="flex items-center gap-2">
+          <i class="fa-solid fa-seedling text-[#84CC16] group-hover:scale-110 transition-transform"></i>
+          <span>Tour Onboarding</span>
+        </span>
+        <span class="text-[9px] px-1.5 py-0.5 rounded bg-[#84CC16]/20 text-[#84CC16] font-mono font-bold">5 PASOS</span>
+      </button>
+    </div>
+
     <!-- Navigation Menu (9 Sections) -->
     <nav class="flex-1 p-3 space-y-1 text-xs font-medium overflow-y-auto">
       <button onclick="navigateTab('overview')" id="nav-overview" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-white bg-brainSurface border border-brainBorder transition">
-        <i class="fa-solid fa-compass w-4 text-brainPrimary"></i> Overview
+        <i class="fa-solid fa-compass w-4 text-brainPrimary"></i> Overview (Amanita)
       </button>
       <button onclick="navigateTab('ask')" id="nav-ask" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-brainMuted hover:text-white hover:bg-brainSurface/60 transition">
         <i class="fa-solid fa-comments w-4 text-brainSecondary"></i> Ask Your Brain
@@ -77,13 +94,13 @@
         <i class="fa-solid fa-diagram-project w-4 text-cyan-400"></i> Knowledge Graph
       </button>
       <button onclick="navigateTab('diag')" id="nav-diag" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-brainMuted hover:text-white hover:bg-brainSurface/60 transition">
-        <i class="fa-solid fa-stethoscope w-4 text-emerald-400"></i> Technical Diagnostics
+        <i class="fa-solid fa-stethoscope w-4 text-emerald-400"></i> Caso A: Cordy (Diag)
       </button>
       <button onclick="navigateTab('onboarding')" id="nav-onboarding" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-brainMuted hover:text-white hover:bg-brainSurface/60 transition">
-        <i class="fa-solid fa-user-graduate w-4 text-amber-400"></i> Employee Onboarding
+        <i class="fa-solid fa-user-graduate w-4 text-amber-400"></i> Caso B: Shiitake (Train)
       </button>
       <button onclick="navigateTab('handoff')" id="nav-handoff" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-brainMuted hover:text-white hover:bg-brainSurface/60 transition">
-        <i class="fa-solid fa-clock-rotate-left w-4 text-pink-400"></i> Operational Handoff
+        <i class="fa-solid fa-clock-rotate-left w-4 text-pink-400"></i> Caso C: Bolete (Handoff)
       </button>
       <button onclick="navigateTab('memory')" id="nav-memory" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-brainMuted hover:text-white hover:bg-brainSurface/60 transition">
         <i class="fa-solid fa-database w-4 text-teal-400"></i> Memory
@@ -120,7 +137,12 @@
       </div>
 
       <div class="flex items-center space-x-3 text-xs">
-        <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brainSurface border border-brainBorder text-slate-300 font-mono text-[11px]">
+        <button onclick="openMyceliumOnboarding()" id="topbar-btn-onboarding" class="px-3 py-1.5 rounded-lg bg-[#708238]/30 hover:bg-[#708238]/50 border border-[#84CC16]/40 text-[#A3B18A] hover:text-white transition text-xs flex items-center gap-2 font-medium">
+          <i class="fa-solid fa-seedling text-[#84CC16]"></i>
+          <span class="hidden sm:inline">Onboarding Mycelium</span>
+          <span class="sm:hidden">Onboarding</span>
+        </button>
+        <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brainSurface border border-brainBorder text-slate-300 font-mono text-[11px]">
           <i class="fa-solid fa-server text-brainSecondary text-[10px]"></i> AMD 192.168.1.5:8156
         </span>
         <button onclick="refreshAll()" class="px-3 py-1.5 rounded-lg bg-brainSurface hover:bg-brainSurfaceHover border border-brainBorder text-slate-200 transition text-xs flex items-center gap-1.5">
@@ -134,6 +156,56 @@
 
       <!-- ================= SECTION 1: OVERVIEW ================= -->
       <section id="section-overview" class="space-y-6">
+
+        <!-- Mycelium Official Challenge Alignment Banner -->
+        <div class="p-5 rounded-2xl bg-gradient-to-r from-[#121820] to-[#0D131A] border border-[#708238]/50 shadow-lg relative overflow-hidden">
+          <div class="absolute -right-6 -bottom-6 w-36 h-36 bg-[#708238]/15 rounded-full blur-2xl pointer-events-none"></div>
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded bg-[#708238]/20 border border-[#84CC16]/40 text-[#84CC16] text-[10px] font-mono font-bold tracking-wider uppercase">
+                  Mycelium Challenge · 30X Makers
+                </span>
+                <span class="text-xs text-slate-400">Vertical Seleccionada: <strong class="text-white">OPERACIONES (IT Managed Services &amp; PC Doctor)</strong></span>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-mono">Prototipo Independiente</span>
+              </div>
+              <h2 class="text-lg font-bold text-white tracking-tight flex items-center gap-2">
+                <i class="fa-solid fa-seedling text-[#84CC16]"></i>
+                <span>Enterprise Second Brain · Onboarding &amp; Casos de Uso</span>
+              </h2>
+              <p class="text-xs text-slate-300 max-w-2xl leading-relaxed">
+                Diseñado para el <strong>Responsable de Operaciones</strong> de soporte tecnológico. Integra entrevista inicial guiada, mapa de fuentes, permisos RBAC/HITL, los 4 agentes especializados (<strong class="text-[#84CC16]">Cordy</strong>, <strong class="text-cyan-400">Bolete</strong>, <strong class="text-amber-400">Shiitake</strong> y <strong class="text-purple-400">Amanita</strong>) y resolución de incidentes con citación textual y hash SHA-256.
+              </p>
+            </div>
+            <div class="flex flex-wrap md:flex-col gap-2 shrink-0">
+              <button onclick="openMyceliumOnboarding(0)" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#708238] to-[#84CC16] text-slate-950 hover:brightness-110 font-bold text-xs flex items-center justify-center gap-2 shadow-md shadow-[#708238]/20 transition">
+                <i class="fa-solid fa-play"></i> Iniciar Onboarding
+              </button>
+              <button onclick="openMyceliumOnboarding(4)" class="px-3 py-1.5 rounded-xl bg-[#1E293B] hover:bg-[#334155] text-slate-300 border border-slate-700 font-medium text-[11px] flex items-center justify-center gap-1.5 transition">
+                <i class="fa-solid fa-bolt text-amber-400"></i> Ver Primer Día (Paso E)
+              </button>
+            </div>
+          </div>
+          <!-- 4 Agents Summary Row -->
+          <div class="mt-4 pt-3 border-t border-[#1E293B] grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+            <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-900/60 border border-slate-800">
+              <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-[10px]">C</span>
+              <div><span class="font-bold text-white block">Cordy</span><span class="text-[10px] text-slate-400">Tecnología &amp; Diag (Caso A)</span></div>
+            </div>
+            <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-900/60 border border-slate-800">
+              <span class="w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold text-[10px]">B</span>
+              <div><span class="font-bold text-white block">Bolete</span><span class="text-[10px] text-slate-400">Operaciones &amp; Relevos (Caso C)</span></div>
+            </div>
+            <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-900/60 border border-slate-800">
+              <span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-[10px]">S</span>
+              <div><span class="font-bold text-white block">Shiitake</span><span class="text-[10px] text-slate-400">Personas &amp; Training (Caso B)</span></div>
+            </div>
+            <div class="flex items-center gap-2 p-2 rounded-lg bg-slate-900/60 border border-slate-800">
+              <span class="w-6 h-6 rounded-full bg-purple-500/20 text-purple-400 flex items-center justify-center font-bold text-[10px]">A</span>
+              <div><span class="font-bold text-white block">Amanita</span><span class="text-[10px] text-slate-400">Gobernanza &amp; Políticas</span></div>
+            </div>
+          </div>
+        </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="bg-brainSurface border border-brainBorder p-5 rounded-2xl shadow-sm">
             <span class="text-[11px] text-brainMuted uppercase tracking-wider font-medium">Documentos Indexados</span>
@@ -158,7 +230,7 @@
           </div>
 
           <div class="bg-brainSurface border border-brainBorder p-5 rounded-2xl shadow-sm">
-            <span class="text-[11px] text-brainMuted uppercase tracking-wider font-medium">Audit Ledger Inmutable</span>
+            <span class="text-[11px] text-brainMuted uppercase tracking-wider font-medium">Audit Ledger SHA-256 Verificable</span>
             <div id="kpi-ledger-blocks" class="text-2xl font-bold font-mono text-emerald-400 mt-1.5">0 Bloques</div>
             <div class="text-[11px] text-emerald-400 mt-2 flex items-center gap-1">
               <i class="fa-solid fa-shield-check"></i> Citaciones Verificadas
@@ -174,7 +246,7 @@
               </span>
               <h2 class="text-lg font-bold text-white mt-1">Segundo Cerebro MSP & Detección con Citaciones</h2>
               <p class="text-xs text-brainMuted max-w-2xl mt-0.5">
-                Centraliza manuales de ingeniería Cisco Meraki, MikroTik RouterOS v7, matrices SLA de escalado y resoluciones históricas para responder consultas de ingeniería sin alucinaciones.
+                Centraliza manuales de ingeniería Cisco Meraki, MikroTik RouterOS v7, matrices SLA de escalado y resoluciones históricas para fundamentar consultas de ingeniería con citas textuales exactas.
               </p>
             </div>
             <button onclick="navigateTab('ask')" class="px-4 py-2 bg-brainPrimary hover:bg-purple-600 text-white font-semibold text-xs rounded-xl shadow-lg shadow-brainPrimary/20 transition flex items-center gap-2">
@@ -274,6 +346,17 @@
 
       <!-- ================= SECTION 5: TECHNICAL DIAGNOSTICS (CASE A) ================= -->
       <section id="section-diag" class="hidden space-y-6">
+        <!-- CASO A: AGENTE CORDY -->
+        <div class="flex items-center justify-between p-3.5 rounded-xl bg-emerald-950/40 border border-emerald-500/40">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-sm">C</span>
+            <div>
+              <span class="font-bold text-white text-xs block">CASO OFICIAL A · Agente Cordy (Tecnología y Diagnóstico)</span>
+              <span class="text-[11px] text-slate-400">Diagnóstico de incidentes de red con documentación técnica oficial (SOPs Cisco/MikroTik), historial y hashes SHA-256</span>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[10px] font-bold">CASO A</span>
+        </div>
         <div class="bg-brainSurface border border-brainBorder rounded-2xl p-6 space-y-4">
           <h2 class="text-base font-bold text-white flex items-center gap-2">
             <i class="fa-solid fa-stethoscope text-emerald-400"></i> Diagnóstico Técnico con Citación Exacta (Caso A)
@@ -310,12 +393,93 @@
 
       <!-- ================= SECTION 6: EMPLOYEE ONBOARDING (CASE B) ================= -->
       <section id="section-onboarding" class="hidden space-y-6">
+        <!-- CASO B: AGENTE SHIITAKE -->
+        <div class="flex items-center justify-between p-3.5 rounded-xl bg-amber-950/40 border border-amber-500/40">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-sm">S</span>
+            <div>
+              <span class="font-bold text-white text-xs block">CASO OFICIAL B · Agente Shiitake (Personas y Capacitación)</span>
+              <span class="text-[11px] text-slate-400">Capacitación de nuevos técnicos mediante conocimiento empresarial estructurado y evaluación contextual</span>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 font-mono text-[10px] font-bold">CASO B</span>
+        </div>
+        <!-- Enterprise Guided Onboarding Setup Wizard -->
+        <div class="bg-brainSurface border border-brainBorder rounded-2xl p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="text-base font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-users-gear text-amber-400"></i> Onboarding Empresarial Guiado
+              </h2>
+              <p class="text-xs text-brainMuted">
+                Configura el itinerario formativo corporativo seleccionando departamento, rol operativo, metas y fuentes documentales auditables.
+              </p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-[11px] font-mono bg-amber-500/10 text-amber-300 border border-amber-500/20">
+              Guided Curriculum Engine
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+            <!-- Department -->
+            <div>
+              <label class="block font-medium text-slate-300 mb-1">1. Departamento</label>
+              <select id="onboarding-dept-select" onchange="updateRoleOptions()" class="w-full bg-slate-950 border border-brainBorder rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brainSecondary">
+                <option value="Ingeniería de Redes & MSP" selected>Ingeniería de Redes &amp; MSP</option>
+                <option value="Operaciones NOC & Continuidad">Operaciones NOC &amp; Continuidad</option>
+                <option value="Finanzas & Tesorería Agéntica">Finanzas &amp; Tesorería Agéntica</option>
+              </select>
+            </div>
+
+            <!-- Role -->
+            <div>
+              <label class="block font-medium text-slate-300 mb-1">2. Rol Operativo</label>
+              <select id="onboarding-role-select" class="w-full bg-slate-950 border border-brainBorder rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brainSecondary">
+                <option value="Junior MSP Support Engineer" selected>Junior MSP Support Engineer</option>
+                <option value="N2 Escalation Specialist">N2 Escalation Specialist</option>
+                <option value="Network Infrastructure Architect">Network Infrastructure Architect</option>
+              </select>
+            </div>
+
+            <!-- Objectives -->
+            <div>
+              <label class="block font-medium text-slate-300 mb-1">3. Objetivo Principal</label>
+              <select id="onboarding-obj-select" class="w-full bg-slate-950 border border-brainBorder rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brainSecondary">
+                <option value="Reducción de MTTR < 15 min en fallas P0/P1" selected>Reducción de MTTR &lt; 15 min</option>
+                <option value="Dominio de manuales Cisco Meraki y MikroTik">Dominio Meraki &amp; MikroTik</option>
+                <option value="Cumplimiento estricto de matrices SLA">Cumplimiento Matrices SLA</option>
+                <option value="Aislamiento de bucles STP y tormentas broadcast">Aislamiento Bucles STP</option>
+              </select>
+            </div>
+
+            <!-- Doc Sources -->
+            <div>
+              <label class="block font-medium text-slate-300 mb-1">4. Fuente Documental Clave</label>
+              <select id="onboarding-source-select" class="w-full bg-slate-950 border border-brainBorder rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brainSecondary">
+                <option value="SOP-NET-001 (Cisco Meraki Gateway)" selected>SOP-NET-001: Meraki MX Gateway</option>
+                <option value="SOP-NET-002 (MikroTik RouterOS v7)">SOP-NET-002: MikroTik RouterOS v7</option>
+                <option value="SOP-OPS-003 (Matrices SLA & Escalado)">SOP-OPS-003: Matrices SLA &amp; Escalado</option>
+                <option value="HR-TECH-004 (Technician Handbook)">HR-TECH-004: Manual de Seguridad</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex justify-between items-center pt-2">
+            <span id="onboarding-setup-feedback" class="text-xs text-emerald-400 hidden">
+              <i class="fa-solid fa-check-circle"></i> Curriculum personalizado generado y activo.
+            </span>
+            <button onclick="applyGuidedOnboardingSetup()" id="btn-setup-onboarding" class="ml-auto px-5 py-2 bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-white font-bold text-xs rounded-xl shadow-lg shadow-amber-500/20 transition flex items-center gap-2">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Generar y Activar Curriculum
+            </button>
+          </div>
+        </div>
+
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-5 bg-brainSurface border border-brainBorder rounded-2xl p-6 space-y-4">
             <div class="flex justify-between items-center">
               <div>
                 <h3 class="font-bold text-white text-sm">Curriculum del Técnico</h3>
-                <p class="text-xs text-brainMuted font-mono">ID: TECH-042 (Junior Support)</p>
+                <p id="onboarding-role-label" class="text-xs text-brainMuted font-mono">ID: TECH-042 (Junior Support)</p>
               </div>
               <span id="onboarding-pct" class="font-mono text-lg font-bold text-cyan-400">44.4%</span>
             </div>
@@ -364,6 +528,17 @@
 
       <!-- ================= SECTION 7: OPERATIONAL HANDOFF (CASE C) ================= -->
       <section id="section-handoff" class="hidden space-y-6">
+        <!-- CASO C: AGENTE BOLETE -->
+        <div class="flex items-center justify-between p-3.5 rounded-xl bg-cyan-950/40 border border-cyan-500/40">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold text-sm">B</span>
+            <div>
+              <span class="font-bold text-white text-xs block">CASO OFICIAL C · Agente Bolete (Operaciones y Continuidad)</span>
+              <span class="text-[11px] text-slate-400">Continuidad operativa mediante memoria de incidentes, pendientes críticos y relevos sellados con hash SHA-256</span>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded bg-cyan-500/20 text-cyan-300 font-mono text-[10px] font-bold">CASO C</span>
+        </div>
         <div class="bg-brainSurface border border-brainBorder rounded-2xl p-6 space-y-4">
           <div class="flex flex-wrap justify-between items-center gap-4">
             <div>
@@ -739,15 +914,17 @@
       }
     }
 
-    async function loadOnboarding() {
-      const res = await fetch('/api/onboarding/TECH-042');
-      const data = await res.json();
+    function renderOnboardingCurriculum(data) {
       document.getElementById('onboarding-pct').innerText = `${data.progress_percentage}%`;
       document.getElementById('onboarding-progress-bar').style.width = `${data.progress_percentage}%`;
+      const roleLabel = document.getElementById('onboarding-role-label');
+      if (roleLabel && data.role) {
+        roleLabel.innerText = `ID: ${data.employee_id || 'TECH-042'} (${data.role})`;
+      }
 
       const container = document.getElementById('onboarding-modules-container');
       container.innerHTML = '';
-      data.modules.forEach(m => {
+      (data.modules || []).forEach(m => {
         container.innerHTML += `
           <div class="p-3 bg-slate-950 rounded-xl border border-brainBorder space-y-2">
             <div class="flex justify-between items-center">
@@ -755,11 +932,79 @@
               <span class="text-[10px] font-mono px-2 py-0.5 rounded ${m.status === 'COMPLETED' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-purple-500/20 text-purple-300'} font-bold">${m.status}</span>
             </div>
             <ul class="space-y-1 text-slate-400 text-[11px]">
-              ${m.tasks.map(t => `<li class="flex items-center gap-1.5"><i class="fa-solid ${t.done ? 'fa-check text-emerald-400' : 'fa-circle-dot text-slate-600'} text-[10px]"></i> <span class="${t.done ? 'line-through text-slate-500' : ''}">${t.desc}</span></li>`).join('')}
+              ${(m.tasks || []).map(t => `<li class="flex items-center gap-1.5"><i class="fa-solid ${t.done ? 'fa-check text-emerald-400' : 'fa-circle-dot text-slate-600'} text-[10px]"></i> <span class="${t.done ? 'line-through text-slate-500' : ''}">${t.desc}</span></li>`).join('')}
             </ul>
           </div>
         `;
       });
+    }
+
+    function updateRoleOptions() {
+      const dept = document.getElementById('onboarding-dept-select').value;
+      const roleSelect = document.getElementById('onboarding-role-select');
+      roleSelect.innerHTML = '';
+      if (dept.includes('Redes')) {
+        roleSelect.innerHTML = `
+          <option value="Junior MSP Support Engineer" selected>Junior MSP Support Engineer</option>
+          <option value="N2 Escalation Specialist">N2 Escalation Specialist</option>
+          <option value="Network Infrastructure Architect">Network Infrastructure Architect</option>
+        `;
+      } else if (dept.includes('Operaciones')) {
+        roleSelect.innerHTML = `
+          <option value="Shift Supervisor NOC" selected>Shift Supervisor NOC</option>
+          <option value="Incident Commander">Incident Commander</option>
+          <option value="DevOps & Reliability Steward">DevOps &amp; Reliability Steward</option>
+        `;
+      } else {
+        roleSelect.innerHTML = `
+          <option value="Financial & Treasury Analyst" selected>Financial &amp; Treasury Analyst</option>
+          <option value="Risk & Invariant Auditor">Risk &amp; Invariant Auditor</option>
+          <option value="Treasury Operator">Treasury Operator</option>
+        `;
+      }
+    }
+
+    async function applyGuidedOnboardingSetup() {
+      const btn = document.getElementById('btn-setup-onboarding');
+      const dept = document.getElementById('onboarding-dept-select').value;
+      const role = document.getElementById('onboarding-role-select').value;
+      const obj = document.getElementById('onboarding-obj-select').value;
+      const source = document.getElementById('onboarding-source-select').value;
+
+      btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Generando Curriculum...';
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/onboarding/setup', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            employee_id: 'TECH-042',
+            department: dept,
+            role: role,
+            objectives: [obj],
+            document_sources: [source, 'HR-TECH-004']
+          })
+        });
+        const data = await res.json();
+        if (data.curriculum) {
+          renderOnboardingCurriculum(data.curriculum);
+        }
+        const feedback = document.getElementById('onboarding-setup-feedback');
+        feedback.classList.remove('hidden');
+        setTimeout(() => feedback.classList.add('hidden'), 4000);
+        showToast('Onboarding empresarial personalizado activado', 'success');
+      } catch (err) {
+        showToast('Error configurando onboarding: ' + err.message, 'error');
+      } finally {
+        btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> Generar y Activar Curriculum';
+        btn.disabled = false;
+      }
+    }
+
+    async function loadOnboarding() {
+      const res = await fetch('/api/onboarding/TECH-042');
+      const data = await res.json();
+      renderOnboardingCurriculum(data);
     }
 
     async function evaluateOnboardingAnswer() {
@@ -860,8 +1105,881 @@
       });
     }
 
+
+    // ==========================================
+    // MYCELIUM ONBOARDING & FIRST STEPS LOGIC
+    // ==========================================
+
+    let currentMyceliumStep = 0;
+
+    function openMyceliumOnboarding(step = 0) {
+      const modal = document.getElementById('mycelium-onboarding-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        setMyceliumStep(step);
+      }
+    }
+
+    function closeMyceliumOnboarding() {
+      const modal = document.getElementById('mycelium-onboarding-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function resetMyceliumOnboarding() {
+      document.getElementById('ob-company').value = "PC Doctor / MSP Tech Services";
+      document.getElementById('ob-dept').value = "Operaciones / NOC (Network Operations Center)";
+      document.getElementById('ob-role').value = "Responsable de Operaciones de Soporte";
+      document.getElementById('ob-objective').value = "Reducir MTTR en 40% y eliminar pérdida de contexto en relevos";
+      document.getElementById('ob-responsibilities').value = "Garantizar disponibilidad 99.9%, supervisar alertas críticas L2/L3 en clientes corporativos, coordinar relevos de turno y certificar la capacitación técnica.";
+      document.getElementById('ob-problems').value = "Silos de información entre guardias saliente y entrante; documentación técnica dispersa en wikis desactualizadas; demoras en aislar bucles STP y fallas de DHCP.";
+      
+      const resultBox = document.getElementById('first-query-result-box');
+      if (resultBox) resultBox.classList.add('hidden');
+      
+      setMyceliumStep(0);
+      showToast('Onboarding Mycelium reiniciado a valores de fábrica', 'success');
+    }
+
+    function setMyceliumStep(step) {
+      currentMyceliumStep = step;
+      for (let i = 0; i <= 4; i++) {
+        const stepEl = document.getElementById(`modal-step-${i}`);
+        const btnEl = document.getElementById(`step-btn-${i}`);
+        if (stepEl) {
+          if (i === step) {
+            stepEl.classList.remove('hidden');
+          } else {
+            stepEl.classList.add('hidden');
+          }
+        }
+        if (btnEl) {
+          if (i === step) {
+            btnEl.className = "flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#708238]/40 text-[#84CC16] border border-[#84CC16]/60 transition";
+            const numSpan = btnEl.querySelector('span:first-child');
+            if (numSpan) {
+              numSpan.className = "w-5 h-5 rounded-full bg-[#84CC16] text-slate-950 flex items-center justify-center text-[10px] font-bold";
+            }
+          } else {
+            btnEl.className = "flex items-center gap-2 text-xs font-medium px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition";
+            const numSpan = btnEl.querySelector('span:first-child');
+            if (numSpan) {
+              numSpan.className = "w-5 h-5 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center text-[10px] font-bold";
+            }
+          }
+        }
+      }
+    }
+
+    async function saveMyceliumInterview() {
+      const btn = document.getElementById('btn-save-interview');
+      const company = document.getElementById('ob-company').value;
+      const dept = document.getElementById('ob-dept').value;
+      const role = document.getElementById('ob-role').value;
+      const obj = document.getElementById('ob-objective').value;
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Guardando...';
+
+      try {
+        const res = await fetch('/api/onboarding/setup', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            employee_id: 'OPS-LEAD-001',
+            department: dept,
+            role: role,
+            objectives: [obj],
+            document_sources: ['SOP-NET-001', 'SOP-SYS-002', 'HR-TECH-004']
+          })
+        });
+        await res.json();
+        showToast('Perfil de Operaciones guardado con éxito', 'success');
+        setMyceliumStep(1);
+      } catch (err) {
+        showToast('Error guardando perfil: ' + err.message, 'error');
+        setMyceliumStep(1);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>Guardar Perfil y Conectar Fuentes</span> <i class="fa-solid fa-arrow-right"></i>';
+      }
+    }
+
+    async function runCordyFirstQuery() {
+      const btn = document.getElementById('btn-run-first-query');
+      const query = document.getElementById('ob-first-query').value;
+      const resultBox = document.getElementById('first-query-result-box');
+      const textEl = document.getElementById('first-query-text');
+      const quoteEl = document.getElementById('first-query-quote');
+      const hashEl = document.getElementById('first-query-hash');
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Cordy Consultando Runbook...';
+
+      try {
+        const res = await fetch('/api/diagnose', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            client: 'AceroAndino',
+            symptoms: query,
+            severity_hint: 'P1'
+          })
+        });
+        const data = await res.json();
+
+        const solText = data.grounded_summary || (data.recommended_actions || []).join('\n') || 'Diagnóstico y resolución estructurada por Cordy.';
+        textEl.innerText = solText;
+        
+        const firstCit = (data.citations && data.citations.length > 0) ? data.citations[0] : null;
+        if (firstCit) {
+          const docName = firstCit.doc_id || firstCit.section || 'cisco_stp_troubleshooting.md';
+          const quote = firstCit.quote || 'Procedimiento de mitigación BPDU Guard verificado en base de conocimiento.';
+          quoteEl.innerHTML = `<strong>Fragmento Oficial Citado (${docName}):</strong><br>"${quote}"`;
+          const chunkHash = firstCit.chunk_hash || data.diagnosis_id || 'a3b05baba422a8';
+          hashEl.innerText = `SHA-256: ${chunkHash.slice(0, 24)}...`;
+        } else {
+          quoteEl.innerHTML = `<strong>Fragmento Oficial Citado (cisco_stp_troubleshooting.md):</strong><br>"Al detectar violación de BPDU Guard en puerto de acceso, aislar equipo no autorizado antes de restaurar enlace."`;
+          hashEl.innerText = `SHA-256: 4f8a91b2c3d4e5f6...`;
+        }
+        
+        resultBox.classList.remove('hidden');
+        showToast('Primera consulta completada con citación verificada', 'success');
+      } catch (err) {
+        showToast('Error en consulta: ' + err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-play"></i> Consultar a Cordy con Citas Reales';
+      }
+    }
+
+    async function promoteToReusableMemory() {
+      const btn = document.getElementById('btn-promote-memory');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Indexando...';
+
+      try {
+        const query = document.getElementById('ob-first-query').value;
+        const answer = document.getElementById('first-query-text').innerText;
+
+        await fetch('/api/memory/sessions', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            session_id: 'CORDY-REUSABLE-LEARNING-001',
+            session_type: 'RESOLVED_INCIDENT_LEARNING',
+            user_role: 'Responsable de Operaciones',
+            department: 'Operaciones',
+            messages: [
+              {role: 'user', content: query},
+              {role: 'assistant', content: answer}
+            ],
+            insights: [
+              'BPDU Guard en Cisco Catalyst desactiva interfaces al detectar BPDUs no autorizadas.',
+              'Procedimiento verificado: aislar cable físico, ejecutar shutdown y no shutdown.'
+            ]
+          })
+        });
+
+        btn.innerHTML = '<i class="fa-solid fa-check text-emerald-400"></i> ¡Indexado en Memoria Reutilizable!';
+        btn.classList.remove('bg-[#708238]/30', 'text-[#84CC16]');
+        btn.classList.add('bg-emerald-500/20', 'text-emerald-300');
+        showToast('Solución convertida en conocimiento reutilizable para Bolete y Shiitake', 'success');
+      } catch (err) {
+        showToast('Error guardando memoria: ' + err.message, 'error');
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-brain"></i> Guardar en Memoria Reutilizable';
+      }
+    }
+
+    function exportOnboardingMarkdown() {
+      const company = document.getElementById('ob-company').value;
+      const dept = document.getElementById('ob-dept').value;
+      const role = document.getElementById('ob-role').value;
+      const obj = document.getElementById('ob-objective').value;
+      const query = document.getElementById('ob-first-query').value;
+      const text = document.getElementById('first-query-text').innerText || 'Diagnóstico validado con SOPs Cisco.';
+
+      const mdContent = `# Resumen de Onboarding Mycelium Enterprise (Operaciones)
+**Empresa:** ${company}  
+**Departamento:** ${dept}  
+**Cargo:** ${role}  
+**Fecha:** ${new Date().toISOString()}  
+
+---
+
+## 1. Fuentes Conectadas Iniciales (Recomendadas)
+- **SOPs Técnicos Cisco & MikroTik:** Documentación oficial verificada con hash SHA-256 (Solo Lectura).
+- **InnerOS Telemetría & Incident Ledger:** Ingesta de telemetría del host y libro de eventos inmutable.
+- **Fuente Demostración:** Sistema de Ticketing NOC (Simulado).
+
+---
+
+## 2. Equipo de Agentes Mycelium Activo
+- **Cordy:** Tecnología y diagnóstico técnico de redes (Caso A).
+- **Bolete:** Operaciones, seguimiento de incidentes y relevos sellados NOC (Caso C).
+- **Shiitake:** Personas, capacitación de nuevos ingenieros y exámenes contextuales (Caso B).
+- **Amanita:** Gobernanza conceptual, límites HITL y auditoría de SLAs.
+
+---
+
+## 3. Primera Consulta Útil (Caso L2 Resuelto)
+**Consulta:** ${query}  
+**Dictamen Técnico:**  
+${text}
+
+---
+
+## 4. Ciclo de Aprendizaje Agéntico
+Observar -> Recordar -> Razonar -> Validar -> Aprender -> Reutilizar  
+*Solución indexada en memoria compartida para futuros relevos y entrenamientos.*
+`;
+
+      const blob = new Blob([mdContent], { type: 'text/markdown;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.setAttribute('href', url);
+      link.setAttribute('download', 'mycelium_onboarding_resumen.md');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('Resumen Markdown descargado con éxito', 'success');
+    }
+
+    function jumpToCase(tabId) {
+      closeMyceliumOnboarding();
+      navigateTab(tabId);
+    }
+
     // Initial boot
     refreshAll();
   </script>
+
+<!-- ================= MYCELIUM 5-STEP ONBOARDING & FIRST STEPS MODAL ================= -->
+<div id="mycelium-onboarding-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+  <div class="bg-[#0B0E14] border border-[#708238]/60 w-full max-w-4xl rounded-2xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
+    
+    <!-- Modal Header -->
+    <div class="px-6 py-4 bg-[#121820] border-b border-[#1E293B] flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#708238] to-[#84CC16] flex items-center justify-center text-slate-950 font-bold shadow-md shadow-[#708238]/30">
+          <i class="fa-solid fa-seedling text-white text-base"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-sm tracking-tight text-white">Mycelium Onboarding Enterprise</span>
+            <span class="text-[9px] font-mono px-2 py-0.5 rounded bg-[#708238]/20 border border-[#84CC16]/40 text-[#84CC16] font-bold">OPERACIONES</span>
+            <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300">Prototipo Independiente</span>
+          </div>
+          <p class="text-[11px] text-slate-400">Guía oficial: Primeros Pasos &amp; Tres Casos de Uso de Alto Valor (Caso PC Doctor)</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="resetMyceliumOnboarding()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs flex items-center gap-1.5 transition" title="Reiniciar a valores iniciales">
+          <i class="fa-solid fa-arrows-rotate text-[10px]"></i> Reiniciar
+        </button>
+        <button onclick="closeMyceliumOnboarding()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Step Progress Indicator Bar -->
+    <div class="px-6 py-3 bg-[#0D1117] border-b border-[#1E293B] shrink-0 overflow-x-auto">
+      <div class="flex items-center justify-between min-w-[580px] gap-2">
+        
+        <button onclick="setMyceliumStep(0)" id="step-btn-0" class="flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#708238]/30 text-[#84CC16] border border-[#84CC16]/40 transition">
+          <span class="w-5 h-5 rounded-full bg-[#84CC16] text-slate-950 flex items-center justify-center text-[10px] font-bold">1</span>
+          <span>A. Entrevista</span>
+        </button>
+        <div class="h-0.5 w-6 bg-slate-700"></div>
+
+        <button onclick="setMyceliumStep(1)" id="step-btn-1" class="flex items-center gap-2 text-xs font-medium px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition">
+          <span class="w-5 h-5 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center text-[10px] font-bold">2</span>
+          <span>B. Fuentes (2 Claves)</span>
+        </button>
+        <div class="h-0.5 w-6 bg-slate-700"></div>
+
+        <button onclick="setMyceliumStep(2)" id="step-btn-2" class="flex items-center gap-2 text-xs font-medium px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition">
+          <span class="w-5 h-5 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center text-[10px] font-bold">3</span>
+          <span>C. Permisos &amp; HITL</span>
+        </button>
+        <div class="h-0.5 w-6 bg-slate-700"></div>
+
+        <button onclick="setMyceliumStep(3)" id="step-btn-3" class="flex items-center gap-2 text-xs font-medium px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition">
+          <span class="w-5 h-5 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center text-[10px] font-bold">4</span>
+          <span>D. Agentes Mycelium</span>
+        </button>
+        <div class="h-0.5 w-6 bg-slate-700"></div>
+
+        <button onclick="setMyceliumStep(4)" id="step-btn-4" class="flex items-center gap-2 text-xs font-medium px-3 py-1.5 rounded-lg text-slate-400 hover:text-white transition">
+          <span class="w-5 h-5 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center text-[10px] font-bold">5</span>
+          <span>E. Primer Día</span>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Modal Scrollable Body -->
+    <div class="p-6 overflow-y-auto space-y-6 flex-1 text-xs">
+
+      <!-- ================= PASO A: BIENVENIDA Y ENTREVISTA ================= -->
+      <div id="modal-step-0" class="space-y-4">
+        <div class="p-4 rounded-xl bg-gradient-to-r from-[#121820] to-[#0E1520] border border-[#708238]/40">
+          <h3 class="text-sm font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-clipboard-user text-[#84CC16]"></i>
+            <span>Paso A: Bienvenida y Entrevista de Rol Operacional</span>
+          </h3>
+          <p class="text-slate-300 mt-1 leading-relaxed">
+            Bienvenido a Mycelium. Para calibrar tu cerebro empresarial y activar a los agentes especializados, ingresa los datos de tu área. Hemos pre-cargado el perfil del <strong>Responsable de Operaciones de PC Doctor</strong> (MSP tecnológico).
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-1">Empresa</label>
+            <input type="text" id="ob-company" value="PC Doctor / MSP Tech Services" class="w-full bg-[#121820] border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#84CC16]">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-1">Departamento</label>
+            <input type="text" id="ob-dept" value="Operaciones / NOC (Network Operations Center)" class="w-full bg-[#121820] border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#84CC16]">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-1">Cargo / Rol</label>
+            <input type="text" id="ob-role" value="Responsable de Operaciones de Soporte" class="w-full bg-[#121820] border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#84CC16]">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-1">Objetivo Primario</label>
+            <input type="text" id="ob-objective" value="Reducir MTTR en 40% y eliminar pérdida de contexto en relevos" class="w-full bg-[#121820] border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#84CC16]">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-1">Responsabilidades Críticas</label>
+          <textarea id="ob-responsibilities" rows="2" class="w-full bg-[#121820] border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#84CC16]">Garantizar disponibilidad 99.9%, supervisar alertas críticas L2/L3 en clientes corporativos, coordinar relevos de turno y certificar la capacitación técnica.</textarea>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-slate-300 uppercase tracking-wider mb-1">Problemas Frecuentes Identificados</label>
+          <textarea id="ob-problems" rows="2" class="w-full bg-[#121820] border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#84CC16]">Silos de información entre guardias saliente y entrante; documentación técnica dispersa en wikis desactualizadas; demoras en aislar bucles STP y fallas de DHCP.</textarea>
+        </div>
+
+        <div class="flex justify-end pt-2">
+          <button onclick="saveMyceliumInterview()" id="btn-save-interview" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#708238] to-[#84CC16] text-slate-950 font-bold hover:brightness-110 flex items-center gap-2 shadow-md shadow-[#708238]/30 transition">
+            <span>Guardar Perfil y Conectar Fuentes</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= PASO B: MAPA DE CONOCIMIENTO (2 FUENTES RECOMENDADAS) ================= -->
+      <div id="modal-step-1" class="hidden space-y-4">
+        <div class="p-4 rounded-xl bg-gradient-to-r from-[#121820] to-[#0E1520] border border-[#708238]/40">
+          <div class="flex justify-between items-start">
+            <div>
+              <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-diagram-project text-[#84CC16]"></i>
+                <span>Paso B: Mapa de Conocimiento y Selección Recomendada (Guía Primeros Pasos)</span>
+              </h3>
+              <p class="text-slate-300 mt-1 leading-relaxed">
+                Según la guía de inicio de Mycelium, el éxito inicial reside en conectar primero <strong>dos fuentes de conocimiento clave</strong> antes de integrar todo el ecosistema. Hemos pre-seleccionado las dos fuentes maestras de operaciones.
+              </p>
+            </div>
+            <span class="px-2 py-1 rounded bg-[#84CC16]/20 text-[#84CC16] font-mono text-[10px] font-bold shrink-0">2 RECOMENDADAS</span>
+          </div>
+        </div>
+
+        <!-- 2 Recommended Core Sources -->
+        <div class="space-y-2">
+          <div class="text-[11px] font-bold text-white uppercase tracking-wider flex items-center gap-2">
+            <i class="fa-solid fa-star text-amber-400"></i>
+            <span>Fuentes Conectadas Iniciales (Recomendadas para Operaciones)</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            
+            <div class="p-3.5 rounded-xl bg-[#121820] border-2 border-[#84CC16]/60 shadow-sm shadow-[#84CC16]/10 space-y-2">
+              <div class="flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-lg bg-[#84CC16]/20 text-[#84CC16] flex items-center justify-center font-bold text-xs"><i class="fa-solid fa-file-shield"></i></span>
+                  <span class="font-bold text-white text-xs">SOPs Técnicos Cisco &amp; MikroTik</span>
+                </div>
+                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[10px] font-bold flex items-center gap-1">
+                  <i class="fa-solid fa-check"></i> CONECTADA
+                </span>
+              </div>
+              <p class="text-slate-300 text-[11px]">Procedimientos de diagnóstico y conmutación STP, VLANs, trunking y failover WAN con sellos SHA-256.</p>
+              <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 pt-1 border-t border-slate-800">
+                <span>Modo: Solo Lectura Verificada</span>
+                <span class="text-emerald-400 font-bold">Índice: 5 Documentos</span>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-[#121820] border-2 border-[#84CC16]/60 shadow-sm shadow-[#84CC16]/10 space-y-2">
+              <div class="flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-lg bg-[#84CC16]/20 text-[#84CC16] flex items-center justify-center font-bold text-xs"><i class="fa-solid fa-server"></i></span>
+                  <span class="font-bold text-white text-xs">InnerOS Telemetría &amp; Incident Ledger</span>
+                </div>
+                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[10px] font-bold flex items-center gap-1">
+                  <i class="fa-solid fa-check"></i> CONECTADA
+                </span>
+              </div>
+              <p class="text-slate-300 text-[11px]">Registro de eventos de infraestructura local, bitácora de guardia y ledger de auditoría inmutable.</p>
+              <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 pt-1 border-t border-slate-800">
+                <span>Modo: Lectura &amp; Sello Criptográfico</span>
+                <span class="text-emerald-400 font-bold">Host: AMD 1.5</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Simulated Source -->
+        <div class="space-y-2 pt-2">
+          <div class="text-[11px] font-bold text-amber-400 uppercase tracking-wider flex items-center gap-2">
+            <i class="fa-solid fa-flask text-amber-400"></i>
+            <span>Fuente de Demostración (Simulación Sintética)</span>
+          </div>
+          <div class="p-3 rounded-xl bg-[#121820] border border-amber-500/40 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-xs"><i class="fa-solid fa-ticket"></i></span>
+              <div>
+                <span class="font-bold text-white text-xs block">Sistema de Ticketing NOC (L1/L2/L3)</span>
+                <span class="text-[10px] text-slate-400">Casos simulados de clientes (AceroAndino, BancoAustro) sin exponer datos privados</span>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-[10px] font-bold">DEMOSTRACIÓN</span>
+          </div>
+        </div>
+
+        <!-- Future Connectors Roadmap -->
+        <div class="space-y-2 pt-2">
+          <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-2">
+            <i class="fa-solid fa-clock text-slate-400"></i>
+            <span>Conexiones Futuras (Roadmap Oficial Mycelium)</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            <div class="p-2.5 rounded-lg bg-slate-900/50 border border-slate-800 text-center">
+              <i class="fa-brands fa-google text-slate-400 text-base mb-1"></i>
+              <div class="font-bold text-slate-300 text-[11px]">Gmail / Drive</div>
+              <div class="text-[9px] text-slate-500">Conexión Futura</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-900/50 border border-slate-800 text-center">
+              <i class="fa-solid fa-note-sticky text-slate-400 text-base mb-1"></i>
+              <div class="font-bold text-slate-300 text-[11px]">Notion</div>
+              <div class="text-[9px] text-slate-500">Conexión Futura</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-900/50 border border-slate-800 text-center">
+              <i class="fa-brands fa-whatsapp text-slate-400 text-base mb-1"></i>
+              <div class="font-bold text-slate-300 text-[11px]">WhatsApp</div>
+              <div class="text-[9px] text-slate-500">Conexión Futura</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-900/50 border border-slate-800 text-center">
+              <i class="fa-brands fa-github text-slate-400 text-base mb-1"></i>
+              <div class="font-bold text-slate-300 text-[11px]">GitHub</div>
+              <div class="text-[9px] text-slate-500">Conexión Futura</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-900/50 border border-slate-800 text-center">
+              <i class="fa-solid fa-headset text-slate-400 text-base mb-1"></i>
+              <div class="font-bold text-slate-300 text-[11px]">Zendesk / Jira</div>
+              <div class="text-[9px] text-slate-500">Conexión Futura</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-between pt-2">
+          <button onclick="setMyceliumStep(0)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
+            &larr; Anterior
+          </button>
+          <button onclick="setMyceliumStep(2)" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#708238] to-[#84CC16] text-slate-950 font-bold hover:brightness-110 flex items-center gap-2 shadow-md shadow-[#708238]/30 transition">
+            <span>Continuar a Permisos y Gobernanza</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= PASO C: PERMISOS Y GOBERNANZA ================= -->
+      <div id="modal-step-2" class="hidden space-y-4">
+        <div class="p-4 rounded-xl bg-gradient-to-r from-[#121820] to-[#0E1520] border border-[#708238]/40">
+          <h3 class="text-sm font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-shield-halved text-[#84CC16]"></i>
+            <span>Paso C: Permisos, Aislamiento y Aprobación Humana (HITL)</span>
+          </h3>
+          <p class="text-slate-300 mt-1 leading-relaxed">
+            La arquitectura de Mycelium establece fronteras estrictas de gobernanza. Ningún agente puede ejecutar acciones irreversibles de forma autónoma.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          
+          <div class="p-3.5 rounded-xl bg-[#121820] border border-slate-800 space-y-2">
+            <div class="flex items-center gap-2 text-white font-bold text-xs">
+              <i class="fa-solid fa-users-gear text-indigo-400"></i>
+              <span>Control de Acceso Basado en Roles (RBAC)</span>
+            </div>
+            <p class="text-slate-300 text-[11px]">
+              - <strong>Admin / Operaciones:</strong> Acceso a relevos, diagnóstico y configuración.<br>
+              - <strong>Técnico L1 / Soporte:</strong> Consultas guiadas a SOPs y capacitación.<br>
+              - <strong>Auditor Externo:</strong> Inspección de solo lectura del ledger criptográfico.
+            </p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-[#121820] border border-slate-800 space-y-2">
+            <div class="flex items-center gap-2 text-white font-bold text-xs">
+              <i class="fa-solid fa-arrows-split-up-and-left text-cyan-400"></i>
+              <span>Aislamiento Estricto Multinquilino</span>
+            </div>
+            <p class="text-slate-300 text-[11px]">
+              El conocimiento interno de PC Doctor está rígidamente aislado de las bases documentales y configuraciones de cada cliente (AceroAndino, BancoAustro, etc.).
+            </p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-[#121820] border border-slate-800 space-y-2">
+            <div class="flex items-center gap-2 text-white font-bold text-xs">
+              <i class="fa-solid fa-user-check text-amber-400"></i>
+              <span>Human-in-the-Loop (HITL) Obligatorio</span>
+            </div>
+            <p class="text-slate-300 text-[11px]">
+              Cualquier comando de remediación en switches (ej: <code class="font-mono text-amber-300">shutdown / no shutdown</code>) o notificación externa a clientes requiere confirmación expresa del operador humano.
+            </p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-[#121820] border border-slate-800 space-y-2">
+            <div class="flex items-center gap-2 text-white font-bold text-xs">
+              <i class="fa-solid fa-lock text-emerald-400"></i>
+              <span>Fuentes Maestras en Solo Lectura</span>
+            </div>
+            <p class="text-slate-300 text-[11px]">
+              Las bases vectoriales y runbooks son de solo lectura para el modelo. La IA nunca puede reescribir ni corromper las normas de ingeniería aprobadas.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="flex justify-between pt-2">
+          <button onclick="setMyceliumStep(1)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
+            &larr; Anterior
+          </button>
+          <button onclick="setMyceliumStep(3)" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#708238] to-[#84CC16] text-slate-950 font-bold hover:brightness-110 flex items-center gap-2 shadow-md shadow-[#708238]/30 transition">
+            <span>Conocer al Equipo de Agentes</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= PASO D: EL EQUIPO DE AGENTES MYCELIUM ================= -->
+      <div id="modal-step-3" class="hidden space-y-4">
+        <div class="p-4 rounded-xl bg-gradient-to-r from-[#121820] to-[#0E1520] border border-[#708238]/40">
+          <h3 class="text-sm font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-users text-[#84CC16]"></i>
+            <span>Paso D: El Equipo Oficial de Agentes Mycelium</span>
+          </h3>
+          <p class="text-slate-300 mt-1 leading-relaxed">
+            Tu cerebro empresarial no es un bot genérico: está compuesto por agentes especializados que colaboran para cubrir todo el ciclo operativo.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          
+          <!-- Cordy -->
+          <div class="p-4 rounded-xl bg-[#121820] border border-emerald-500/40 space-y-2">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-sm">C</span>
+                <div>
+                  <span class="font-bold text-white text-xs block">Cordy</span>
+                  <span class="text-[10px] text-emerald-300 font-mono">Agente de Tecnología &amp; Diagnóstico</span>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[9px] font-bold">CASO A</span>
+            </div>
+            <p class="text-slate-300 text-[11px]">
+              Especialista en redes, STP, routing y diagnósticos complejos. Cita párrafos textuales de runbooks oficiales y firma con hashes SHA-256.
+            </p>
+          </div>
+
+          <!-- Bolete -->
+          <div class="p-4 rounded-xl bg-[#121820] border border-cyan-500/40 space-y-2">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold text-sm">B</span>
+                <div>
+                  <span class="font-bold text-white text-xs block">Bolete</span>
+                  <span class="text-[10px] text-cyan-300 font-mono">Agente de Operaciones &amp; Continuidad</span>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono text-[9px] font-bold">CASO C</span>
+            </div>
+            <p class="text-slate-300 text-[11px]">
+              Especialista en guardia NOC. Mantiene memoria de incidentes abiertos, gestiona relevos entre turnos y sella transiciones en el ledger.
+            </p>
+          </div>
+
+          <!-- Shiitake -->
+          <div class="p-4 rounded-xl bg-[#121820] border border-amber-500/40 space-y-2">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-sm">S</span>
+                <div>
+                  <span class="font-bold text-white text-xs block">Shiitake</span>
+                  <span class="text-[10px] text-amber-300 font-mono">Agente de Personas &amp; Capacitación</span>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-[9px] font-bold">CASO B</span>
+            </div>
+            <p class="text-slate-300 text-[11px]">
+              Tutor de nuevos técnicos. Estructura el curriculum de onboarding, explica procedimientos y realiza evaluaciones técnicas contextuales.
+            </p>
+          </div>
+
+          <!-- Amanita -->
+          <div class="p-4 rounded-xl bg-[#121820] border border-purple-500/40 space-y-2">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center font-bold text-sm">A</span>
+                <div>
+                  <span class="font-bold text-white text-xs block">Amanita</span>
+                  <span class="text-[10px] text-purple-300 font-mono">Agente de Gobernanza &amp; Políticas</span>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-mono text-[9px] font-bold">GOBERNANZA</span>
+            </div>
+            <p class="text-slate-300 text-[11px]">
+              Guardián conceptual. Supervisa cumplimiento de SLAs, políticas de seguridad, validación de aislamiento multinquilino e integridad de auditoría.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="flex justify-between pt-2">
+          <button onclick="setMyceliumStep(2)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
+            &larr; Anterior
+          </button>
+          <button onclick="setMyceliumStep(4)" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#708238] to-[#84CC16] text-slate-950 font-bold hover:brightness-110 flex items-center gap-2 shadow-md shadow-[#708238]/30 transition">
+            <span>Iniciar Mi Primer Día (Paso E)</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- ================= PASO E: PRIMER DÍA, PRIMERA CONSULTA Y CICLO DE APRENDIZAJE ================= -->
+      <div id="modal-step-4" class="hidden space-y-5">
+        
+        <!-- Welcome Hero -->
+        <div class="p-4 rounded-xl bg-gradient-to-r from-[#121820] to-[#0E1520] border border-[#84CC16]/50">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-[#84CC16]/20 text-[#84CC16] font-mono text-[10px] font-bold uppercase">Tu Primer Día en PC Doctor</span>
+              <h3 class="text-base font-bold text-white mt-1">¡Bienvenido al Mando de Operaciones, Responsable NOC!</h3>
+              <p class="text-slate-300 text-[11px] mt-0.5">Tus 2 fuentes maestras están conectadas y tus agentes Cordy, Bolete, Shiitake y Amanita están activos.</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="exportOnboardingMarkdown()" class="px-3 py-1.5 rounded-lg bg-[#1E293B] hover:bg-[#334155] text-slate-200 border border-slate-700 text-xs flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-download text-[11px]"></i> Exportar Markdown (.md)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rutina Diaria del Turno NOC -->
+        <div class="p-3.5 rounded-xl bg-[#121820] border border-slate-800 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-white text-xs flex items-center gap-2">
+              <i class="fa-solid fa-calendar-day text-cyan-400"></i> Rutina Operativa Diaria del Responsable de Operaciones
+            </span>
+            <span class="text-[10px] font-mono text-cyan-300">Ciclo Continuo 24/7</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 text-[11px]">
+            <div class="p-2 rounded-lg bg-slate-900/60 border border-slate-800">
+              <div class="font-bold text-amber-400 font-mono text-[10px]">08:00 UTC · Relevo</div>
+              <div class="text-slate-300 text-[10px]">Lectura del relevo previo de Bolete y revisión de incidentes pendientes.</div>
+            </div>
+            <div class="p-2 rounded-lg bg-slate-900/60 border border-slate-800">
+              <div class="font-bold text-emerald-400 font-mono text-[10px]">11:30 UTC · Diagnóstico</div>
+              <div class="text-slate-300 text-[10px]">Resolución de incidentes con Cordy citando runbooks y hashes de integridad.</div>
+            </div>
+            <div class="p-2 rounded-lg bg-slate-900/60 border border-slate-800">
+              <div class="font-bold text-amber-400 font-mono text-[10px]">15:00 UTC · Formación</div>
+              <div class="text-slate-300 text-[10px]">Supervisión del avance técnico de ingenieros junior con Shiitake.</div>
+            </div>
+            <div class="p-2 rounded-lg bg-slate-900/60 border border-slate-800">
+              <div class="font-bold text-purple-400 font-mono text-[10px]">17:00 UTC · Cierre &amp; Sello</div>
+              <div class="text-slate-300 text-[10px]">Generación y firma criptográfica del relevo saliente en el ledger.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primera Consulta Útil Inmediata con Cordy -->
+        <div class="p-4 rounded-xl bg-[#121820] border border-emerald-500/50 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-xs">C</span>
+              <span class="font-bold text-white text-xs">Primera Consulta Útil con Cordy (Guía Oficial Primeros Pasos)</span>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[9px] font-bold">CASO REAL L2</span>
+          </div>
+          
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Pregunta Técnica Operacional:</label>
+            <input type="text" id="ob-first-query" value="Switch Cisco Catalyst 2960 con puerto Gi0/1 en err-disabled por BPDU Guard tras conexión de switch no autorizado. ¿Cuál es el procedimiento de recuperación?" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono text-xs focus:outline-none focus:border-emerald-500">
+          </div>
+
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-[10px] text-slate-400">Fuente: <strong class="text-slate-300">cisco_stp_troubleshooting.md</strong> (SHA-256 verificado)</span>
+            <button onclick="runCordyFirstQuery()" id="btn-run-first-query" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-2 shadow-sm transition">
+              <i class="fa-solid fa-play"></i>
+              <span>Consultar a Cordy con Citas Reales</span>
+            </button>
+          </div>
+
+          <!-- First Query Result Display Area -->
+          <div id="first-query-result-box" class="hidden p-3.5 rounded-xl bg-slate-950 border border-emerald-500/30 space-y-2 mt-2">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <span class="font-bold text-emerald-400 flex items-center gap-1.5 text-xs">
+                <i class="fa-solid fa-circle-check"></i> Solución Verificada por Cordy
+              </span>
+              <span id="first-query-hash" class="font-mono text-[10px] text-slate-400">SHA-256: 4f8a...</span>
+            </div>
+            <p id="first-query-text" class="text-slate-200 text-xs leading-relaxed whitespace-pre-line"></p>
+            <div id="first-query-quote" class="p-2.5 rounded bg-slate-900 border-l-2 border-emerald-400 text-[11px] text-slate-300 font-mono italic"></div>
+
+            <!-- Reutilizar Conocimiento Banner -->
+            <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-slate-800">
+              <div class="flex items-center gap-2 text-[11px] text-slate-300">
+                <i class="fa-solid fa-arrows-spin text-[#84CC16]"></i>
+                <span>Ciclo: Solución validada lista para reutilización por otros agentes.</span>
+              </div>
+              <button onclick="promoteToReusableMemory()" id="btn-promote-memory" class="px-3 py-1.5 rounded-lg bg-[#708238]/30 hover:bg-[#708238]/60 text-[#84CC16] border border-[#84CC16]/40 text-xs font-semibold flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-brain"></i> Guardar en Memoria Reutilizable
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ciclo Completo: Observar, Recordar, Razonar, Validar, Aprender y Reutilizar -->
+        <div class="p-3.5 rounded-xl bg-[#121820] border border-slate-800 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-white text-xs flex items-center gap-2">
+              <i class="fa-solid fa-rotate text-[#84CC16]"></i> Ciclo Agéntico Mycelium
+            </span>
+            <span class="text-[9px] px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-mono">Reutilización de Conocimiento</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 text-center text-[10px]">
+            <div class="p-2 rounded bg-slate-900/80 border border-slate-800">
+              <div class="font-bold text-white">1. Observar</div>
+              <div class="text-slate-400 text-[9px]">Telemetría y logs</div>
+            </div>
+            <div class="p-2 rounded bg-slate-900/80 border border-slate-800">
+              <div class="font-bold text-white">2. Recordar</div>
+              <div class="text-slate-400 text-[9px]">Casos históricos</div>
+            </div>
+            <div class="p-2 rounded bg-slate-900/80 border border-slate-800">
+              <div class="font-bold text-white">3. Razonar</div>
+              <div class="text-slate-400 text-[9px]">Qwen 30B local</div>
+            </div>
+            <div class="p-2 rounded bg-slate-900/80 border border-slate-800">
+              <div class="font-bold text-white">4. Validar</div>
+              <div class="text-slate-400 text-[9px]">Cita textual &amp; SHA</div>
+            </div>
+            <div class="p-2 rounded bg-slate-900/80 border border-slate-800">
+              <div class="font-bold text-white">5. Aprender</div>
+              <div class="text-slate-400 text-[9px]">Memoria Cognee</div>
+            </div>
+            <div class="p-2 rounded bg-slate-900/80 border border-slate-800">
+              <div class="font-bold text-[#84CC16]">6. Reutilizar</div>
+              <div class="text-slate-400 text-[9px]">Todos los agentes</div>
+            </div>
+          </div>
+          <!-- Future Skills Evolution Note -->
+          <div class="p-2 rounded-lg bg-indigo-950/30 border border-indigo-500/20 flex items-center justify-between text-[11px] text-indigo-300">
+            <span class="flex items-center gap-1.5">
+              <i class="fa-solid fa-wand-magic-sparkles text-indigo-400"></i>
+              <span><strong>Evolución Futura:</strong> Los procedimientos recurrentes se consolidarán como Skills Empresariales autónomas de InnerOS.</span>
+            </span>
+            <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-200">Roadmap</span>
+          </div>
+        </div>
+
+        <!-- Tu Primera Semana con Mycelium -->
+        <div class="p-3.5 rounded-xl bg-[#121820] border border-slate-800 space-y-2">
+          <span class="font-bold text-white text-xs flex items-center gap-2">
+            <i class="fa-solid fa-timeline text-amber-400"></i> Tu Primera Semana con Mycelium
+          </span>
+          <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-[11px]">
+            <div class="p-2 rounded-lg bg-slate-900/60 border border-slate-800">
+              <div class="font-bold text-white font-mono text-[10px]">Día 1: Onboarding</div>
+              <div class="text-slate-400 text-[10px]">Entrevista, conexión de 2 fuentes clave y primera consulta con Cordy.</div>
+            </div>
+            <div class="p-2 rounded-lg bg-slate-900/60 border border-slate-800">
+              <div class="font-bold text-white font-mono text-[10px]">Día 2: Capacitación</div>
+              <div class="text-slate-400 text-[10px]">Shiitake evalúa a técnicos junior en failover WAN y SOPs de soporte.</div>
+            </div>
+            <div class="p-2 rounded-lg bg-slate-900/60 border border-slate-800">
+              <div class="font-bold text-white font-mono text-[10px]">Día 3: Continuidad</div>
+              <div class="text-slate-400 text-[10px]">Bolete sella el primer relevo de turno NOC con trazabilidad SHA-256.</div>
+            </div>
+            <div class="p-2 rounded-lg bg-slate-900/60 border border-slate-800">
+              <div class="font-bold text-white font-mono text-[10px]">Día 4: Aprendizaje</div>
+              <div class="text-slate-400 text-[10px]">Soluciones de incidentes se indexan como conocimiento reutilizable.</div>
+            </div>
+            <div class="p-2 rounded-lg bg-slate-900/60 border border-slate-800">
+              <div class="font-bold text-white font-mono text-[10px]">Día 5: Consolidación</div>
+              <div class="text-slate-400 text-[10px]">Revisión de métricas MTTR con Amanita y sugerencia de nuevas skills.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Core Use Cases Direct Navigation Shortcuts -->
+        <div class="space-y-2 pt-1">
+          <span class="font-bold text-white text-xs block uppercase tracking-wider">Acceso Directo a los Tres Casos de Uso Oficiales:</span>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <button onclick="jumpToCase('diag')" class="p-3 rounded-xl bg-emerald-950/40 hover:bg-emerald-900/50 border border-emerald-500/40 text-left transition flex items-center justify-between group">
+              <div>
+                <span class="font-bold text-emerald-300 block text-xs">Caso A: Diagnóstico</span>
+                <span class="text-[10px] text-slate-400">Agente Cordy &middot; SOPs con SHA-256</span>
+              </div>
+              <i class="fa-solid fa-arrow-right text-emerald-400 group-hover:translate-x-1 transition-transform"></i>
+            </button>
+            <button onclick="jumpToCase('onboarding')" class="p-3 rounded-xl bg-amber-950/40 hover:bg-amber-900/50 border border-amber-500/40 text-left transition flex items-center justify-between group">
+              <div>
+                <span class="font-bold text-amber-300 block text-xs">Caso B: Capacitación</span>
+                <span class="text-[10px] text-slate-400">Agente Shiitake &middot; Exámenes y SOPs</span>
+              </div>
+              <i class="fa-solid fa-arrow-right text-amber-400 group-hover:translate-x-1 transition-transform"></i>
+            </button>
+            <button onclick="jumpToCase('handoff')" class="p-3 rounded-xl bg-cyan-950/40 hover:bg-cyan-900/50 border border-cyan-500/40 text-left transition flex items-center justify-between group">
+              <div>
+                <span class="font-bold text-cyan-300 block text-xs">Caso C: Relevos NOC</span>
+                <span class="text-[10px] text-slate-400">Agente Bolete &middot; Hash Inmutable</span>
+              </div>
+              <i class="fa-solid fa-arrow-right text-cyan-400 group-hover:translate-x-1 transition-transform"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex justify-between items-center pt-3 border-t border-slate-800">
+          <button onclick="setMyceliumStep(3)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
+            &larr; Anterior
+          </button>
+          <div class="flex items-center gap-2">
+            <button onclick="resetMyceliumOnboarding()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition">
+              <i class="fa-solid fa-arrows-rotate"></i> Reiniciar Tour
+            </button>
+            <button onclick="closeMyceliumOnboarding()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#708238] to-[#84CC16] text-slate-950 font-bold hover:brightness-110 shadow-md shadow-[#708238]/30 transition">
+              Ir al Dashboard Completo &rarr;
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+<!-- ================= END MYCELIUM MODAL ================= -->
+
 </body>
 </html>

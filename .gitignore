@@ -33,3 +33,7 @@ tmp/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Runtime persistent files
+data/*.json
+!data/synthetic_docs/

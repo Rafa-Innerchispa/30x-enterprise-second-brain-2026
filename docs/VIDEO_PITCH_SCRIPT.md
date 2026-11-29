@@ -1,68 +1,116 @@
-# Guion de Pitch y Guía Visual — Video Demostrativo (3 Minutos)
-## Agentic Finance Guardian — Belo & Twin Stablecoins
+# Guion de Video Pitch y Guía de Demostración (3 Minutos)
+## Enterprise Second Brain — Reto Mycelium: Onboarding & Casos de Uso en Operaciones
 **Hackathon 30X Makers | InnerChispa AI Labs**
 
 ---
 
-### Ficha Técnica del Video
-- **Duración Máxima:** 3:00 minutos (180 segundos).
-- **Formato:** Video en 1080p 60fps con captura de pantalla y cámara frontal del presentador (PiP en esquina inferior derecha).
-- **Entorno en Vivo:** Host AMD `ralfiia-amd` (Radeon AI PRO R9700 32GB), Qwen3-Coder-30B local vLLM, API Pública Belo y Arbitrum One Twin Tokens.
-- **URL Demostración:** `https://finance-guardian.pcdoctor.ai` (o `http://192.168.1.5:8155`).
+### Ficha Técnica del Pitch
+- **Duración Máxima:** 3:00 minutos (180 segundos exactos).
+- **Vertical Seleccionada:** **OPERACIONES** (IT Managed Service Providers & Soporte Tecnológico — Caso Inspirado en PC Doctor).
+- **Persona Protagonista:** Nuevo **Responsable de Operaciones / NOC Lead** que se incorpora a la compañía en su primer día.
+- **Narrativa Central:** El recorrido del usuario desde su primer ingreso, la entrevista de rol, la selección recomendada de fuentes, la activación del equipo de agentes especializados, la primera consulta útil con citación exacta, y la resolución de incidentes con memoria reutilizable.
+- **URL Demostración Pública:** `https://second-brain.pcdoctor.ai` (o `http://192.168.1.5:8156`).
+- **Aviso de Integridad:** *Prototipo independiente construido para el reto oficial Mycelium AI en Hackathon 30X Makers.*
 
 ---
 
-### Cronograma y Guion Minuto a Minuto
+### Estructura Temporal Minuto a Minuto
 
-#### Bloque 1: El Problema en Latinoamérica y la Solución Agéntica (0:00 – 0:45)
-- **Visual Cues:**
-  - `[0:00 - 0:15]` Presentador a cámara completa. Título inferior: *InnerChispa AI Labs — Agentic Finance Guardian*.
-  - `[0:15 - 0:45]` Transición a pantalla compartida: Landing page de `finance-guardian.pcdoctor.ai` mostrando el encabezado con el badge *Belo MCP Integration · Twin Stablecoins (Arbitrum One)* y el indicador *Sovereign Local Inference*.
-- **Voz en Off / Presentador:**
-  > "Para los freelancers y pymes en Latinoamérica, cobrar honorarios del exterior en moneda dura es solo la mitad de la batalla. El verdadero dolor de cabeza es gestionar el tipo de cambio diario, pagar gastos corrientes en moneda local sin perder liquidez, y no caer en la tentación de gastar los ahorros.
+```
+[0:00 - 0:35] BLOQUE 1: El Desafío del Primer Día en Operaciones y Bienvenida a Mycelium
+[0:35 - 1:15] BLOQUE 2: Entrevista Guiada y Conexión de las 2 Fuentes Clave
+[1:15 - 1:45] BLOQUE 3: Activación del Equipo de Agentes (Cordy, Bolete, Shiitake, Amanita)
+[1:45 - 2:20] BLOQUE 4: Primera Consulta Útil con Cordy y Demostración en Vivo
+[2:20 - 2:45] BLOQUE 5: Continuidad y Capacitación (Casos B y C) + Ciclo de Reutilización
+[2:45 - 3:00] BLOQUE 6: Cierre, Impacto en MTTR y Valor para Empresas de Soporte
+```
+
+---
+
+### Guion Detallado con Cues Visuales
+
+#### BLOQUE 1: El Desafío del Primer Día en Operaciones (0:00 – 0:35)
+- **Visual:**
+  - `[0:00 - 0:15]` Presentador a cámara o vista general con el titular: *Mycelium Enterprise: Onboarding para Operaciones de TI*.
+  - `[0:15 - 0:35]` Navegador mostrando la landing de `second-brain.pcdoctor.ai`. El cursor hace clic en el botón superior **"Onboarding Mycelium (5 Pasos)"** para abrir el modal del recorrido inicial.
+- **Locución (Presentador):**
+  > "Cuando un nuevo Responsable de Operaciones entra a una empresa de soporte tecnológico como PC Doctor, se enfrenta a una avalancha caótica: cientos de tickets sin clasificar, wikis dispersas, runbooks desactualizados y el miedo constante de que una caída de red se extienda por horas porque nadie sabe dónde está la documentación correcta.
   > 
-  > Para resolver esto creamos **Agentic Finance Guardian**: un copiloto financiero autónomo y soberano construido para el ecosistema **Belo**, impulsado por las nuevas **Twin Stablecoins** y gobernado por agentes de IA locales con estricto control humano."
+  > Hoy presentamos **Enterprise Second Brain**, un prototipo independiente diseñado para el reto **Mycelium**, que transforma por completo la incorporación de un líder de operaciones mediante un recorrido en 5 pasos y un equipo de 4 agentes especializados."
 
 ---
 
-#### Bloque 2: Arquitectura Soberana y Hardware Real (0:45 – 1:35)
-- **Visual Cues:**
-  - `[0:45 - 1:10]` Scroll hacia la sección *Architecture & Topology*: destacar la tarjeta de *AMD Radeon AI PRO R9700 (32GB)* y *vLLM Qwen3-Coder-30B* (`uptime > 7,000s`).
-  - `[1:10 - 1:35]` Mostrar la barra de cotizaciones en vivo consultando la API pública de Belo (`api.belo.app/public/price`) y la tabla de **Twin Stablecoins** registradas con Chain ID 42161 (`ARGt`, `BRAt`, `COLt`, `PERt`, `MEXt`).
-- **Voz en Off / Presentador:**
-  > "A diferencia de soluciones que envían datos bancarios confidenciales a nubes de terceros, nuestro motor corre íntegramente de forma soberana sobre hardware **AMD Radeon AI PRO** con **vLLM** ejecutando **Qwen3-Coder-30B** en inferencia local.
-  >
-  > Integramos en tiempo real los precios oficiales de Belo para monitorear paridades cambiarias, e incorporamos el registro canónico de Twin Tokens en Arbitrum One con identificación estricta por Chain ID más dirección y 18 decimales normalizados."
+#### BLOQUE 2: Entrevista Guiada y Selección de Fuentes Iniciales (0:35 – 1:15)
+- **Visual:**
+  - `[0:35 - 0:55]` **Paso A (Entrevista):** Se muestran los campos pre-cargados para *PC Doctor / MSP Tech Services*, cargo *Responsable de Operaciones*, objetivo *Reducir MTTR en 40%* y los problemas frecuentes de silos entre guardias. El usuario hace clic en *Guardar Perfil*.
+  - `[0:55 - 1:15]` **Paso B (Mapa de Fuentes):** La pantalla destaca las **dos fuentes iniciales recomendadas**:
+    1. *SOPs Técnicos Cisco & MikroTik* (Conectada · Solo Lectura).
+    2. *InnerOS Telemetría & Incident Ledger* (Conectada · Auditoría).
+    Se señalan las fuentes de demostración (Ticketing sintético) y el roadmap futuro (Gmail, Notion, WhatsApp). Clic en *Continuar a Permisos*.
+- **Locución:**
+  > "Siguiendo la metodología oficial de Mycelium, el proceso arranca con una entrevista guiada. El sistema no hace preguntas genéricas: calibra el departamento, los SLAs comprometidos y los dolores reales del turno NOC.
+  > 
+  > Inmediatamente, la guía de *Primeros Pasos* recomienda no saturar el cerebro: conectamos **dos fuentes de conocimiento clave**: los procedimientos de conmutación de red y la telemetría del sistema. Las fuentes operativas quedan protegidas en solo lectura, con un esquema estricto de gobernanza humana (Human-in-the-Loop) donde ninguna acción de remediación se ejecuta sin supervisión."
 
 ---
 
-#### Bloque 3: Demostración en Vivo — Flujo Transfronterizo y Gobernanza HITL (1:35 – 2:30)
-- **Visual Cues:**
-  - `[1:35 - 1:55]` Hacer clic en el simulador de ingreso: Ingresar `$2,500 USD` de un cliente internacional con destino Argentina (`ARGt`). Presionar el botón *Ejecutar Asignación Disciplinada*.
-  - `[1:55 - 2:15]` Mostrar cómo el agente distribuye automáticamente el capital: 40% a gastos corrientes en `ARGt`, 30% a ahorro en moneda dura, 20% a reserva fiscal y 10% a fondo de emergencia. 
-  - `[2:15 - 2:30]` Mostrar la alerta de la política de riesgo (Human-in-the-Loop) requiriendo firma/aprobación. Hacer clic en *Aprobar Propuesta* y abrir el **Libro Criptográfico de Auditoría SHA-256** verificando el hash del bloque recién minado.
-- **Voz en Off / Presentador:**
-  > "Veámoslo en acción. Un freelancer recibe dos mil quinientos dólares. Nuestro agente de asignación de ingresos calcula de inmediato la distribución disciplinada: convierte automáticamente el 40% a Twin Token ARGt para cubrir gastos corrientes de este mes según la cotización en vivo de Belo, reserva el 30% en moneda dura, y aparta provisiones fiscales y fondo de emergencia.
-  >
-  > Ninguna operación se ejecuta a ciegas: el **Risk Policy Agent** verifica invariantes de solvencia y piso de liquidez, exige confirmación humana, y cada transición queda sellada criptográficamente en un libro de auditoría SHA-256 inmutable."
+#### BLOQUE 3: El Equipo de Agentes Mycelium (1:15 – 1:45)
+- **Visual:**
+  - `[1:15 - 1:45]` **Paso D:** Se despliega la cuadrícula con los cuatro agentes:
+    - **Cordy** (Tecnología y Diagnóstico) en verde esmeralda.
+    - **Bolete** (Operaciones y Continuidad) en cian.
+    - **Shiitake** (Personas y Capacitación) en ámbar.
+    - **Amanita** (Gobernanza y Políticas) en púrpura.
+- **Locución:**
+  > "Mycelium no ofrece un asistente genérico, sino un equipo complementario:
+  > **Cordy**, especialista en diagnóstico de infraestructura y redes;
+  > **Bolete**, centrado en la continuidad operativa y el relevo de turnos;
+  > **Shiitake**, el tutor que capacita a nuevos técnicos con exámenes contextuales;
+  > y **Amanita**, la salvaguarda de gobernanza que audita límites de autorización y aislamiento multinquilino."
 
 ---
 
-#### Bloque 4: Integración con Enterprise Second Brain y Cierre (2:30 – 3:00)
-- **Visual Cues:**
-  - `[2:30 - 2:45]` Cambiar rápidamente de pestaña a `https://second-brain.pcdoctor.ai` (Enterprise Second Brain) y mostrar en el feed de auditoría el evento cross-sistema emitido por Finance Guardian (`EVENT_FINANCIAL_REBALANCE`).
-  - `[2:45 - 3:00]` Cámara principal al presentador. Mostrar los enlaces en pantalla: repositorios GitHub abiertos y URLs productivas.
-- **Voz en Off / Presentador:**
-  > "Además, los eventos de tesorería se sincronizan de forma cruzada con nuestro segundo producto del hackathon, **Enterprise Second Brain**, permitiendo que toda la organización mantenga memoria viva de sus decisiones financieras.
-  >
-  > Código abierto, infraestructura 100% soberana y listos para transformar las finanzas agénticas en Latinoamérica. Muchas gracias."
+#### BLOQUE 4: Primera Consulta Útil con Cordy (1:45 – 2:20)
+- **Visual:**
+  - `[1:45 - 2:05]` **Paso E (Primer Día):** En la sección de primera consulta, aparece la pregunta técnica:
+    *«Switch Cisco Catalyst 2960 con puerto Gi0/1 en err-disabled por BPDU Guard tras conexión de switch no autorizado. ¿Cuál es el procedimiento?»*
+  - `[2:05 - 2:20]` El usuario hace clic en **"Consultar a Cordy con Citas Reales"**. El sistema responde en vivo en 1.5 segundos:
+    - Muestra la solución técnica estructurada.
+    - Resalta la **citación textual exacta** del documento `cisco_stp_troubleshooting.md`.
+    - Muestra el hash de trazabilidad SHA-256.
+- **Locución:**
+  > "En su primer día, el operador ya puede resolver un incidente crítico real. Al consultar una caída por BPDU Guard en un switch de cliente, **Cordy** no alucina ni inventa comandos: cita el párrafo exacto del runbook corporativo verificado, entrega los pasos ordenados de remediación física y aislamiento, y sella la respuesta con un identificador inmutable.
+  > 
+  > El nuevo responsable de operaciones acaba de resolver en noventa segundos una falla que antes requería escalar con ingenieros senior."
 
 ---
 
-### Checklist de Preparación Previa a la Grabación
-1. [x] Servidor FastAPI `30x-agentic-finance-guardian` activo en puerto 8155.
-2. [x] Servidor FastAPI `30x-enterprise-second-brain-2026` activo en puerto 8156.
-3. [x] Dominios Cloudflare HTTPS activos: `finance-guardian.pcdoctor.ai` y `second-brain.pcdoctor.ai`.
-4. [x] Conexión local a Qwen3-Coder-30B en loopback `http://127.0.0.1:8000/v1` respondiendo.
-5. [x] Feed de precios públicos de Belo respondiendo en `/api/belo-prices`.
-6. [x] Capturas de respaldo en carpeta `docs/screenshots/` por si ocurre latencia de grabación.
+#### BLOQUE 5: Reutilización de Conocimiento y Casos B y C (2:20 – 2:45)
+- **Visual:**
+  - `[2:20 - 2:32]` El usuario presiona el botón **"Guardar en Memoria Reutilizable"**, activando el ciclo *Observar &rarr; Recordar &rarr; Razonar &rarr; Validar &rarr; Aprender &rarr; Reutilizar*.
+  - `[2:32 - 2:45]` Clic en los accesos directos:
+    - Rápido vistazo al **Caso B (Shiitake)**: Evaluación interactiva a un técnico junior sobre DHCP.
+    - Rápido vistazo al **Caso C (Bolete)**: Relevo de turno NOC con resumen de alertas y hash criptográfico.
+- **Locución:**
+  > "Aquí ocurre la verdadera magia de Mycelium: con un solo clic, esta solución validada entra a la memoria compartida.
+  > Cuando el turno nocturno inicie, **Bolete** ya sabrá que la interfaz fue aislada y lo incluirá en el relevo sellado.
+  > Y cuando ingrese un nuevo técnico, **Shiitake** usará este mismo caso para evaluarlo. El conocimiento ya no vive en la cabeza de una persona: vive en el micelio empresarial."
+
+---
+
+#### BLOQUE 6: Cierre y Valor de Negocio (2:45 – 3:00)
+- **Visual:**
+  - `[2:45 - 3:00]` Cámara al presentador o pantalla final con la URL `second-brain.pcdoctor.ai`, el sello *Prototipo Independiente · 30X Makers* y los logotipos de Mycelium e InnerChispa.
+- **Locución (Cierre):**
+  > "Mycelium transforma el caos operativo en una ventaja competitiva: onboarding inmediato, cero pérdida de conocimiento entre turnos y resolución auditada de incidentes desde el día uno.
+  > 
+  > Esto es **Enterprise Second Brain**. Muchas gracias."
+
+---
+
+### Checklist de Grabación para el Pitch
+1. [ ] Micrófono nítido, sin eco ambiental.
+2. [ ] Navegador limpio en resolución 1920x1080 (zoom 100%).
+3. [ ] Probar previamente la consulta con Cordy para verificar tiempo de respuesta (inferencia local en AMD 1.5).
+4. [ ] Iniciar el video con el modal visible o abriéndolo directamente en el primer clic.
+5. [ ] Mantener el temporizador visible para no superar los 180 segundos.

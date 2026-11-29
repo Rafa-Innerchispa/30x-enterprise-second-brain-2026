@@ -4,6 +4,8 @@ Runs on port 8156 on AMD 1.5 (or fallback controller Intel 1.4).
 Exposes REST endpoints for:
 - 9 SaaS navigation views (Overview, Ask Brain, KB, Graph, Diag, Onboarding, Handoff, Memory, Integrations)
 - Grounded citations & tamper-detection audit ledger
+- Guided Enterprise Onboarding with department, role, objectives and doc source selection
+- Persistent memory across restarts (Audit ledger, Cognee memories, Onboarding profiles, Shift handoffs)
 - InnerOS Private Capability Manifest and Cross-Event Ingestion
 """
 
@@ -32,20 +34,26 @@ app = FastAPI(
 )
 
 START_TIME = time.time()
-DOCS_DIR = Path(__file__).resolve().parent.parent / "data" / "synthetic_docs"
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+DOCS_DIR = DATA_DIR / "synthetic_docs"
 STATIC_DIR = Path(__file__).resolve().parent.parent / "frontend"
 
-audit_ledger = AuditLedger()
+LEDGER_FILE = str(DATA_DIR / "audit_ledger.json")
+MEMORY_FILE = str(DATA_DIR / "memory_sessions.json")
+HANDOFF_FILE = str(DATA_DIR / "handoff_history.json")
+ONBOARDING_FILE = str(DATA_DIR / "onboarding_profiles.json")
+
+audit_ledger = AuditLedger(ledger_file=LEDGER_FILE)
 chunker = DocumentChunker()
 chunks = chunker.ingest_directory(str(DOCS_DIR))
 search_engine = GroundedSearchEngine(chunks)
 qwen = QwenBrainAdapter()
 mycelium = MyceliumAdapter(mode="PROTOTYPE_INDEPENDENT")
-cognee_memory = CogneeMemoryAdapter()
+cognee_memory = CogneeMemoryAdapter(storage_path=MEMORY_FILE)
 
 diagnostics_engine = TechnicalDiagnosticsEngine(search_engine, qwen, audit_ledger)
-onboarding_engine = EmployeeOnboardingEngine(search_engine, qwen, audit_ledger)
-continuity_engine = OperationalContinuityEngine(search_engine, qwen, audit_ledger)
+onboarding_engine = EmployeeOnboardingEngine(search_engine, qwen, audit_ledger, storage_path=ONBOARDING_FILE)
+continuity_engine = OperationalContinuityEngine(search_engine, qwen, audit_ledger, storage_path=HANDOFF_FILE)
 
 
 # Request Schemas
@@ -60,28 +68,42 @@ class DiagnosisRequest(BaseModel):
     severity_hint: Optional[str] = "P1"
 
 
-class SearchRequest(BaseModel):
-    query: str
-    top_k: Optional[int] = 3
-
-
 class OnboardingValidationRequest(BaseModel):
     employee_id: str
     question: str
     technician_answer: str
 
 
+class OnboardingSetupRequest(BaseModel):
+    employee_id: Optional[str] = "TECH-042"
+    department: str
+    role: str
+    objectives: List[str]
+    document_sources: List[str]
+
+
 class HandoffRequest(BaseModel):
-    shift_lead: Optional[str] = "Rafael Lopez (Lead DevOps)"
+    shift_lead: Optional[str] = "Rafael Lopez (Lead DevOps & NetEng)"
     target_shift: Optional[str] = "Turno Noche NOC (22:00 - 06:00 UTC)"
     notes_input: Optional[str] = ""
+
+
+class SearchRequest(BaseModel):
+    query: str
+    top_k: Optional[int] = 3
+
+
+class MemoryStoreRequest(BaseModel):
+    category: str
+    content: str
+    importance: Optional[float] = 0.8
 
 
 class InnerOSIngestEvent(BaseModel):
     event_type: str
     title: str
     payload: Dict[str, Any]
-    source: Optional[str] = "finance-guardian"
+    source: Optional[str] = "30x-agentic-finance-guardian"
 
 
 @app.get("/health")
@@ -178,7 +200,7 @@ def ask_brain(req: AskBrainRequest):
         return {
             "query": req.query,
             "has_sufficient_information": False,
-            "answer": "No se encontraron manuales, SOPs ni registros de incidentes que coincidan con la consulta. Se recomienda consultar al Ingeniero Senior o revisar los manuales vigentes.",
+            "answer": "No se encontraron manuales, SOPs ni registros de incidentes que sustenten la consulta con el rigor requerido. Se recomienda consultar al Ingeniero Senior o revisar los manuales vigentes.",
             "consulted_sources": [],
             "citations": []
         }
@@ -198,7 +220,7 @@ def ask_brain(req: AskBrainRequest):
     return {
         "query": req.query,
         "has_sufficient_information": True,
-        "answer": qwen_res.get("text", "Respuesta basada en la documentación citada."),
+        "answer": qwen_res.get("text", "Respuesta fundamentada en la documentación citada."),
         "latency_seconds": qwen_res.get("latency_seconds", 0.0),
         "consulted_sources": list(set([c.title for c, _ in results])),
         "citations": citations
@@ -231,6 +253,18 @@ def search_knowledge(req: SearchRequest):
     }
 
 
+
+@app.post("/api/diagnostics/solve")
+def solve_diagnostic_alias(req: dict):
+    symptoms = req.get("incident_description") or req.get("symptoms") or "Incidente general"
+    client = req.get("client") or "AceroAndino"
+    diag = diagnostics_engine.diagnose_issue(
+        client=client,
+        symptoms=symptoms,
+        severity_hint="P1"
+    )
+    return diag.to_dict()
+
 @app.post("/api/diagnose")
 def run_diagnosis(req: DiagnosisRequest):
     diag = diagnostics_engine.diagnose_issue(
@@ -247,6 +281,18 @@ def get_onboarding(employee_id: str, role: Optional[str] = "Junior MSP Support E
     return curriculum.to_dict()
 
 
+@app.post("/api/onboarding/setup")
+def setup_onboarding(req: OnboardingSetupRequest):
+    res = onboarding_engine.setup_guided_onboarding(
+        employee_id=req.employee_id or "TECH-042",
+        department=req.department,
+        role=req.role,
+        objectives=req.objectives,
+        document_sources=req.document_sources
+    )
+    return res
+
+
 @app.post("/api/onboarding/validate")
 def validate_onboarding(req: OnboardingValidationRequest):
     result = onboarding_engine.validate_technician_knowledge(
@@ -260,7 +306,7 @@ def validate_onboarding(req: OnboardingValidationRequest):
 @app.post("/api/handoff/generate")
 def generate_handoff(req: HandoffRequest):
     handoff = continuity_engine.generate_shift_handoff(
-        shift_lead=req.shift_lead or "Rafael Lopez (Lead DevOps)",
+        shift_lead=req.shift_lead or "Rafael Lopez (Lead DevOps & NetEng)",
         target_shift=req.target_shift or "Turno Noche NOC (22:00 - 06:00 UTC)",
         notes_input=req.notes_input or ""
     )
@@ -269,15 +315,25 @@ def generate_handoff(req: HandoffRequest):
 
 @app.get("/api/handoff/history")
 def get_handoff_history():
-    return continuity_engine.get_handoff_history()
+    return continuity_engine.list_handoffs()
 
 
 @app.get("/api/memory/sessions")
 def get_memory_sessions():
     return {
-        "provider": "Cognee Memory Hierarchical Store (Prototype)",
+        "provider": "Cognee Memory Hierarchical Store (Prototype with Disk Persistence)",
         "memories": cognee_memory.list_memories()
     }
+
+
+@app.post("/api/memory/sessions")
+def store_memory_session(req: MemoryStoreRequest):
+    mem = cognee_memory.store_memory(
+        category=req.category,
+        content=req.content,
+        importance=req.importance or 0.8
+    )
+    return mem
 
 
 @app.get("/api/integrations")
@@ -288,13 +344,13 @@ def get_integrations():
                 "name": "Mycelium Knowledge Graph API",
                 "mode": "PROTOTYPE_INDEPENDENT",
                 "status": "OPERATIONAL_SANDBOX",
-                "description": "Generador de grafos de entidades semánticas conforme a los requisitos del desafío 30X.",
+                "description": "Generador de grafos de entidades semánticas conforme a la especificación de Mycelium Knowledge Graph.",
                 "is_simulated": True
             },
             {
                 "name": "Cognee Memory Layer",
                 "mode": "LOCAL_HIERARCHICAL_RECALL",
-                "status": "ACTIVE",
+                "status": "ACTIVE_PERSISTENT",
                 "description": "Almacenamiento persistente de decisiones y contexto histórico entre turnos.",
                 "is_simulated": True
             },
@@ -315,7 +371,7 @@ def get_audit_trail():
     return {
         "chain_length": len(audit_ledger.chain),
         "integrity_verified": verification.get("valid", False),
-        "mechanism_notice": "Algoritmo SHA-256 opera como detector matemático de manipulación y alteración de registros.",
+        "mechanism_notice": "Algoritmo SHA-256 opera como detector matemático de manipulación y trazabilidad de registros.",
         "verification_report": verification,
         "blocks": audit_ledger.chain
     }
