@@ -9,7 +9,7 @@
 - **Vertical Seleccionada:** **OPERACIONES** (IT Managed Service Providers & Soporte Tecnológico — Caso Inspirado en PC Doctor).
 - **Persona Protagonista:** Nuevo **Responsable de Operaciones / NOC Lead** que se incorpora a la compañía en su primer día.
 - **Narrativa Central:** El recorrido del usuario desde su primer ingreso, la entrevista de rol, la selección recomendada de fuentes, la activación del equipo de agentes especializados, la primera consulta útil con citación exacta, y la resolución de incidentes con memoria reutilizable.
-- **URL Demostración Pública:** `https://second-brain.pcdoctor.ai` (o `http://192.168.1.5:8156`).
+- **URL Demostración Pública:** `https://second-brain.pcdoctor.ai` .
 - **Aviso de Integridad:** *Prototipo independiente construido para el reto oficial Mycelium AI en Hackathon 30X Makers.*
 
 ---

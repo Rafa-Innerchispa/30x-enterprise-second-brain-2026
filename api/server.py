@@ -121,7 +121,7 @@ def health_check():
         "host": "ralfiia-amd",
         "port": 8156,
         "mode": mycelium.mode,
-        "qwen_vllm_loopback": "http://127.0.0.1:8000/v1"
+        "qwen_vllm_loopback": "local_vllm_rocm"
     }
 
 
@@ -133,7 +133,7 @@ def inneros_manifest():
         "description": "InnerOS Enterprise Second Brain for MSP Operations, Technical Diagnostics and Incident Memory",
         "ecosystem": "InnerChispa AI Labs",
         "runtime": {
-            "node": "ralfiia-amd (192.168.1.5)",
+            "node": "ralfiia-amd (Sovereign Node)",
             "port": 8156,
             "gpu": "AMD Radeon AI PRO R9700 (32GB VRAM)",
             "model": "QuantTrio/Qwen3-Coder-30B-A3B-Instruct-AWQ"
