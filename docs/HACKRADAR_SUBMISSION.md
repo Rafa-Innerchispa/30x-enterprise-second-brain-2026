@@ -14,6 +14,8 @@
 - **URL Demostración Pública:** [https://second-brain.pcdoctor.ai](https://second-brain.pcdoctor.ai)
 - **Host de Inferencia Local:** AMD 1.5 (`ralfiia-amd` — Radeon AI PRO R9700 32GB, Qwen3-Coder-30B local vLLM).
 - **Repositorio Oficial:** [https://github.com/Rafa-Innerchispa/30x-enterprise-second-brain-2026](https://github.com/Rafa-Innerchispa/30x-enterprise-second-brain-2026)
+- **Video de Pitch Corporativo 1080p:** [`docs/enterprise_second_brain_pitch_1080p.mp4`](https://github.com/Rafa-Innerchispa/30x-enterprise-second-brain-2026/blob/main/docs/enterprise_second_brain_pitch_1080p.mp4) (Locución profesional en español + subtítulos sincronizados)
+- **Subtítulos Sincronizados:** [`docs/subtitles.srt`](https://github.com/Rafa-Innerchispa/30x-enterprise-second-brain-2026/blob/main/docs/subtitles.srt)
 - **Declaración de Integridad:** *Prototipo de desarrollo independiente inspirado en la arquitectura, metodología y conceptos públicos de Mycelium AI.*
 
 ---
@@ -32,6 +34,7 @@ Las empresas de soporte tecnológico y proveedores de servicios gestionados (MSP
 
 | Requisito del Brief Oficial Mycelium | Estado | Evidencia / Implementación en el Prototipo |
 | :--- | :---: | :--- |
+| **Landing Cinematográfica (CreatorCore)** | **CUMPLE (PASS)** | Entrada editorial de alto impacto (*Tu empresa sabe mucho. Ahora puede recordarlo*), canvas interactivo 60fps de la malla de conocimiento y presentación de los 3 agentes. |
 | **Enfoque No-Code / Prototipo Aceptado** | **CUMPLE (PASS)** | Prototipo funcional navegable con interfaz premium, sin requerir acceso a repositorios cerrados del patrocinador. |
 | **Área Empresarial Específica** | **CUMPLE (PASS)** | **OPERACIONES / NOC** para servicios tecnológicos (MSP), inspirada en la operación real de PC Doctor. |
 | **Persona Protagonista Definida** | **CUMPLE (PASS)** | Nuevo Responsable de Operaciones de soporte TI en su primer día de trabajo. |

@@ -1,164 +1,119 @@
-# Enterprise Second Brain (InnerChispa AI Labs)
+# Enterprise Second Brain — Mycelium Challenge
+## Tu empresa sabe mucho. Ahora puede recordarlo.
 
-> **Hackathon 30X Makers** — Vertical: *Segundo Cerebro para Empresas & Gestión del Conocimiento*  
-> **Participante:** InnerChispa AI Labs (`Rafa-Innerchispa`)  
-> **Modo de Integración:** `PROTOTYPE_INDEPENDENT` (Conforme a los lineamientos del desafío hasta confirmación de credenciales oficiales Mycelium)  
-> **Inferencia Local Soberana:** Servidor AMD ROCm (Radeon AI PRO R9700 32GB VRAM / Qwen3-Coder-30B)  
-> **Garantía Técnica:** Citaciones Exactas (Grounded Citations con Hash SHA-256) & Libro Criptográfico de Auditoría Inmutable.  
-> **Puerto Productivo:** `8156`
-
----
-
-## 1. Visión General
-
-**Enterprise Second Brain** transforma la base de conocimiento operacional, los manuales de procedimientos (SOPs), las guías de infraestructura y los registros históricos de incidentes de un Managed Service Provider (MSP) en un cerebro empresarial activo, verificado y contextual.
-
-Diseñado bajo la estética de herramientas empresariales de alto rendimiento (Linear / Notion / Vercel en Dark Mode `#0B0B16`), el sistema mitiga activamente las alucinaciones de la IA corporativa mediante dos garantías de alta fidelidad:
-1. **Citaciones Basadas en Evidencias (Grounded Citations):** Cada respuesta, diagnóstico o recomendación técnica va obligatoriamente acompañada de su cita textual exacta (`quote`) y el hash SHA-256 de 64 caracteres del fragmento canónico fuente.
-2. **Rechazo Seguro por Insuficiencia:** Si la información solicitada no se encuentra explícitamente en el corpus corporativo validado, el modelo responde unívocamente indicando información insuficiente en lugar de inventar configuraciones de red o comandos de soporte.
+> **Hackathon 30X Makers** — Reto Oficial: **MYCELIUM** (*Onboarding para un Área Empresarial y Tres Casos de Uso de Alto Valor*)  
+> **Candidatura Oficial Única:** InnerChispa AI Labs (`Rafa-Innerchispa`)  
+> **Vertical Seleccionada:** **OPERACIONES** (*IT Managed Service Providers, NOC & Soporte Tecnológico — Caso Inspirado en PC Doctor*)  
+> **Persona Protagonista:** Nuevo **Responsable de Operaciones / Supervisor NOC** en su primer día.  
+> **Demostración Pública:** [https://second-brain.pcdoctor.ai](https://second-brain.pcdoctor.ai)  
+> **Host Soberano:** AMD 1.5 ROCm (`ralfiia-amd` — Radeon AI PRO R9700 32GB / Qwen3-Coder-30B local vLLM)  
+> **Video Corporativo 1080p:** [`docs/enterprise_second_brain_pitch_1080p.mp4`](docs/enterprise_second_brain_pitch_1080p.mp4) (Locución en español + subtítulos sincronizados)  
+> **Integridad Técnica:** *Prototipo independiente conforme al brief del hackathon; mitigación activa de alucinaciones con citación textual y sellos SHA-256.*
 
 ---
 
-## 2. Los Tres Casos de Uso Críticos del MSP
+## 1. Landing Cinematográfica (Estilo CreatorCore)
 
-### Caso de Uso A — Diagnóstico Técnico Inteligente
-Ante fallas complejas de clientes (por ejemplo: tormentas de bucles Spanning Tree en MikroTik RouterOS, agotamiento de subredes DHCP en switches Cisco Meraki MS-series, o interrupciones de túneles VPN IPsec en AWS VPC):
-- El motor recupera los fragmentos pertinentes de los SOPs oficiales de la compañía.
-- Genera un plan de mitigación en 4 pasos estructurados: *Causa Raíz Probable*, *Acción Inmediata*, *Comando de Verificación*, y *Procedimiento de Rollback*.
-- Enlaza cada paso a su cita canónica con hash SHA-256 verificable.
-
-### Caso de Uso B — Onboarding Acelerado y Evaluación Automatizada
-Reduce el tiempo de integración de nuevos ingenieros de soporte de semanas a días:
-- Currículo estructurado en 3 fases: *Fundamentos de Red y Topologías*, *Protocolos de Escalado y Sev-1*, y *Resolución de Incidentes Avanzados*.
-- Evaluador automatizado impulsado por Qwen 30B que califica interactivamente las respuestas del postulante contra los criterios de evaluación del SOP, otorgando puntaje porcentual (0-100%), feedback constructivo y dictamen (`APROBADO` / `REINTENTAR`).
-
-### Caso de Uso C — Continuidad Operacional y Relevo de Turno (Shift Handoff)
-Resuelve la fuga de contexto entre turnos de guardia 24/7:
-- Agrega tickets resueltos, incidentes abiertos y notas de guardia.
-- Redacta el informe de relevo estructurado (*Incidentes Abiertos*, *Acciones Pendientes*, *Sistemas en Monitoreo Reforzado*).
-- Registra el relevo en el **Audit Ledger SHA-256**, garantizando trazabilidad total e integridad verificable mediante SHA-256.
+Inspirada en los patrones visuales y la tipografía editorial de [CreatorCore](https://creatorcore.ai), la plataforma incorpora una entrada de alto impacto para jurados y evaluadores:
+- **Titular Editorial:**  
+  *Tu empresa sabe mucho. Ahora puede recordarlo.*
+- **Topología Interactiva en Vivo (Canvas 60fps):** Visualización de la malla neural de Mycelium conectando runbooks, telemetría, el núcleo de inferencia, los 4 agentes y el ledger inmutable.
+- **Presentación Visual de los Agentes:** Tarjetas dedicadas para **Cordy**, **Bolete** y **Shiitake** con accesos directos de 1 clic a sus casos de uso.
+- **Acceso Inmediato:** Botón principal *"Comienza con tu segundo cerebro"* y botón secundario *"Explorar demostración"*.
 
 ---
 
-## 3. Navegación del SaaS (9 Secciones)
+## 2. Experiencia del Jurado: Recorrido Guiado en 7 Etapas
 
-El frontend web interactivo (servido en `http://192.168.1.5:8156/`) cuenta con 9 secciones completas:
-
-1. **Overview (Dashboard de Mando):** Métricas clave en tiempo real: volumen de chunks indexados, precisión de citaciones (100%), diagnósticos ejecutados, índice de aprobación de onboarding y estado de salud del clúster ROCm.
-2. **Ask Your Brain:** Asistente conversacional con recuperación RAG fundamentada, selector de temperatura y visualización interactiva de citas con hashes SHA-256.
-3. **Knowledge Base:** Explorador dinámico de manuales, runbooks y SOPs empresariales, con desglose bloque por bloque y verificación matemática de integridad.
-4. **Knowledge Graph:** Grafo semántico interactivo renderizado en SVG que visualiza las relaciones bidireccionales entre procedimientos (SOPs), tecnologías (Cisco, MikroTik, AWS) e incidentes resueltos.
-5. **Technical Diagnostics (Caso A):** Módulo de análisis forense y resolución de fallas con consola de incidentes en vivo.
-6. **Employee Onboarding (Caso B):** Academia interactiva de capacitación con cuestionarios evaluados en tiempo real por el modelo local.
-7. **Operational Handoff (Caso C):** Generador de actas de cambio de turno con firma criptográfica.
-8. **Memory (Cognee Pipeline):** Adaptador de memoria semántica y cognitiva para ingestión jerárquica de conocimiento empresarial.
-9. **Integrations & InnerOS:** Bus de eventos bidireccional y manifiesto de capacidades para integración con el ecosistema corporativo.
-
----
-
-## 4. Arquitectura Técnica
-
+El sistema guía al evaluador en una secuencia fluida:
 ```
-                  ┌──────────────────────────────────────────────┐
-                  │          Dashboard Web SaaS (:8156)          │
-                  │ Linear / Notion Dark Mode (#0B0B16 & #8B5CF6)│
-                  └──────────────────────┬───────────────────────┘
-                                         │ REST API
-                                         ▼
-                  ┌──────────────────────────────────────────────┐
-                  │           FastAPI Knowledge Server           │
-                  └──────┬───────────────┬───────────────┬───────┘
-                         │               │               │
-                         ▼               ▼               ▼
-                 ┌──────────────┐┌──────────────┐┌──────────────┐
-                 │  Technical   ││   Employee   ││ Operational  │
-                 │ Diagnostics  ││  Onboarding  ││  Continuity   │
-                 │   (Case A)   ││   (Case B)   ││   (Case C)   │
-                 └──────┬───────┘└──────┬───────┘└──────┬───────┘
-                        │               │               │
-                        └───────┬───────┴───────────────┘
-                                │
-                                ▼
-                  ┌──────────────────────────────┐
-                  │    Grounded Search Engine    │
-                  │   Exact Quotes + SHA256 Chunks│
-                  └─────────────┬────────────────┘
-                                │
-               ┌────────────────┴────────────────┐
-               ▼                                 ▼
-   ┌───────────────────────┐         ┌───────────────────────┐
-   │  Local AMD ROCm Qwen  │         │ Cryptographic Ledger  │
-   │  (vLLM In-House 30B)  │         │  (SHA-256 Hash Chain) │
-   └───────────────────────┘         └───────────────────────┘
-               ▲                                 ▲
-               │                                 │
-   ┌───────────────────────┐         ┌───────────────────────┐
-   │    Mycelium Adapter   │         │    InnerOS Bus        │
-   │(PROTOTYPE_INDEPENDENT)│         │ (Cross-Event Ingest)  │
-   └───────────────────────┘         └───────────────────────┘
+1. Landing ➔ 2. Entrevista ➔ 3. Fuentes ➔ 4. Permisos ➔ 5. Agentes ➔ 6. Primer Día ➔ 7. Consulta Útil & Memoria
 ```
 
----
+### A. Bienvenida y Entrevista de Rol
+Calibra la empresa (*PC Doctor / MSP Tech Services*), departamento (*Operaciones / NOC*), cargo (*Responsable de Operaciones*), responsabilidades críticas y el objetivo de reducir el MTTR en un 40%.
 
-## 5. Integración con Mycelium (Transparencia Total)
+### B. Mapa de Conocimiento (2 Fuentes Clave Recomendadas)
+Siguiendo la guía oficial de [Primeros Pasos Mycelium](https://mycelium-ai.co/es/primeros-pasos), se conectan dos fuentes maestras:
+1. **SOPs Técnicos Cisco & MikroTik** (Conectada · Solo lectura verificada · Hashes SHA-256).
+2. **InnerOS Telemetría & Incident Ledger** (Conectada · Auditoría inmutable de eventos).
+- *Demostración:* Sistema de ticketing NOC simulado.
+- *Roadmap Futuro:* Conectores para Gmail, Notion, Drive, WhatsApp y GitHub.
 
-Conforme a las pautas del Hackathon 30X Makers:
-- El proyecto opera en modo `PROTOTYPE_INDEPENDENT`.
-- Implementa un adaptador de abstracción desacoplado (`adapters/mycelium_adapter.py`) que replica el esquema de almacenamiento de grafos y entidades de Mycelium.
-- Permite la migración inmediata hacia las credenciales de producción de Mycelium una vez sean provistas, sin requerir cambios arquitectónicos en los módulos de negocio.
+### C. Permisos, Aislamiento y Human-in-the-Loop (HITL)
+- Matriz RBAC (Admin, Tech Lead, L1 Support, Auditor).
+- Aislamiento estricto multinquilino (conocimiento interno vs tenants de clientes).
+- **HITL Obligatorio:** Ninguna remediación activa se ejecuta sin aprobación expresa de un operador humano.
+- Fuentes maestras en solo lectura para evitar contaminación de runbooks.
 
----
+### D. El Equipo Oficial de Agentes Mycelium
+- **Cordy (Tecnología & Diagnóstico):** Especialista en redes, conmutación Cisco/MikroTik y citación textual con hash SHA-256 (Caso A).
+- **Bolete (Operaciones & Continuidad):** Especialista en guardia NOC, seguimiento de tickets y relevos sellados (Caso C).
+- **Shiitake (Personas & Capacitación):** Tutor técnico de nuevos ingenieros con rutas formativas y exámenes contextuales (Caso B).
+- **Amanita (Gobernanza & Políticas):** Guardián conceptual de SLAs, límites de autorización y auditoría.
 
-## 6. Integración Privada InnerOS (Cross-Event Bridge)
-
-Enterprise Second Brain se conecta nativamente al bus de eventos corporativo de InnerOS:
-- **Manifiesto:** `GET /api/inneros/manifest` expone metadatos de interoperabilidad, hooks de ingestión y capacidades cognitivas.
-- **Ingestión Cruzada Verificada:** El sistema ingiere eventos del **Agentic Finance Guardian** (`FINANCE_INFLOW_DISTRIBUTED`) transformándolos en conocimiento operativo indexado para consultas financieras sin contaminación de datos ni fuga de credenciales.
-
----
-
-## 7. Pruebas Automatizadas Verificadas
-
-La suite completa en `tests/run_tests.py` ejecuta 7 suites de validación técnica:
-1. `test_chunk_hashing_and_metadata`: Hashing SHA-256 determinista de bloques Markdown.
-2. `test_grounded_search_and_citations`: Extracción estricta de citas textuales y cálculo de relevancia.
-3. `test_insufficient_information_handling`: Rechazo seguro ante consultas fuera del corpus.
-4. `test_case_a_technical_diagnostics`: Diagnóstico estructurado de incidentes de red.
-5. `test_case_b_onboarding_and_quiz_evaluation`: Evaluación automatizada de respuestas técnicas.
-6. `test_case_c_shift_handoff`: Consolidación y sellado de relevos de turno.
-7. `test_audit_ledger_tampering_detection`: Detección matemática de manipulación en el libro de auditoría.
-
-Resultado verificado:
-```
-Ran 7 tests in 13.741s — OK (All tests passed)
-```
+### E. Primer Día, Rutina Operativa y Primera Consulta Útil
+- **Rutina Operativa Diaria:** 08:00 Relevo con Bolete ➔ 11:30 Diagnóstico con Cordy ➔ 15:00 Capacitación con Shiitake ➔ 17:00 Cierre y firma criptográfica.
+- **Tu Primera Semana:** Cronograma visual del valor acumulado de Día 1 a Día 5.
+- **Primera Consulta en Vivo con Cordy:** Falla de puerto err-disabled por BPDU Guard en switch Cisco Catalyst. Cordy resuelve en 1.5 segundos citando textualmente el runbook verificado con sello SHA-256.
+- **Ciclo Agéntico Completo:** Botón *"Guardar en Memoria Reutilizable"*, cerrando el ciclo:
+  $$\text{Observar} \longrightarrow \text{Recordar} \longrightarrow \text{Razonar} \longrightarrow \text{Validar} \longrightarrow \text{Aprender} \longrightarrow \text{Reutilizar}$$
+- **Exportación Markdown:** Descarga en 1 clic de `mycelium_onboarding_resumen.md`.
+- **Evolución Futura:** Conversión de procedimientos recurrentes en *Skills Empresariales* ejecutables.
 
 ---
 
-## 8. Pitch Script (60 - 90 Segundos)
+## 3. Los Tres Casos de Uso Oficiales
 
-> *"En las empresas de tecnología y soporte de IT, el conocimiento más valioso vive disperso en la cabeza de los ingenieros más experimentados o enterrado en cientos de páginas de manuales que nadie lee durante una crisis.*
->
-> *Presentamos Enterprise Second Brain, desarrollado por InnerChispa AI Labs para el Hackathon 30X Makers.*
->
-> *No es simplemente otro chat corporativo: es un motor de gestión del conocimiento de grado de misión crítica. Cuando ocurre un incidente de red, nuestro motor diagnostica la falla en segundos citando textualmente el manual oficial con un hash criptográfico SHA-256 que permite verificar la fuente con total fidelidad. Si el sistema no sabe la respuesta, lo declara con total transparencia en vez de arriesgar la infraestructura del cliente.*
->
-> *Además, resuelve la rotación de personal mediante una academia interactiva que evalúa automáticamente a los nuevos técnicos contra los manuales oficiales, y genera relevos de turno auditables entre guardias de soporte.*
->
-> *Todo se ejecuta de forma 100% soberana y privada en nuestro servidor AMD local con Qwen 30B, integrado a través de una arquitectura desacoplada lista para conectarse a Mycelium y al bus operacional de InnerOS. Conocimiento verificado con citas textuales rigurosas y total soberanía corporativa."*
+### Caso A — Cordy: Diagnóstico Técnico Inteligente
+Recupera fragmentos canónicos de SOPs ante fallas de conmutación STP, VLANs o DHCP. Entrega causa raíz, acción correctiva, comando de verificación y cita textual con hash SHA-256.
+
+### Caso B — Shiitake: Capacitación de Nuevos Técnicos
+Currículo guiado por roles y evaluador interactivo que califica respuestas de postulantes contra los SOPs corporativos, otorgando puntaje, feedback y dictamen (`APROBADO` / `REINTENTAR`).
+
+### Caso C — Bolete: Continuidad y Relevos NOC
+Agrega eventos de guardia, redacta el informe de relevo estructurado y lo sella en el **Audit Ledger SHA-256**, garantizando trazabilidad total e inmutabilidad verificable.
 
 ---
 
-## 9. Despliegue y Ejecución Local
+## 4. Producción Audiovisual Corporativa
+
+Se incluye la producción automatizada del video de pitch oficial:
+- **Video Master:** [`docs/enterprise_second_brain_pitch_1080p.mp4`](docs/enterprise_second_brain_pitch_1080p.mp4)
+- **Formato:** 1920x1080 Full HD a 60fps, 1:51 minutos de duración.
+- **Locución:** Síntesis neural en español de alta calidad (Piper TTS modelo `es_ES-sharvard-medium`).
+- **Subtítulos:** Sincronizados y formateados con estética CreatorCore ([`docs/subtitles.srt`](docs/subtitles.srt)).
+- **Interacción Real:** Grabación en vivo mediante Playwright sobre el frontend y backend reales en AMD 1.5.
+
+---
+
+## 5. Galería de Capturas Verificadas
+
+| Escena / Flujo | Captura Verificada |
+| :--- | :--- |
+| **Landing Cinematográfica** | [`docs/screenshots/mycelium-cinematic-landing.png`](docs/screenshots/mycelium-cinematic-landing.png) |
+| **Paso A: Entrevista de Rol** | [`docs/screenshots/mycelium-step-a-interview.png`](docs/screenshots/mycelium-step-a-interview.png) |
+| **Paso B: Mapa de 2 Fuentes** | [`docs/screenshots/mycelium-step-b-sources.png`](docs/screenshots/mycelium-step-b-sources.png) |
+| **Paso C: Permisos & HITL** | [`docs/screenshots/mycelium-step-c-governance.png`](docs/screenshots/mycelium-step-c-governance.png) |
+| **Paso D: Equipo de Agentes** | [`docs/screenshots/mycelium-step-d-agents.png`](docs/screenshots/mycelium-step-d-agents.png) |
+| **Paso E: Primer Día & Cordy** | [`docs/screenshots/second-brain-onboarding-verified.png`](docs/screenshots/second-brain-onboarding-verified.png) |
+| **Caso A: Diagnóstico (Cordy)** | [`docs/screenshots/mycelium-case-a-cordy.png`](docs/screenshots/mycelium-case-a-cordy.png) |
+| **Caso B: Training (Shiitake)** | [`docs/screenshots/mycelium-case-b-shiitake.png`](docs/screenshots/mycelium-case-b-shiitake.png) |
+| **Caso C: Handoff (Bolete)** | [`docs/screenshots/mycelium-case-c-bolete.png`](docs/screenshots/mycelium-case-c-bolete.png) |
+| **Dashboard Escritorio** | [`docs/screenshots/second-brain-desktop-verified.png`](docs/screenshots/second-brain-desktop-verified.png) |
+| **Dashboard Móvil** | [`docs/screenshots/second-brain-mobile-verified.png`](docs/screenshots/second-brain-mobile-verified.png) |
+
+---
+
+## 6. Ejecución y Pruebas
 
 ```bash
-# 1. Crear entorno virtual
-python3 -m venv .venv && source .venv/bin/activate
+# Servidor backend con loopback local Qwen 30B vLLM
+python3 -m uvicorn api.server:app --host 0.0.0.0 --port 8156
 
-# 2. Instalar dependencias
-pip install fastapi uvicorn requests playwright
+# Ejecutar suite de pruebas unitarias
+python3 tests/run_tests.py
 
-# 3. Iniciar el servidor SaaS en el puerto 8156
-uvicorn api.server:app --host 0.0.0.0 --port 8156
+# Ejecutar prueba de integración cruzada
+pytest tests/test_inneros_cross_event.py
 ```
-Acceso Web: `http://localhost:8156` o `http://192.168.1.5:8156`.

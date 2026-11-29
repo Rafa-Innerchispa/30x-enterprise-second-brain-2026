@@ -80,7 +80,11 @@
     </div>
 
     <!-- Navigation Menu (9 Sections) -->
+        <!-- Navigation Menu (10 Sections) -->
     <nav class="flex-1 p-3 space-y-1 text-xs font-medium overflow-y-auto">
+      <button onclick="navigateTab('landing')" id="nav-landing" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-white bg-[#708238]/30 border border-[#84CC16]/40 transition">
+        <i class="fa-solid fa-house w-4 text-[#84CC16]"></i> Inicio / Landing
+      </button>
       <button onclick="navigateTab('overview')" id="nav-overview" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-white bg-brainSurface border border-brainBorder transition">
         <i class="fa-solid fa-compass w-4 text-brainPrimary"></i> Overview (Amanita)
       </button>
@@ -153,6 +157,230 @@
 
     <!-- Main Workspace -->
     <main class="flex-1 overflow-y-auto p-6 space-y-6">
+
+<!-- ================= SECTION 0: CINEMATIC CREATORCORE LANDING ================= -->
+<section id="section-landing" class="space-y-12 pb-16">
+  
+  <!-- Hero Section Editorial -->
+  <div class="relative overflow-hidden rounded-3xl bg-gradient-to-b from-[#121820] via-[#0D1117] to-[#0B0E14] border border-[#708238]/40 p-8 sm:p-14 shadow-2xl">
+    
+    <!-- Ambient Glow Backgrounds -->
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-[#708238]/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-[#84CC16]/10 rounded-full blur-3xl pointer-events-none"></div>
+    
+    <div class="relative z-10 max-w-4xl space-y-6">
+      
+      <!-- Eyebrow Pill -->
+      <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#1A232D] border border-[#708238]/50 shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-[#84CC16] animate-ping"></span>
+        <span class="text-[10px] font-mono tracking-widest text-[#A3B18A] uppercase font-bold">MYCELIUM ENTERPRISE · HACKATHON 30X MAKERS</span>
+        <span class="text-slate-600">|</span>
+        <span class="text-[10px] font-mono text-[#84CC16]">VERTICAL: OPERACIONES</span>
+      </div>
+
+      <!-- Main Headline (CreatorCore Typography Style) -->
+      <h1 class="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white leading-[1.08] font-sans">
+        Tu empresa sabe mucho.<br>
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#A3B18A] via-[#84CC16] to-[#4ADE80]">Ahora puede recordarlo.</span>
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed font-light">
+        Un cerebro empresarial autónomo y soberano diseñado para equipos de soporte tecnológico y MSPs. Conecta runbooks, telemetría y SOPs con agentes especializados que diagnostican fallas, capacitan técnicos y sellan relevos sin pérdida de contexto.
+      </p>
+
+      <!-- Primary Action Buttons -->
+      <div class="flex flex-wrap items-center gap-3 pt-2">
+        <button onclick="openMyceliumOnboarding(0)" id="hero-btn-start" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#708238] to-[#84CC16] text-slate-950 font-bold hover:brightness-110 shadow-lg shadow-[#708238]/30 transition text-sm flex items-center gap-3 group">
+          <span>Comienza con tu segundo cerebro</span>
+          <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+        </button>
+        <button onclick="navigateTab('overview')" id="hero-btn-demo" class="px-6 py-3.5 rounded-xl bg-[#121820] hover:bg-[#1E293B] text-slate-200 border border-slate-700 font-semibold text-sm transition flex items-center gap-2">
+          <span>Explorar demostración</span>
+          <i class="fa-solid fa-compass text-[#84CC16]"></i>
+        </button>
+        <button onclick="openMyceliumOnboarding(4)" class="px-5 py-3.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-amber-300 border border-amber-500/30 text-xs font-semibold transition flex items-center gap-2">
+          <i class="fa-solid fa-bolt text-amber-400"></i>
+          <span>Primer Día en Vivo</span>
+        </button>
+      </div>
+
+      <!-- Trust & Integrity Indicators -->
+      <div class="pt-6 border-t border-slate-800/80 flex flex-wrap items-center gap-6 text-xs text-slate-400">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-microchip text-[#84CC16]"></i>
+          <span>Inferencia Local Soberana (Qwen 30B en AMD 1.5)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-shield-halved text-emerald-400"></i>
+          <span>Citación Textual &amp; Hashes SHA-256</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-user-shield text-cyan-400"></i>
+          <span>Human-in-the-Loop Obligatorio</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Interactive Neural Mesh Canvas: Visualización del Cerebro Empresarial -->
+  <div class="rounded-3xl bg-[#0D1117] border border-[#1E293B] p-6 sm:p-8 space-y-4 shadow-xl">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+      <div>
+        <div class="text-[10px] font-mono text-[#84CC16] uppercase font-bold tracking-widest">TOPOLOGÍA EN VIVO</div>
+        <h3 class="text-lg font-bold text-white flex items-center gap-2 mt-0.5">
+          <i class="fa-solid fa-circle-nodes text-[#84CC16]"></i>
+          <span>Malla de Conocimiento Mycelium: Fuentes, Agentes y Ledger</span>
+        </h3>
+        <p class="text-xs text-slate-400">Transmisión continua de contexto entre runbooks oficiales, telemetría y agentes especializados.</p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="px-2.5 py-1 rounded bg-[#708238]/20 border border-[#84CC16]/40 text-[#84CC16] text-[10px] font-mono font-bold flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#84CC16] animate-pulse"></span> 8 Nodos Activos
+        </span>
+      </div>
+    </div>
+    
+    <!-- Canvas Element -->
+    <div class="relative w-full h-80 rounded-2xl bg-[#080B10] border border-slate-800/80 overflow-hidden">
+      <canvas id="mycelium-mesh-canvas" class="w-full h-full block"></canvas>
+      <div class="absolute bottom-3 left-3 text-[10px] font-mono text-slate-500 bg-slate-950/70 px-2 py-1 rounded border border-slate-800 pointer-events-none">
+        Pulso de información activo · Citación exacta con SHA-256
+      </div>
+    </div>
+  </div>
+
+  <!-- Presentación Visual de los Agentes Especializados (Cordy, Bolete, Shiitake) -->
+  <div class="space-y-4">
+    <div class="text-center max-w-xl mx-auto space-y-1">
+      <div class="text-[10px] font-mono text-[#84CC16] uppercase font-bold tracking-widest">EL EQUIPO AGÉNTICO</div>
+      <h2 class="text-2xl font-bold text-white">Especialistas que colaboran, no un bot genérico</h2>
+      <p class="text-xs text-slate-400">Cada agente asume una responsabilidad operativa clara dentro del ciclo de soporte.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
+      
+      <!-- Card Cordy -->
+      <div class="rounded-2xl bg-gradient-to-b from-[#121820] to-[#0A0E14] border border-emerald-500/40 p-6 space-y-4 shadow-lg flex flex-col justify-between">
+        <div class="space-y-3">
+          <div class="flex justify-between items-start">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center font-bold text-xl shadow-md">
+              C
+            </div>
+            <span class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[10px] font-bold">CASO A</span>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">Cordy</h3>
+            <div class="text-xs text-emerald-400 font-medium">Tecnología &amp; Diagnóstico de Redes</div>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Analiza topologías, aísla bucles Spanning Tree (STP), fallas de VLANs y DHCP en switches Cisco y MikroTik. Responde con citas textuales de runbooks oficiales y firma con hashes SHA-256.
+          </p>
+        </div>
+        <button onclick="navigateTab('diag')" class="w-full py-2.5 rounded-xl bg-emerald-950/40 hover:bg-emerald-900/60 border border-emerald-500/40 text-emerald-300 font-semibold text-xs flex items-center justify-center gap-2 transition">
+          <span>Probar Diagnóstico con Cordy</span>
+          <i class="fa-solid fa-arrow-right text-[10px]"></i>
+        </button>
+      </div>
+
+      <!-- Card Bolete -->
+      <div class="rounded-2xl bg-gradient-to-b from-[#121820] to-[#0A0E14] border border-cyan-500/40 p-6 space-y-4 shadow-lg flex flex-col justify-between">
+        <div class="space-y-3">
+          <div class="flex justify-between items-start">
+            <div class="w-12 h-12 rounded-2xl bg-cyan-500/20 text-cyan-400 border border-cyan-500/40 flex items-center justify-center font-bold text-xl shadow-md">
+              B
+            </div>
+            <span class="px-2.5 py-1 rounded bg-cyan-500/20 text-cyan-300 font-mono text-[10px] font-bold">CASO C</span>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">Bolete</h3>
+            <div class="text-xs text-cyan-400 font-medium">Operaciones &amp; Continuidad NOC</div>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Custodia la guardia 24/7. Mantiene la memoria de incidentes abiertos, asegura que no se pierda contexto entre turnos y sella el relevo operacional con trazabilidad criptográfica inmutable.
+          </p>
+        </div>
+        <button onclick="navigateTab('handoff')" class="w-full py-2.5 rounded-xl bg-cyan-950/40 hover:bg-cyan-900/60 border border-cyan-500/40 text-cyan-300 font-semibold text-xs flex items-center justify-center gap-2 transition">
+          <span>Ver Relevos Sellados de Bolete</span>
+          <i class="fa-solid fa-arrow-right text-[10px]"></i>
+        </button>
+      </div>
+
+      <!-- Card Shiitake -->
+      <div class="rounded-2xl bg-gradient-to-b from-[#121820] to-[#0A0E14] border border-amber-500/40 p-6 space-y-4 shadow-lg flex flex-col justify-between">
+        <div class="space-y-3">
+          <div class="flex justify-between items-start">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-400 border border-amber-500/40 flex items-center justify-center font-bold text-xl shadow-md">
+              S
+            </div>
+            <span class="px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 font-mono text-[10px] font-bold">CASO B</span>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">Shiitake</h3>
+            <div class="text-xs text-amber-400 font-medium">Personas &amp; Capacitación Técnica</div>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Tutor inteligente de nuevos técnicos. Diseña rutas de aprendizaje basadas en los SOPs de la empresa y aplica evaluaciones contextuales con scoring explicativo y justificaciones normativas.
+          </p>
+        </div>
+        <button onclick="navigateTab('onboarding')" class="w-full py-2.5 rounded-xl bg-amber-950/40 hover:bg-amber-900/60 border border-amber-500/40 text-amber-300 font-semibold text-xs flex items-center justify-center gap-2 transition">
+          <span>Evaluar Técnicos con Shiitake</span>
+          <i class="fa-solid fa-arrow-right text-[10px]"></i>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Experiencia Guiada para el Jurado -->
+  <div class="rounded-2xl bg-gradient-to-r from-[#121820] to-[#0E1520] border border-[#708238]/50 p-6 space-y-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <span class="text-[10px] font-mono text-[#84CC16] uppercase font-bold tracking-wider">GUÍA OFICIAL PARA EL JURADO</span>
+        <h3 class="text-base font-bold text-white mt-0.5">Recorrido Completo del Reto en 7 Etapas</h3>
+        <p class="text-xs text-slate-400">Sigue la experiencia paso a paso desde el primer contacto hasta la resolución del incidente.</p>
+      </div>
+      <button onclick="openMyceliumOnboarding(0)" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#708238] to-[#84CC16] text-slate-950 font-bold text-xs flex items-center gap-2 hover:brightness-110 shadow-md transition shrink-0">
+        <i class="fa-solid fa-play"></i>
+        <span>Iniciar Recorrido del Jurado</span>
+      </button>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-7 gap-2 text-center text-[10px]">
+      <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800">
+        <div class="font-bold text-[#84CC16] font-mono">1. Landing</div>
+        <div class="text-slate-400 text-[9px] mt-0.5">Propuesta editorial</div>
+      </div>
+      <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800">
+        <div class="font-bold text-white font-mono">2. Entrevista</div>
+        <div class="text-slate-400 text-[9px] mt-0.5">Calibración rol NOC</div>
+      </div>
+      <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800">
+        <div class="font-bold text-white font-mono">3. Fuentes</div>
+        <div class="text-slate-400 text-[9px] mt-0.5">2 fuentes clave</div>
+      </div>
+      <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800">
+        <div class="font-bold text-white font-mono">4. Permisos</div>
+        <div class="text-slate-400 text-[9px] mt-0.5">RBAC &amp; HITL</div>
+      </div>
+      <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800">
+        <div class="font-bold text-white font-mono">5. Agentes</div>
+        <div class="text-slate-400 text-[9px] mt-0.5">4 especialistas</div>
+      </div>
+      <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800">
+        <div class="font-bold text-white font-mono">6. Primer Día</div>
+        <div class="text-slate-400 text-[9px] mt-0.5">Rutina y tareas</div>
+      </div>
+      <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800">
+        <div class="font-bold text-emerald-400 font-mono">7. Consulta</div>
+        <div class="text-slate-400 text-[9px] mt-0.5">Cita &amp; Memoria</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+<!-- ================= END SECTION 0: CINEMATIC LANDING ================= -->
 
       <!-- ================= SECTION 1: OVERVIEW ================= -->
       <section id="section-overview" class="space-y-6">
@@ -627,7 +855,7 @@
         activeBtn.className = 'nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-white bg-brainSurface border border-brainBorder transition';
       }
 
-      ['overview', 'ask', 'kb', 'graph', 'diag', 'onboarding', 'handoff', 'memory', 'integrations'].forEach(sec => {
+      ['landing', 'overview', 'ask', 'kb', 'graph', 'diag', 'onboarding', 'handoff', 'memory', 'integrations'].forEach(sec => {
         const el = document.getElementById('section-' + sec);
         if (el) el.classList.add('hidden');
       });
@@ -638,6 +866,7 @@
       if (tabId === 'kb') renderKnowledgeBase();
       if (tabId === 'graph') renderInteractiveGraph();
       if (tabId === 'onboarding') loadOnboarding();
+      if (tabId === 'landing') setTimeout(initMyceliumMeshCanvas, 80);
       if (tabId === 'handoff') loadHandoffs();
       if (tabId === 'memory') loadMemories();
       if (tabId === 'integrations') loadIntegrations();
@@ -1353,8 +1582,130 @@ Observar -> Recordar -> Razonar -> Validar -> Aprender -> Reutilizar
       navigateTab(tabId);
     }
 
+    // Interactive Mycelium Neural Mesh Canvas Animation
+function initMyceliumMeshCanvas() {
+  const canvas = document.getElementById('mycelium-mesh-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  
+  function resize() {
+    canvas.width = canvas.parentElement.clientWidth;
+    canvas.height = canvas.parentElement.clientHeight || 320;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  
+  const nodes = [
+    { id: 'hub', label: 'Mycelium Core (Qwen 30B)', x: 0.5, y: 0.45, color: '#84CC16', r: 16, pulse: 0 },
+    { id: 'sop', label: 'SOPs Cisco & MikroTik', x: 0.18, y: 0.25, color: '#A3B18A', r: 11, pulse: 0 },
+    { id: 'telemetry', label: 'Telemetría InnerOS', x: 0.15, y: 0.65, color: '#A3B18A', r: 11, pulse: 0 },
+    { id: 'tickets', label: 'Ticketing NOC (L1/L2)', x: 0.32, y: 0.82, color: '#F59E0B', r: 10, pulse: 0 },
+    { id: 'cordy', label: 'Cordy (Diag)', x: 0.82, y: 0.22, color: '#10B981', r: 13, pulse: 0 },
+    { id: 'bolete', label: 'Bolete (Handoff)', x: 0.85, y: 0.55, color: '#06B6D4', r: 13, pulse: 0 },
+    { id: 'shiitake', label: 'Shiitake (Training)', x: 0.72, y: 0.82, color: '#F59E0B', r: 13, pulse: 0 },
+    { id: 'amanita', label: 'Amanita (Gov/Ledger)', x: 0.50, y: 0.88, color: '#A855F7', r: 12, pulse: 0 },
+  ];
+  
+  const links = [
+    ['sop', 'hub'],
+    ['telemetry', 'hub'],
+    ['tickets', 'hub'],
+    ['hub', 'cordy'],
+    ['hub', 'bolete'],
+    ['hub', 'shiitake'],
+    ['hub', 'amanita'],
+    ['cordy', 'bolete'],
+    ['bolete', 'amanita'],
+    ['shiitake', 'sop'],
+    ['cordy', 'sop']
+  ];
+  
+  const particles = [];
+  for (let i = 0; i < 20; i++) {
+    const l = links[Math.floor(Math.random() * links.length)];
+    particles.push({
+      from: l[0],
+      to: l[1],
+      t: Math.random(),
+      speed: 0.003 + Math.random() * 0.004,
+      size: 2 + Math.random() * 2
+    });
+  }
+  
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const w = canvas.width;
+    const h = canvas.height;
+    
+    // Draw links
+    links.forEach(([fromId, toId]) => {
+      const n1 = nodes.find(n => n.id === fromId);
+      const n2 = nodes.find(n => n.id === toId);
+      ctx.beginPath();
+      ctx.moveTo(n1.x * w, n1.y * h);
+      ctx.lineTo(n2.x * w, n2.y * h);
+      ctx.strokeStyle = 'rgba(112, 130, 56, 0.28)';
+      ctx.lineWidth = 1.3;
+      ctx.stroke();
+    });
+    
+    // Update & draw particles
+    particles.forEach(p => {
+      p.t += p.speed;
+      if (p.t > 1) {
+        p.t = 0;
+        const l = links[Math.floor(Math.random() * links.length)];
+        p.from = l[0];
+        p.to = l[1];
+      }
+      const n1 = nodes.find(n => n.id === p.from);
+      const n2 = nodes.find(n => n.id === p.to);
+      const px = (n1.x + (n2.x - n1.x) * p.t) * w;
+      const py = (n1.y + (n2.y - n1.y) * p.t) * h;
+      
+      ctx.beginPath();
+      ctx.arc(px, py, p.size, 0, Math.PI * 2);
+      ctx.fillStyle = '#84CC16';
+      ctx.shadowColor = '#84CC16';
+      ctx.shadowBlur = 8;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    });
+    
+    // Draw nodes
+    nodes.forEach(n => {
+      const nx = n.x * w;
+      const ny = n.y * h;
+      n.pulse += 0.03;
+      
+      ctx.beginPath();
+      ctx.arc(nx, ny, n.r + 4 + Math.sin(n.pulse) * 2, 0, Math.PI * 2);
+      ctx.fillStyle = n.color + '25';
+      ctx.fill();
+      
+      ctx.beginPath();
+      ctx.arc(nx, ny, n.r, 0, Math.PI * 2);
+      ctx.fillStyle = n.color;
+      ctx.shadowColor = n.color;
+      ctx.shadowBlur = 10;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      
+      ctx.font = '11px Inter, sans-serif';
+      ctx.fillStyle = '#F8FAFC';
+      ctx.textAlign = 'center';
+      ctx.fillText(n.label, nx, ny + n.r + 14);
+    });
+    
+    requestAnimationFrame(animate);
+  }
+  animate();
+}
+
+
     // Initial boot
     refreshAll();
+    setTimeout(() => { navigateTab("landing"); }, 120);
   </script>
 
 <!-- ================= MYCELIUM 5-STEP ONBOARDING & FIRST STEPS MODAL ================= -->
