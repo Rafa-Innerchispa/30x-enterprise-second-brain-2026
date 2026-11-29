@@ -94,9 +94,15 @@ class SearchRequest(BaseModel):
 
 
 class MemoryStoreRequest(BaseModel):
-    category: str
-    content: str
+    category: Optional[str] = "INCIDENT_LEARNING"
+    content: Optional[str] = ""
     importance: Optional[float] = 0.8
+    session_id: Optional[str] = None
+    session_type: Optional[str] = None
+    user_role: Optional[str] = None
+    department: Optional[str] = None
+    messages: Optional[List[Dict[str, Any]]] = None
+    insights: Optional[List[str]] = None
 
 
 class InnerOSIngestEvent(BaseModel):
@@ -328,11 +334,19 @@ def get_memory_sessions():
 
 @app.post("/api/memory/sessions")
 def store_memory_session(req: MemoryStoreRequest):
+    cat = req.category or req.session_type or "INCIDENT_LEARNING"
+    body = req.content
+    if not body and req.insights:
+        body = " | ".join(req.insights)
+    elif not body and req.messages:
+        body = str(req.messages)
     mem = cognee_memory.store_memory(
-        category=req.category,
-        content=req.content,
+        category=cat,
+        content=body or "Aprendizaje operativo verificado",
         importance=req.importance or 0.8
     )
+    if req.session_id:
+        mem["session_id"] = req.session_id
     return mem
 
 

@@ -1496,14 +1496,10 @@
           method: 'POST',
           headers: {'Content-Type': 'application/json'},
           body: JSON.stringify({
+            category: 'RESOLVED_INCIDENT_LEARNING',
+            content: 'Diagnóstico Cordy: ' + query + ' | Solución: ' + answer.slice(0, 300),
+            importance: 0.95,
             session_id: 'CORDY-REUSABLE-LEARNING-001',
-            session_type: 'RESOLVED_INCIDENT_LEARNING',
-            user_role: 'Responsable de Operaciones',
-            department: 'Operaciones',
-            messages: [
-              {role: 'user', content: query},
-              {role: 'assistant', content: answer}
-            ],
             insights: [
               'BPDU Guard en Cisco Catalyst desactiva interfaces al detectar BPDUs no autorizadas.',
               'Procedimiento verificado: aislar cable físico, ejecutar shutdown y no shutdown.'
