@@ -1,8 +1,10 @@
 """FastAPI Server for 30X Enterprise Second Brain (Mycelium Challenge).
 
 Runs on port 8156 on AMD 1.5 (or fallback controller Intel 1.4).
-Exposes REST endpoints for the 3 critical use cases, grounded citations,
-and cryptographic audit ledger.
+Exposes REST endpoints for:
+- 9 SaaS navigation views (Overview, Ask Brain, KB, Graph, Diag, Onboarding, Handoff, Memory, Integrations)
+- Grounded citations & tamper-detection audit ledger
+- InnerOS Private Capability Manifest and Cross-Event Ingestion
 """
 
 from pathlib import Path
@@ -10,12 +12,15 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel
 from typing import Any, Dict, List, Optional
+import time
+import uuid
 
+from core.models import DocumentChunk
 from core.audit_ledger import AuditLedger
 from ingestion.chunker import DocumentChunker
 from retrieval.search_engine import GroundedSearchEngine
 from adapters.qwen_brain_adapter import QwenBrainAdapter
-from adapters.mycelium_adapter import MyceliumAdapter
+from adapters.mycelium_adapter import MyceliumAdapter, CogneeMemoryAdapter
 from use_cases.technical_diagnostics import TechnicalDiagnosticsEngine
 from use_cases.employee_onboarding import EmployeeOnboardingEngine
 from use_cases.continuity_handoff import OperationalContinuityEngine
@@ -23,10 +28,10 @@ from use_cases.continuity_handoff import OperationalContinuityEngine
 app = FastAPI(
     title="30X Enterprise Second Brain — Mycelium Challenge",
     description="Guided enterprise onboarding, grounded technical diagnostics, and operational continuity for MSP operations.",
-    version="1.0.0"
+    version="2.1.0"
 )
 
-# Initialize subsystems
+START_TIME = time.time()
 DOCS_DIR = Path(__file__).resolve().parent.parent / "data" / "synthetic_docs"
 STATIC_DIR = Path(__file__).resolve().parent.parent / "frontend"
 
@@ -36,13 +41,19 @@ chunks = chunker.ingest_directory(str(DOCS_DIR))
 search_engine = GroundedSearchEngine(chunks)
 qwen = QwenBrainAdapter()
 mycelium = MyceliumAdapter(mode="PROTOTYPE_INDEPENDENT")
+cognee_memory = CogneeMemoryAdapter()
 
 diagnostics_engine = TechnicalDiagnosticsEngine(search_engine, qwen, audit_ledger)
 onboarding_engine = EmployeeOnboardingEngine(search_engine, qwen, audit_ledger)
 continuity_engine = OperationalContinuityEngine(search_engine, qwen, audit_ledger)
 
 
-# Request schemas
+# Request Schemas
+class AskBrainRequest(BaseModel):
+    query: str
+    top_k: Optional[int] = 3
+
+
 class DiagnosisRequest(BaseModel):
     client: str
     symptoms: str
@@ -66,6 +77,81 @@ class HandoffRequest(BaseModel):
     notes_input: Optional[str] = ""
 
 
+class InnerOSIngestEvent(BaseModel):
+    event_type: str
+    title: str
+    payload: Dict[str, Any]
+    source: Optional[str] = "finance-guardian"
+
+
+@app.get("/health")
+def health_check():
+    return {
+        "status": "healthy",
+        "service": "30x-enterprise-second-brain-2026",
+        "uptime_seconds": round(time.time() - START_TIME, 1),
+        "host": "ralfiia-amd",
+        "port": 8156,
+        "mode": mycelium.mode,
+        "qwen_vllm_loopback": "http://127.0.0.1:8000/v1"
+    }
+
+
+@app.get("/api/inneros/manifest")
+def inneros_manifest():
+    return {
+        "manifest_version": "1.0",
+        "service_name": "enterprise-second-brain",
+        "description": "InnerOS Enterprise Second Brain for MSP Operations, Technical Diagnostics and Incident Memory",
+        "ecosystem": "InnerChispa AI Labs",
+        "runtime": {
+            "node": "ralfiia-amd (192.168.1.5)",
+            "port": 8156,
+            "gpu": "AMD Radeon AI PRO R9700 (32GB VRAM)",
+            "model": "QuantTrio/Qwen3-Coder-30B-A3B-Instruct-AWQ"
+        },
+        "capabilities": [
+            "grounded_technical_diagnosis",
+            "sop_and_incident_indexing",
+            "technician_onboarding_evaluation",
+            "operational_shift_continuity",
+            "semantic_knowledge_graph_export",
+            "cross_event_ingestion"
+        ],
+        "events_emitted": [
+            "DIAGNOSIS_COMPLETED",
+            "SHIFT_HANDOFF_SEALED",
+            "KNOWLEDGE_INGESTED"
+        ],
+        "events_consumed": [
+            "FINANCE_INFLOW_DISTRIBUTED",
+            "INNEROS_INCIDENT_ESCALATION"
+        ]
+    }
+
+
+@app.post("/api/inneros/ingest-event")
+def ingest_external_event(evt: InnerOSIngestEvent):
+    """Cross-Project Integration: Ingests events (e.g. Finance Guardian allocations) into the Brain."""
+    content = f"Evento Externo [{evt.event_type}] de {evt.source}: {evt.title}\nDetalles: {evt.payload}"
+    new_chunk = DocumentChunk(
+        chunk_id=f"CHK-EXT-{uuid.uuid4().hex[:6].upper()}",
+        doc_id=f"EXT-{evt.event_type}",
+        title=f"Evento Cruzado: {evt.title}",
+        section=evt.event_type,
+        content=content,
+        file_path="inneros://cross-events",
+        chunk_hash=uuid.uuid4().hex,
+        char_count=len(content),
+        metadata=evt.payload
+    )
+    chunks.append(new_chunk)
+    search_engine.add_chunks([new_chunk])
+    cognee_memory.store_memory("INNEROS_CROSS_EVENT", f"Ingestado evento {evt.event_type}: {evt.title}", importance=0.85)
+    audit_ledger.record_event("CROSS_EVENT_INGESTED", evt.source or "inneros-bus", {"event_type": evt.event_type, "title": evt.title})
+    return {"status": "SUCCESS", "chunk_id": new_chunk.chunk_id, "indexed_chunks": len(chunks)}
+
+
 @app.get("/api/status")
 def get_status():
     audit_report = audit_ledger.verify_chain_integrity()
@@ -80,11 +166,42 @@ def get_status():
         "chunks_indexed": len(chunks),
         "audit_ledger_blocks": len(audit_ledger.chain),
         "audit_ledger_valid": audit_report.get("valid", False),
-        "use_cases_active": [
-            "Use Case A: Diagnóstico Técnico con Citación Exacta",
-            "Use Case B: Onboarding de Técnicos y Validación de Conocimiento",
-            "Use Case C: Continuidad Operacional y Memoria de Incidentes"
-        ]
+        "memory_items_count": len(cognee_memory.list_memories())
+    }
+
+
+@app.post("/api/brain/ask")
+def ask_brain(req: AskBrainRequest):
+    """Conversational assistant querying the brain with grounded citations & insufficient info check."""
+    results = search_engine.search(req.query, top_k=req.top_k or 3)
+    if not results:
+        return {
+            "query": req.query,
+            "has_sufficient_information": False,
+            "answer": "No se encontraron manuales, SOPs ni registros de incidentes que coincidan con la consulta. Se recomienda consultar al Ingeniero Senior o revisar los manuales vigentes.",
+            "consulted_sources": [],
+            "citations": []
+        }
+
+    citations = [cit.to_dict() for _, cit in results]
+    context = "\n\n".join([f"Fuente: {c.title} ({c.section}):\n{c.content}" for c, _ in results])
+
+    prompt = (
+        f"Eres el Segundo Cerebro Empresarial de InnerChispa MSP.\n"
+        f"Pregunta del colaborador: {req.query}\n\n"
+        f"EVIDENCIAS ENCONTRADAS EN LA BASE DE CONOCIMIENTO:\n{context}\n\n"
+        f"Responde de manera estructurada, clara y concisa en 2 párrafos. "
+        f"Cita las fuentes y procedimientos exactos que sustentan cada punto."
+    )
+    qwen_res = qwen.complete(prompt, max_tokens=350)
+
+    return {
+        "query": req.query,
+        "has_sufficient_information": True,
+        "answer": qwen_res.get("text", "Respuesta basada en la documentación citada."),
+        "latency_seconds": qwen_res.get("latency_seconds", 0.0),
+        "consulted_sources": list(set([c.title for c, _ in results])),
+        "citations": citations
     }
 
 
@@ -96,6 +213,11 @@ def get_chunks():
     }
 
 
+@app.get("/api/knowledge/graph")
+def get_knowledge_graph():
+    return mycelium.export_knowledge_graph([c.to_dict() for c in chunks])
+
+
 @app.post("/api/knowledge/search")
 def search_knowledge(req: SearchRequest):
     results = search_engine.search(req.query, top_k=req.top_k or 3)
@@ -103,10 +225,7 @@ def search_knowledge(req: SearchRequest):
         "query": req.query,
         "results_count": len(results),
         "results": [
-            {
-                "chunk": chunk.to_dict(),
-                "citation": citation.to_dict()
-            }
+            {"chunk": chunk.to_dict(), "citation": citation.to_dict()}
             for chunk, citation in results
         ]
     }
@@ -153,9 +272,41 @@ def get_handoff_history():
     return continuity_engine.get_handoff_history()
 
 
-@app.get("/api/mycelium/graph")
-def get_mycelium_graph():
-    return mycelium.export_knowledge_graph([c.to_dict() for c in chunks])
+@app.get("/api/memory/sessions")
+def get_memory_sessions():
+    return {
+        "provider": "Cognee Memory Hierarchical Store (Prototype)",
+        "memories": cognee_memory.list_memories()
+    }
+
+
+@app.get("/api/integrations")
+def get_integrations():
+    return {
+        "integrations": [
+            {
+                "name": "Mycelium Knowledge Graph API",
+                "mode": "PROTOTYPE_INDEPENDENT",
+                "status": "OPERATIONAL_SANDBOX",
+                "description": "Generador de grafos de entidades semánticas conforme a los requisitos del desafío 30X.",
+                "is_simulated": True
+            },
+            {
+                "name": "Cognee Memory Layer",
+                "mode": "LOCAL_HIERARCHICAL_RECALL",
+                "status": "ACTIVE",
+                "description": "Almacenamiento persistente de decisiones y contexto histórico entre turnos.",
+                "is_simulated": True
+            },
+            {
+                "name": "InnerOS Event Bus Bridge",
+                "mode": "BIDIRECTIONAL_CROSS_EVENT",
+                "status": "CONNECTED_READY",
+                "description": "Ingesta automática de eventos contables y alertas de infraestructura de InnerOS.",
+                "is_simulated": False
+            }
+        ]
+    }
 
 
 @app.get("/api/audit-trail")
@@ -164,6 +315,7 @@ def get_audit_trail():
     return {
         "chain_length": len(audit_ledger.chain),
         "integrity_verified": verification.get("valid", False),
+        "mechanism_notice": "Algoritmo SHA-256 opera como detector matemático de manipulación y alteración de registros.",
         "verification_report": verification,
         "blocks": audit_ledger.chain
     }

@@ -6,267 +6,683 @@
   <title>Enterprise Second Brain — InnerChispa AI Labs</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
           colors: {
-            brand: { 500: '#0284C7', 600: '#0369A1', 400: '#38BDF8' },
-            accent: { 400: '#10B981', 500: '#059669' }
+            brainBg: '#0B0B16',
+            brainSurface: '#1B1930',
+            brainSurfaceHover: '#262342',
+            brainBorder: '#2E2A50',
+            brainPrimary: '#8B5CF6',
+            brainSecondary: '#22D3EE',
+            brainText: '#F8FAFC',
+            brainMuted: '#94A3B8',
           }
         }
       }
     }
   </script>
+  <style>
+    body { background-color: #0B0B16; color: #F8FAFC; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0B0B16; }
+    ::-webkit-scrollbar-thumb { background: #2E2A50; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #403B6B; }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased selection:bg-brand-500 selection:text-white">
+<body class="min-h-screen flex flex-col md:flex-row antialiased selection:bg-brainPrimary selection:text-white">
 
-  <!-- Header -->
-  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-50 px-6 py-4 flex flex-wrap justify-between items-center gap-4">
-    <div class="flex items-center space-x-3">
-      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-accent-400 flex items-center justify-center text-white shadow-lg shadow-brand-500/20">
-        <i class="fa-solid fa-network-wired text-xl"></i>
-      </div>
-      <div>
-        <h1 class="text-lg font-bold tracking-tight bg-gradient-to-r from-white via-slate-200 to-brand-400 bg-clip-text text-transparent">
-          Enterprise Second Brain (Mycelium)
-        </h1>
-        <p class="text-xs text-slate-400">Hackathon 30X Makers · InnerChispa AI Labs</p>
-      </div>
-    </div>
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-5 right-5 z-50 space-y-2 pointer-events-none"></div>
 
-    <!-- Badges -->
-    <div class="flex items-center space-x-3 text-xs">
-      <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 flex items-center gap-1.5">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        AMD ROCm Qwen 30B Local
-      </span>
-      <span class="px-2.5 py-1 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/30 font-semibold uppercase tracking-wider">
-        <i class="fa-solid fa-cube text-[10px] mr-1"></i> PROTOTYPE_INDEPENDENT
-      </span>
-      <span class="px-2.5 py-1 rounded-full bg-purple-500/10 text-purple-300 border border-purple-500/30">
-        <i class="fa-solid fa-quote-left text-[10px] mr-1"></i> Grounded Citations
-      </span>
-    </div>
-  </header>
-
-  <!-- Navigation Tabs -->
-  <nav class="border-b border-slate-800 bg-slate-900/40 px-6">
-    <div class="max-w-7xl mx-auto flex space-x-6 text-xs font-medium">
-      <button onclick="switchTab('tab-diagnostics')" id="nav-diagnostics" class="py-3 border-b-2 border-brand-500 text-white flex items-center gap-2">
-        <i class="fa-solid fa-stethoscope text-brand-400"></i> Caso A: Diagnóstico Técnico
-      </button>
-      <button onclick="switchTab('tab-onboarding')" id="nav-onboarding" class="py-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2">
-        <i class="fa-solid fa-user-graduate text-accent-400"></i> Caso B: Onboarding & Validación
-      </button>
-      <button onclick="switchTab('tab-handoff')" id="nav-handoff" class="py-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2">
-        <i class="fa-solid fa-clock-rotate-left text-amber-400"></i> Caso C: Relevo Operacional
-      </button>
-      <button onclick="switchTab('tab-search')" id="nav-search" class="py-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2">
-        <i class="fa-solid fa-magnifying-glass text-indigo-400"></i> Explorador del Cerebro
-      </button>
-      <button onclick="switchTab('tab-audit')" id="nav-audit" class="py-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2">
-        <i class="fa-solid fa-shield-halved text-emerald-400"></i> Auditoría SHA-256
-      </button>
-    </div>
-  </nav>
-
-  <!-- Main Container -->
-  <main class="max-w-7xl mx-auto px-6 py-8">
-
-    <!-- TAB 1: DIAGNOSTICS (CASE A) -->
-    <div id="tab-diagnostics" class="space-y-6">
-      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6">
-        <h2 class="text-base font-bold text-white mb-2 flex items-center gap-2">
-          <i class="fa-solid fa-wrench text-brand-400"></i> Motor de Diagnóstico Guiado con Citación de SOPs
-        </h2>
-        <p class="text-xs text-slate-400 mb-6">
-          Ingresa los síntomas observados en un cliente. El sistema recuperará los SOPs de fabricantes (Cisco Meraki, MikroTik), verificará SLAs y generará los pasos de resolución citando hashes exactos.
-        </p>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-          <div>
-            <label class="block text-xs font-medium text-slate-400 mb-1">Cliente</label>
-            <input id="diag-client" type="text" value="Grand Hotel Guayaquil"
-              class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-500">
-          </div>
-          <div class="md:col-span-2">
-            <label class="block text-xs font-medium text-slate-400 mb-1">Síntomas / Incidente</label>
-            <input id="diag-symptoms" type="text" value="Agotamiento de pool DHCP en VLAN 10 y estaciones no reciben IP"
-              class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-500">
-          </div>
+  <!-- Sidebar -->
+  <aside id="sidebar" class="w-full md:w-64 bg-[#080811] border-r border-brainBorder flex flex-col flex-shrink-0 z-40 transition-all duration-200">
+    <div class="h-16 px-5 border-b border-brainBorder flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-brainPrimary to-brainSecondary flex items-center justify-center text-slate-950 font-bold text-sm shadow-md shadow-brainPrimary/20">
+          <i class="fa-solid fa-network-wired text-white"></i>
         </div>
-
-        <div class="flex justify-between items-center pt-2">
-          <div class="flex gap-2">
-            <button onclick="setSampleDiag('Agotamiento de pool DHCP en VLAN 10 y estaciones con IP 169.254.x.x')" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 rounded-lg">
-              Ejemplo: Meraki DHCP
-            </button>
-            <button onclick="setSampleDiag('Bucle de capa 2 en MikroTik con CPU al 100% y tormenta broadcast')" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 rounded-lg">
-              Ejemplo: MikroTik STP
-            </button>
-          </div>
-          <button onclick="runDiagnosis()" id="btn-diag"
-            class="px-5 py-2.5 bg-brand-600 hover:bg-brand-500 text-white font-semibold text-xs rounded-xl shadow-lg shadow-brand-500/20 transition flex items-center gap-2">
-            <i class="fa-solid fa-play"></i> Diagnosticar con Evidencias
-          </button>
+        <div>
+          <span class="font-bold text-sm tracking-tight text-white block">Enterprise Brain</span>
+          <span class="text-[10px] text-brainMuted block">InnerChispa AI Labs</span>
         </div>
       </div>
-
-      <!-- Diagnosis Results -->
-      <div id="diag-results-container" class="hidden space-y-4">
-        <!-- Dynamically filled -->
-      </div>
+      <button onclick="toggleMobileSidebar()" class="md:hidden text-brainMuted hover:text-white">
+        <i class="fa-solid fa-bars text-sm"></i>
+      </button>
     </div>
 
-    <!-- TAB 2: ONBOARDING (CASE B) -->
-    <div id="tab-onboarding" class="hidden space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        
-        <!-- Left: Curriculum Progress -->
-        <div class="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl p-6 space-y-4">
-          <div class="flex justify-between items-center">
-            <div>
-              <h2 class="text-base font-bold text-white">Curriculum de Onboarding</h2>
-              <p class="text-xs text-slate-400">Técnico: <span class="text-white font-mono">TECH-042 (Nuevo Ingreso)</span></p>
+    <!-- Navigation Menu (9 Sections) -->
+    <nav class="flex-1 p-3 space-y-1 text-xs font-medium overflow-y-auto">
+      <button onclick="navigateTab('overview')" id="nav-overview" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-white bg-brainSurface border border-brainBorder transition">
+        <i class="fa-solid fa-compass w-4 text-brainPrimary"></i> Overview
+      </button>
+      <button onclick="navigateTab('ask')" id="nav-ask" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-brainMuted hover:text-white hover:bg-brainSurface/60 transition">
+        <i class="fa-solid fa-comments w-4 text-brainSecondary"></i> Ask Your Brain
+      </button>
+      <button onclick="navigateTab('kb')" id="nav-kb" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-brainMuted hover:text-white hover:bg-brainSurface/60 transition">
+        <i class="fa-solid fa-book-bookmark w-4 text-indigo-400"></i> Knowledge Base
+      </button>
+      <button onclick="navigateTab('graph')" id="nav-graph" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-brainMuted hover:text-white hover:bg-brainSurface/60 transition">
+        <i class="fa-solid fa-diagram-project w-4 text-cyan-400"></i> Knowledge Graph
+      </button>
+      <button onclick="navigateTab('diag')" id="nav-diag" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-brainMuted hover:text-white hover:bg-brainSurface/60 transition">
+        <i class="fa-solid fa-stethoscope w-4 text-emerald-400"></i> Technical Diagnostics
+      </button>
+      <button onclick="navigateTab('onboarding')" id="nav-onboarding" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-brainMuted hover:text-white hover:bg-brainSurface/60 transition">
+        <i class="fa-solid fa-user-graduate w-4 text-amber-400"></i> Employee Onboarding
+      </button>
+      <button onclick="navigateTab('handoff')" id="nav-handoff" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-brainMuted hover:text-white hover:bg-brainSurface/60 transition">
+        <i class="fa-solid fa-clock-rotate-left w-4 text-pink-400"></i> Operational Handoff
+      </button>
+      <button onclick="navigateTab('memory')" id="nav-memory" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-brainMuted hover:text-white hover:bg-brainSurface/60 transition">
+        <i class="fa-solid fa-database w-4 text-teal-400"></i> Memory
+      </button>
+      <button onclick="navigateTab('integrations')" id="nav-integrations" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-brainMuted hover:text-white hover:bg-brainSurface/60 transition">
+        <i class="fa-solid fa-cubes w-4 text-purple-400"></i> Integrations
+      </button>
+    </nav>
+
+    <!-- Footer Status -->
+    <div class="p-3 border-t border-brainBorder text-[11px] space-y-1.5 bg-[#080811]/90">
+      <div class="flex items-center justify-between text-brainMuted">
+        <span class="flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-brainPrimary animate-pulse"></span>
+          Qwen 30B Local
+        </span>
+        <span class="font-mono text-[10px] text-brainSecondary">AMD 1.5</span>
+      </div>
+      <div class="p-1.5 rounded bg-purple-500/10 border border-purple-500/20 text-purple-300 text-[10px] text-center font-mono">
+        PROTOTYPE_INDEPENDENT
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+
+    <!-- Top Bar with Breadcrumbs -->
+    <header class="h-16 border-b border-brainBorder bg-brainSurface/30 backdrop-blur px-6 flex items-center justify-between gap-4">
+      <div class="flex items-center space-x-2 text-xs">
+        <span class="text-brainMuted">InnerChispa</span>
+        <span class="text-slate-600">/</span>
+        <span id="breadcrumb-section" class="font-medium text-white capitalize">Overview</span>
+      </div>
+
+      <div class="flex items-center space-x-3 text-xs">
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brainSurface border border-brainBorder text-slate-300 font-mono text-[11px]">
+          <i class="fa-solid fa-server text-brainSecondary text-[10px]"></i> AMD 192.168.1.5:8156
+        </span>
+        <button onclick="refreshAll()" class="px-3 py-1.5 rounded-lg bg-brainSurface hover:bg-brainSurfaceHover border border-brainBorder text-slate-200 transition text-xs flex items-center gap-1.5">
+          <i id="btn-refresh-icon" class="fa-solid fa-arrows-rotate text-[11px]"></i> Sincronizar
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 overflow-y-auto p-6 space-y-6">
+
+      <!-- ================= SECTION 1: OVERVIEW ================= -->
+      <section id="section-overview" class="space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-brainSurface border border-brainBorder p-5 rounded-2xl shadow-sm">
+            <span class="text-[11px] text-brainMuted uppercase tracking-wider font-medium">Documentos Indexados</span>
+            <div id="kpi-docs-count" class="text-2xl font-bold font-mono text-white mt-1.5">5 Documentos</div>
+            <div class="text-[11px] text-brainPrimary mt-2 flex items-center gap-1">
+              <i class="fa-solid fa-book-open"></i> SOPs y Logs de Incidente
             </div>
-            <span id="onboarding-pct" class="text-xl font-bold text-accent-400 font-mono">44.4%</span>
           </div>
-          <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
-            <div id="onboarding-bar" class="bg-gradient-to-r from-brand-500 to-accent-400 h-full rounded-full" style="width: 44.4%"></div>
+
+          <div class="bg-brainSurface border border-brainBorder p-5 rounded-2xl shadow-sm">
+            <span class="text-[11px] text-brainMuted uppercase tracking-wider font-medium">Fragmentos Semánticos (Chunks)</span>
+            <div id="kpi-chunks-count" class="text-2xl font-bold font-mono text-brainSecondary mt-1.5">0 Chunks</div>
+            <div class="text-[11px] text-brainMuted mt-2">Stamps SHA-256 por sección</div>
           </div>
-          <div id="curriculum-modules" class="space-y-3 pt-2 text-xs">
+
+          <div class="bg-brainSurface border border-brainBorder p-5 rounded-2xl shadow-sm">
+            <span class="text-[11px] text-brainMuted uppercase tracking-wider font-medium">Memoria Jerárquica Cognee</span>
+            <div id="kpi-memory-count" class="text-2xl font-bold font-mono text-cyan-400 mt-1.5">0 Items</div>
+            <div class="text-[11px] text-emerald-400 mt-2 flex items-center gap-1">
+              <i class="fa-solid fa-brain"></i> Contexto entre sesiones
+            </div>
+          </div>
+
+          <div class="bg-brainSurface border border-brainBorder p-5 rounded-2xl shadow-sm">
+            <span class="text-[11px] text-brainMuted uppercase tracking-wider font-medium">Audit Ledger Inmutable</span>
+            <div id="kpi-ledger-blocks" class="text-2xl font-bold font-mono text-emerald-400 mt-1.5">0 Bloques</div>
+            <div class="text-[11px] text-emerald-400 mt-2 flex items-center gap-1">
+              <i class="fa-solid fa-shield-check"></i> Citaciones Verificadas
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-r from-brainSurface via-brainSurface to-[#1F1738] border border-brainBorder rounded-2xl p-6 shadow-md space-y-4">
+          <div class="flex flex-wrap justify-between items-center gap-4">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-brainPrimary/20 text-purple-300 border border-brainPrimary/30 uppercase tracking-wider">
+                Motor de Conocimiento Activo
+              </span>
+              <h2 class="text-lg font-bold text-white mt-1">Segundo Cerebro MSP & Detección con Citaciones</h2>
+              <p class="text-xs text-brainMuted max-w-2xl mt-0.5">
+                Centraliza manuales de ingeniería Cisco Meraki, MikroTik RouterOS v7, matrices SLA de escalado y resoluciones históricas para responder consultas de ingeniería sin alucinaciones.
+              </p>
+            </div>
+            <button onclick="navigateTab('ask')" class="px-4 py-2 bg-brainPrimary hover:bg-purple-600 text-white font-semibold text-xs rounded-xl shadow-lg shadow-brainPrimary/20 transition flex items-center gap-2">
+              <i class="fa-solid fa-comments"></i> Preguntar al Cerebro
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SECTION 2: ASK YOUR BRAIN ================= -->
+      <section id="section-ask" class="hidden space-y-6">
+        <div class="bg-brainSurface border border-brainBorder rounded-2xl p-6 space-y-4">
+          <h2 class="text-lg font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-comments text-brainSecondary"></i> Asistente de Ingeniería con Citaciones Exactas
+          </h2>
+          <p class="text-xs text-brainMuted">
+            Consulta cualquier duda técnica o procedimental. Las respuestas citan textualmente secciones de los manuales y alertan cuando la información es insuficiente.
+          </p>
+
+          <!-- Suggested Quick Queries -->
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button onclick="fillAskQuery('¿Cómo aislar una tormenta broadcast Spanning Tree en switches MikroTik?')" class="px-3 py-1.5 rounded-lg bg-slate-950 border border-brainBorder text-[11px] text-slate-300 hover:text-white transition">
+              Bucle MikroTik STP
+            </button>
+            <button onclick="fillAskQuery('¿Qué hacer ante el agotamiento de pool DHCP en una VLAN de Cisco Meraki MX?')" class="px-3 py-1.5 rounded-lg bg-slate-950 border border-brainBorder text-[11px] text-slate-300 hover:text-white transition">
+              Pool DHCP Meraki MX
+            </button>
+            <button onclick="fillAskQuery('¿Cuál es la matriz de respuesta SLA ante un incidente P0 crítico?')" class="px-3 py-1.5 rounded-lg bg-slate-950 border border-brainBorder text-[11px] text-slate-300 hover:text-white transition">
+              Matriz SLA P0
+            </button>
+            <button onclick="fillAskQuery('¿Cómo configurar un reactor nuclear en el centro de datos?')" class="px-3 py-1.5 rounded-lg bg-slate-950 border border-brainBorder text-[11px] text-rose-300 hover:text-white transition">
+              Prueba: Info Insuficiente
+            </button>
+          </div>
+
+          <!-- Query Input -->
+          <div class="flex gap-2">
+            <input id="ask-query-input" type="text"
+              placeholder="Escribe tu consulta de ingeniería o soporte MSP..."
+              class="flex-1 bg-slate-950 border border-brainBorder rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-brainSecondary"
+              onkeydown="if(event.key==='Enter') executeAskQuery()">
+            <button onclick="executeAskQuery()" id="btn-ask-submit"
+              class="px-5 py-3 bg-brainPrimary hover:bg-purple-600 text-white font-bold text-xs rounded-xl shadow-lg shadow-brainPrimary/20 transition flex items-center gap-2">
+              <i class="fa-solid fa-paper-plane"></i> Consultar
+            </button>
+          </div>
+
+          <!-- Structured Response Card -->
+          <div id="ask-response-container" class="hidden space-y-4 pt-4 border-t border-brainBorder">
             <!-- Dynamically populated -->
           </div>
         </div>
+      </section>
 
-        <!-- Right: Interactive Knowledge Validation -->
-        <div class="lg:col-span-7 bg-slate-900/90 border border-slate-800 rounded-2xl p-6 space-y-4">
-          <h2 class="text-base font-bold text-white flex items-center gap-2">
-            <i class="fa-solid fa-graduation-cap text-accent-400"></i> Examen de Comprensión con Validación de Citaciones
-          </h2>
-          <p class="text-xs text-slate-400">
-            El modelo Qwen 30B evalúa la respuesta del técnico contra los SOPs oficiales, detecta errores y cita las directrices no cumplidas.
-          </p>
-
-          <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1">Pregunta Técnica</label>
-            <input id="quiz-question" type="text"
-              value="¿Cuál es el procedimiento si el pool DHCP de una VLAN en Meraki MX se agota al 90%?"
-              class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-500">
+      <!-- ================= SECTION 3: KNOWLEDGE BASE ================= -->
+      <section id="section-kb" class="hidden space-y-6">
+        <div class="bg-brainSurface border border-brainBorder rounded-2xl p-6 space-y-4">
+          <div class="flex justify-between items-center">
+            <div>
+              <h2 class="text-base font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-book-bookmark text-indigo-400"></i> Base de Conocimiento y Procedimientos Ingestados
+              </h2>
+              <p class="text-xs text-brainMuted">Documentos indexados y segmentados con hashes de verificación de contenido.</p>
+            </div>
           </div>
-
-          <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1">Respuesta del Técnico</label>
-            <textarea id="quiz-answer" rows="3"
-              class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-brand-500"
-              placeholder="Escribe la respuesta...">Reducir el tiempo de concesión de 1 día a 4 horas y expandir la máscara de subred de /24 a /23 para liberar 510 IPs utilizables.</textarea>
+          <div id="kb-chunks-list" class="space-y-3 font-mono text-xs">
+            <!-- Dynamically populated -->
           </div>
+        </div>
+      </section>
 
-          <div class="flex justify-end">
-            <button onclick="validateKnowledge()" id="btn-validate"
-              class="px-5 py-2.5 bg-accent-600 hover:bg-accent-500 text-white font-semibold text-xs rounded-xl shadow-lg shadow-accent-500/20 transition flex items-center gap-2">
-              <i class="fa-solid fa-check-double"></i> Evaluar contra SOPs
+      <!-- ================= SECTION 4: KNOWLEDGE GRAPH ================= -->
+      <section id="section-graph" class="hidden space-y-6">
+        <div class="bg-brainSurface border border-brainBorder rounded-2xl p-6 space-y-4">
+          <div class="flex justify-between items-center">
+            <div>
+              <h2 class="text-base font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-diagram-project text-cyan-400"></i> Grafo de Conocimiento Semántico (Mycelium Graph)
+              </h2>
+              <p class="text-xs text-brainMuted">
+                Visualización interactiva de entidades, relaciones entre SOPs de hardware, resoluciones de incidentes y matrices de gobernanza.
+              </p>
+            </div>
+            <button onclick="renderInteractiveGraph()" class="text-xs text-brainMuted hover:text-white">
+              <i class="fa-solid fa-arrows-rotate mr-1"></i> Redibujar
             </button>
           </div>
 
-          <div id="quiz-result-container" class="hidden p-4 rounded-xl border border-slate-800 bg-slate-950/80 text-xs space-y-2">
-            <!-- Results injected here -->
+          <!-- Interactive SVG Network Graph Canvas -->
+          <div class="w-full h-[520px] bg-slate-950 rounded-2xl border border-brainBorder overflow-hidden relative flex items-center justify-center">
+            <svg id="svg-knowledge-graph" class="w-full h-full">
+              <!-- Dynamically populated with SVG lines, nodes and labels -->
+            </svg>
           </div>
         </div>
+      </section>
 
-      </div>
-    </div>
+      <!-- ================= SECTION 5: TECHNICAL DIAGNOSTICS (CASE A) ================= -->
+      <section id="section-diag" class="hidden space-y-6">
+        <div class="bg-brainSurface border border-brainBorder rounded-2xl p-6 space-y-4">
+          <h2 class="text-base font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-stethoscope text-emerald-400"></i> Diagnóstico Técnico con Citación Exacta (Caso A)
+          </h2>
+          <p class="text-xs text-brainMuted">
+            Ingresa los síntomas observados en un cliente. El sistema recuperará el procedimiento correspondiente y formulará un plan paso a paso citando textualmente el manual.
+          </p>
 
-    <!-- TAB 3: OPERATIONAL HANDOFF (CASE C) -->
-    <div id="tab-handoff" class="hidden space-y-6">
-      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6">
-        <div class="flex justify-between items-center mb-4">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1">Cliente Afectado</label>
+              <input id="diag-client" type="text" value="Grand Hotel Guayaquil"
+                class="w-full bg-slate-950 border border-brainBorder rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brainSecondary">
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-xs font-medium text-slate-400 mb-1">Síntomas Reportados</label>
+              <input id="diag-symptoms" type="text" value="Agotamiento de pool DHCP en VLAN 10 y terminales con IP 169.254.x.x"
+                class="w-full bg-slate-950 border border-brainBorder rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brainSecondary">
+            </div>
+          </div>
+
+          <div class="flex justify-end pt-2">
+            <button onclick="executeDiagnosis()" id="btn-diag-exec"
+              class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl shadow-lg shadow-emerald-500/20 transition flex items-center gap-2">
+              <i class="fa-solid fa-play"></i> Diagnosticar con Evidencias
+            </button>
+          </div>
+
+          <div id="diag-results-box" class="hidden space-y-4 pt-4 border-t border-brainBorder">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SECTION 6: EMPLOYEE ONBOARDING (CASE B) ================= -->
+      <section id="section-onboarding" class="hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 bg-brainSurface border border-brainBorder rounded-2xl p-6 space-y-4">
+            <div class="flex justify-between items-center">
+              <div>
+                <h3 class="font-bold text-white text-sm">Curriculum del Técnico</h3>
+                <p class="text-xs text-brainMuted font-mono">ID: TECH-042 (Junior Support)</p>
+              </div>
+              <span id="onboarding-pct" class="font-mono text-lg font-bold text-cyan-400">44.4%</span>
+            </div>
+            <div class="w-full bg-slate-950 h-2.5 rounded-full overflow-hidden border border-brainBorder">
+              <div id="onboarding-progress-bar" class="bg-gradient-to-r from-brainPrimary to-brainSecondary h-full rounded-full" style="width: 44.4%"></div>
+            </div>
+            <div id="onboarding-modules-container" class="space-y-3 pt-2 text-xs">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-brainSurface border border-brainBorder rounded-2xl p-6 space-y-4">
+            <h3 class="font-bold text-white text-sm flex items-center gap-2">
+              <i class="fa-solid fa-graduation-cap text-amber-400"></i> Examen Automatizado con Citación de SOPs
+            </h3>
+            <p class="text-xs text-brainMuted">
+              Qwen 30B califica la respuesta técnica comparándola contra los manuales y cita los puntos omitidos.
+            </p>
+
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Pregunta del Examen</label>
+              <input id="onboarding-quiz-q" type="text"
+                value="¿Cuál es el procedimiento si el pool DHCP de una VLAN en Meraki MX se agota al 90%?"
+                class="w-full bg-slate-950 border border-brainBorder rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brainSecondary">
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">Respuesta del Técnico</label>
+              <textarea id="onboarding-quiz-a" rows="3"
+                class="w-full bg-slate-950 border border-brainBorder rounded-xl p-3 text-xs text-white focus:outline-none focus:border-brainSecondary">Reducir el tiempo de concesión de 1 día a 4 horas y expandir la máscara de subred de /24 a /23 para liberar 510 IPs utilizables.</textarea>
+            </div>
+
+            <div class="flex justify-end">
+              <button onclick="evaluateOnboardingAnswer()" id="btn-quiz-eval"
+                class="px-5 py-2.5 bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs rounded-xl shadow-lg shadow-amber-500/20 transition flex items-center gap-2">
+                <i class="fa-solid fa-check-double"></i> Evaluar contra SOPs
+              </button>
+            </div>
+
+            <div id="quiz-eval-result" class="hidden p-4 rounded-xl border border-brainBorder bg-slate-950 space-y-2 text-xs">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SECTION 7: OPERATIONAL HANDOFF (CASE C) ================= -->
+      <section id="section-handoff" class="hidden space-y-6">
+        <div class="bg-brainSurface border border-brainBorder rounded-2xl p-6 space-y-4">
+          <div class="flex flex-wrap justify-between items-center gap-4">
+            <div>
+              <h2 class="text-base font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-clock-rotate-left text-pink-400"></i> Relevo de Turno con Memoria Histórica (Caso C)
+              </h2>
+              <p class="text-xs text-brainMuted">
+                Genera la directiva de cambio de guardia del NOC integrando incidentes activos y resoluciones de ingenieros senior.
+              </p>
+            </div>
+            <button onclick="generateShiftHandoff()" id="btn-handoff-gen"
+              class="px-4 py-2 bg-pink-600 hover:bg-pink-500 text-white font-bold text-xs rounded-xl shadow-lg shadow-pink-500/20 transition flex items-center gap-2">
+              <i class="fa-solid fa-file-signature"></i> Sellar Relevo con Hash
+            </button>
+          </div>
+
+          <div id="handoff-history-container" class="space-y-4 pt-2">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SECTION 8: MEMORY ================= -->
+      <section id="section-memory" class="hidden space-y-6">
+        <div class="bg-brainSurface border border-brainBorder rounded-2xl p-6 space-y-4">
           <div>
             <h2 class="text-base font-bold text-white flex items-center gap-2">
-              <i class="fa-solid fa-handshake text-amber-400"></i> Relevo de Turno con Memoria Histórica de Incidentes
+              <i class="fa-solid fa-database text-teal-400"></i> Memoria Jerárquica Cognee (Almacenamiento Persistente)
             </h2>
-            <p class="text-xs text-slate-400 mt-0.5">
-              Genera la directiva de entrega de guardia NOC consolidando incidentes activos, advertencias preventivas y decisiones de ingenieros senior.
-            </p>
+            <p class="text-xs text-brainMuted">Decisiones críticas e invariantes retenidos entre sesiones operativas.</p>
           </div>
-          <button onclick="generateShiftHandoff()" id="btn-handoff"
-            class="px-4 py-2 bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold rounded-xl shadow-lg shadow-amber-500/20 transition">
-            <i class="fa-solid fa-file-signature mr-1"></i> Sellar Relevo con Hash
-          </button>
+          <div id="memory-items-list" class="space-y-3 font-mono text-xs">
+            <!-- Dynamically populated -->
+          </div>
         </div>
+      </section>
 
-        <div id="handoff-content" class="space-y-4">
-          <!-- Dynamically populated -->
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB 4: KNOWLEDGE SEARCH & MYCELIUM GRAPH -->
-    <div id="tab-search" class="hidden space-y-6">
-      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6">
-        <h2 class="text-base font-bold text-white mb-2">Explorador de Documentos y Grafo Mycelium</h2>
-        <div class="flex gap-2">
-          <input id="search-input" type="text" placeholder="Buscar por palabra clave, código SOP o síntomas..."
-            class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-brand-500"
-            onkeydown="if(event.key==='Enter') executeSearch()">
-          <button onclick="executeSearch()" class="px-5 py-2.5 bg-brand-600 hover:bg-brand-500 text-white text-xs rounded-xl font-medium transition">
-            <i class="fa-solid fa-magnifying-glass"></i> Buscar
-          </button>
-        </div>
-        <div id="search-results-container" class="mt-6 space-y-3">
-          <!-- Dynamically populated -->
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB 5: AUDIT LEDGER -->
-    <div id="tab-audit" class="hidden space-y-6">
-      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6">
-        <div class="flex justify-between items-center mb-4">
+      <!-- ================= SECTION 9: INTEGRATIONS ================= -->
+      <section id="section-integrations" class="hidden space-y-6">
+        <div class="bg-brainSurface border border-brainBorder rounded-2xl p-6 space-y-4">
           <div>
-            <h2 class="text-base font-bold text-white">Cadena Criptográfica de Auditoría (SHA-256)</h2>
-            <p class="text-xs text-slate-400">Cada diagnóstico, evaluación de examen y relevo de turno sellado matemáticamente.</p>
+            <h2 class="text-base font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-cubes text-purple-400"></i> Matriz de Integraciones & Conectores Mycelium
+            </h2>
+            <p class="text-xs text-brainMuted">Estado de adaptadores, interfaces de memoria y bus de eventos de InnerOS.</p>
           </div>
-          <button onclick="loadAuditTrail()" class="text-xs text-slate-400 hover:text-white transition">
-            <i class="fa-solid fa-arrows-rotate"></i> Actualizar
-          </button>
+          <div id="brain-integrations-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Dynamically populated -->
+          </div>
         </div>
-        <div id="audit-blocks-list" class="space-y-2 font-mono text-[11px] p-3 bg-slate-950/70 rounded-xl border border-slate-800 max-h-96 overflow-y-auto">
-          <!-- Dynamically populated -->
-        </div>
-      </div>
-    </div>
+      </section>
 
-  </main>
+    </main>
+  </div>
 
   <script>
-    function switchTab(tabId) {
-      ['tab-diagnostics', 'tab-onboarding', 'tab-handoff', 'tab-search', 'tab-audit'].forEach(id => {
-        document.getElementById(id).classList.add('hidden');
-      });
-      ['nav-diagnostics', 'nav-onboarding', 'nav-handoff', 'nav-search', 'nav-audit'].forEach(id => {
-        const el = document.getElementById(id);
-        el.className = 'py-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-2';
-      });
+    let brainState = {
+      activeTab: 'overview',
+      status: null,
+      chunks: [],
+      graph: null,
+      memories: []
+    };
 
-      document.getElementById(tabId).classList.remove('hidden');
-      const navKey = 'nav-' + tabId.replace('tab-', '');
-      document.getElementById(navKey).className = 'py-3 border-b-2 border-brand-500 text-white flex items-center gap-2';
-
-      if (tabId === 'tab-onboarding') loadOnboarding();
-      if (tabId === 'tab-handoff') loadHandoffs();
-      if (tabId === 'tab-audit') loadAuditTrail();
-      if (tabId === 'tab-search') executeSearch();
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bg = type === 'success' ? 'bg-emerald-950 border-emerald-500/50 text-emerald-200' :
+                 type === 'error' ? 'bg-rose-950 border-rose-500/50 text-rose-200' :
+                 'bg-brainSurface border-brainBorder text-slate-200';
+      toast.className = `p-3 rounded-xl border shadow-xl text-xs flex items-center gap-2 pointer-events-auto transition duration-300 ${bg}`;
+      toast.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-check' : type === 'error' ? 'fa-xmark' : 'fa-info'} text-xs"></i> <span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => { toast.remove(); }, 4000);
     }
 
-    function setSampleDiag(val) {
-      document.getElementById('diag-symptoms').value = val;
+    function navigateTab(tabId) {
+      brainState.activeTab = tabId;
+      document.getElementById('breadcrumb-section').innerText = tabId.replace('_', ' ');
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.className = 'nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-brainMuted hover:text-white hover:bg-brainSurface/60 transition';
+      });
+      const activeBtn = document.getElementById('nav-' + tabId);
+      if (activeBtn) {
+        activeBtn.className = 'nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-white bg-brainSurface border border-brainBorder transition';
+      }
+
+      ['overview', 'ask', 'kb', 'graph', 'diag', 'onboarding', 'handoff', 'memory', 'integrations'].forEach(sec => {
+        const el = document.getElementById('section-' + sec);
+        if (el) el.classList.add('hidden');
+      });
+
+      const targetSec = document.getElementById('section-' + tabId);
+      if (targetSec) targetSec.classList.remove('hidden');
+
+      if (tabId === 'kb') renderKnowledgeBase();
+      if (tabId === 'graph') renderInteractiveGraph();
+      if (tabId === 'onboarding') loadOnboarding();
+      if (tabId === 'handoff') loadHandoffs();
+      if (tabId === 'memory') loadMemories();
+      if (tabId === 'integrations') loadIntegrations();
     }
 
-    async function runDiagnosis() {
-      const btn = document.getElementById('btn-diag');
+    function toggleMobileSidebar() {
+      const sb = document.getElementById('sidebar');
+      sb.classList.toggle('hidden');
+    }
+
+    async function refreshAll() {
+      const icon = document.getElementById('btn-refresh-icon');
+      icon.classList.add('animate-spin');
+      try {
+        await Promise.all([
+          loadStatus(),
+          loadChunks(),
+          loadGraphData(),
+          loadMemories()
+        ]);
+        showToast('Base de conocimiento sincronizada', 'success');
+      } catch (err) {
+        showToast('Error sincronizando: ' + err.message, 'error');
+      } finally {
+        icon.classList.remove('animate-spin');
+      }
+    }
+
+    async function loadStatus() {
+      const res = await fetch('/api/status');
+      brainState.status = await res.json();
+      document.getElementById('kpi-docs-count').innerText = `${brainState.status.documents_indexed} Documentos`;
+      document.getElementById('kpi-chunks-count').innerText = `${brainState.status.chunks_indexed} Chunks`;
+      document.getElementById('kpi-ledger-blocks').innerText = `${brainState.status.audit_ledger_blocks} Bloques`;
+      document.getElementById('kpi-memory-count').innerText = `${brainState.status.memory_items_count} Items`;
+    }
+
+    async function loadChunks() {
+      const res = await fetch('/api/knowledge/chunks');
+      const data = await res.json();
+      brainState.chunks = data.chunks || [];
+    }
+
+    async function loadGraphData() {
+      const res = await fetch('/api/knowledge/graph');
+      brainState.graph = await res.json();
+    }
+
+    async function loadMemories() {
+      const res = await fetch('/api/memory/sessions');
+      const data = await res.json();
+      brainState.memories = data.memories || [];
+      const list = document.getElementById('memory-items-list');
+      if (list) {
+        list.innerHTML = '';
+        brainState.memories.forEach(m => {
+          list.innerHTML += `
+            <div class="p-3.5 rounded-xl bg-slate-950 border border-brainBorder space-y-1">
+              <div class="flex justify-between text-brainMuted text-[10px]">
+                <span class="text-teal-400 font-bold">${m.memory_id} &bull; ${m.category}</span>
+                <span>${m.timestamp}</span>
+              </div>
+              <p class="text-slate-200 text-xs font-sans">${m.content}</p>
+            </div>
+          `;
+        });
+      }
+    }
+
+    function renderKnowledgeBase() {
+      const container = document.getElementById('kb-chunks-list');
+      if (!container) return;
+      container.innerHTML = '';
+      brainState.chunks.forEach(c => {
+        container.innerHTML += `
+          <div class="p-4 rounded-xl bg-slate-950 border border-brainBorder space-y-1.5">
+            <div class="flex justify-between items-center text-[10px] text-brainMuted">
+              <span class="text-brainSecondary font-bold">${c.doc_id} &bull; ${c.section}</span>
+              <span class="text-emerald-400 truncate max-w-[200px]">Hash: ${c.chunk_hash}</span>
+            </div>
+            <h4 class="text-white font-bold font-sans text-xs">${c.title}</h4>
+            <p class="text-slate-300 font-sans text-xs">${c.content.slice(0, 240)}...</p>
+          </div>
+        `;
+      });
+    }
+
+    function fillAskQuery(text) {
+      document.getElementById('ask-query-input').value = text;
+      executeAskQuery();
+    }
+
+    async function executeAskQuery() {
+      const input = document.getElementById('ask-query-input');
+      const q = input.value.trim();
+      if (!q) return;
+
+      const btn = document.getElementById('btn-ask-submit');
+      btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Razonando...';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch('/api/brain/ask', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query: q, top_k: 3 })
+        });
+        const data = await res.json();
+
+        const container = document.getElementById('ask-response-container');
+        container.classList.remove('hidden');
+
+        if (!data.has_sufficient_information) {
+          container.innerHTML = `
+            <div class="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/40 text-xs space-y-2">
+              <div class="font-bold text-amber-400 flex items-center gap-2">
+                <i class="fa-solid fa-triangle-exclamation"></i> Información Insuficiente en la Base de Conocimiento
+              </div>
+              <p class="text-slate-200">${data.answer}</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = `
+          <div class="p-6 bg-slate-950 rounded-2xl border border-brainBorder space-y-4">
+            <div class="flex justify-between items-start gap-4">
+              <div>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-brainPrimary/20 text-purple-300 font-mono">
+                  Qwen 30B Local Grounded
+                </span>
+                <h3 class="text-sm font-bold text-white mt-1">Respuesta Fundamentada</h3>
+              </div>
+              <span class="font-mono text-[10px] text-cyan-400 font-bold">${data.latency_seconds}s latencia</span>
+            </div>
+
+            <p class="text-xs text-slate-200 whitespace-pre-line leading-relaxed">${data.answer}</p>
+
+            <div class="pt-3 border-t border-brainBorder space-y-2">
+              <span class="text-[11px] font-bold text-brainMuted uppercase tracking-wider block">
+                <i class="fa-solid fa-quote-left text-brainSecondary mr-1"></i> Citas y Evidencias Documentales:
+              </span>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                ${data.citations.map(c => `
+                  <div class="p-3 bg-brainSurface rounded-xl border border-brainBorder text-[11px] space-y-1">
+                    <div class="flex justify-between text-brainMuted font-mono text-[10px]">
+                      <span class="text-cyan-300 font-bold">${c.doc_id}</span>
+                      <span class="text-emerald-400">${c.chunk_hash.slice(0, 10)}...</span>
+                    </div>
+                    <div class="font-semibold text-slate-200">${c.section}</div>
+                    <p class="text-slate-400 italic">"${c.quote}"</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      } catch (err) {
+        showToast('Error en consulta: ' + err.message, 'error');
+      } finally {
+        btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Consultar';
+        btn.disabled = false;
+      }
+    }
+
+    function renderInteractiveGraph() {
+      const svg = document.getElementById('svg-knowledge-graph');
+      if (!svg || !brainState.graph) return;
+      svg.innerHTML = '';
+
+      const nodes = brainState.graph.nodes || [];
+      const edges = brainState.graph.edges || [];
+
+      // Draw Edges
+      edges.forEach(e => {
+        const sourceNode = nodes.find(n => n.id === e.source);
+        const targetNode = nodes.find(n => n.id === e.target);
+        if (sourceNode && targetNode) {
+          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          line.setAttribute('x1', sourceNode.x);
+          line.setAttribute('y1', sourceNode.y);
+          line.setAttribute('x2', targetNode.x);
+          line.setAttribute('y2', targetNode.y);
+          line.setAttribute('stroke', '#2E2A50');
+          line.setAttribute('stroke-width', '1.5');
+          line.setAttribute('stroke-dasharray', '4');
+          svg.appendChild(line);
+        }
+      });
+
+      // Draw Nodes
+      nodes.forEach(n => {
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('transform', `translate(${n.x}, ${n.y})`);
+        g.style.cursor = 'pointer';
+
+        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circle.setAttribute('r', n.type === 'CONCEPT' ? '22' : '18');
+        circle.setAttribute('fill', n.type === 'CONCEPT' ? '#8B5CF6' : n.type === 'INCIDENT' ? '#EF4444' : '#22D3EE');
+        circle.setAttribute('stroke', '#0B0B16');
+        circle.setAttribute('stroke-width', '2');
+        g.appendChild(circle);
+
+        const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        text.setAttribute('y', '32');
+        text.setAttribute('text-anchor', 'middle');
+        text.setAttribute('fill', '#F8FAFC');
+        text.setAttribute('font-size', '10');
+        text.setAttribute('font-family', 'Inter, sans-serif');
+        text.setAttribute('font-weight', 'bold');
+        text.textContent = n.label;
+        g.appendChild(text);
+
+        g.onclick = () => { showToast(`Entidad: ${n.label} (${n.category})`, 'info'); };
+        svg.appendChild(g);
+      });
+    }
+
+    async function executeDiagnosis() {
+      const btn = document.getElementById('btn-diag-exec');
       btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Razonando en Qwen 30B...';
       btn.disabled = true;
 
@@ -281,52 +697,42 @@
         });
         const d = await res.json();
 
-        const container = document.getElementById('diag-results-container');
-        container.classList.remove('hidden');
-        container.innerHTML = `
-          <div class="bg-slate-900/90 border border-brand-500/40 rounded-2xl p-6 space-y-4">
-            <div class="flex justify-between items-start gap-4">
+        const box = document.getElementById('diag-results-box');
+        box.classList.remove('hidden');
+        box.innerHTML = `
+          <div class="p-6 bg-slate-950 rounded-2xl border border-brainBorder space-y-4">
+            <div class="flex justify-between items-start">
               <div>
-                <span class="px-2 py-0.5 rounded text-[10px] font-bold ${
-                  d.severity === 'P0' ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30' : 'bg-amber-500/20 text-amber-300'
-                }">${d.severity}</span>
-                <span class="text-xs font-mono text-slate-400 ml-2">${d.diagnosis_id}</span>
-                <h3 class="text-base font-bold text-white mt-1">Diagnóstico Fundamentado para ${d.client}</h3>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold ${d.severity === 'P0' ? 'bg-rose-500/20 text-rose-300' : 'bg-amber-500/20 text-amber-300'} font-mono">${d.severity}</span>
+                <span class="text-xs font-mono text-brainMuted ml-2">${d.diagnosis_id}</span>
+                <h3 class="text-sm font-bold text-white mt-1">Diagnóstico Fundamentado para ${d.client}</h3>
               </div>
-              <div class="text-right">
-                <span class="text-xs font-mono text-accent-400 font-semibold">${(d.confidence_score * 100).toFixed(0)}% Confianza</span>
-                <div class="text-[10px] text-slate-400">Basado en SOPs citados</div>
-              </div>
+              <span class="text-emerald-400 font-mono text-xs font-bold">${(d.confidence_score * 100).toFixed(0)}% Confianza</span>
             </div>
 
-            <div class="space-y-2">
-              <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Pasos de Resolución Inmediata:</h4>
-              <ul class="space-y-1.5 text-xs text-slate-200">
-                ${d.recommended_actions.map(a => `<li class="flex items-start gap-2"><i class="fa-solid fa-angle-right text-brand-400 mt-0.5"></i> ${a}</li>`).join('')}
+            <div class="space-y-1.5 text-xs text-slate-200">
+              <span class="text-[11px] font-bold text-brainMuted uppercase tracking-wider block">Acciones Recomendadas:</span>
+              <ul class="space-y-1">
+                ${d.recommended_actions.map(a => `<li class="flex items-center gap-2"><i class="fa-solid fa-chevron-right text-cyan-400 text-[10px]"></i> ${a}</li>`).join('')}
               </ul>
             </div>
 
-            <div class="pt-3 border-t border-slate-800">
-              <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
-                <i class="fa-solid fa-quote-left text-brand-400"></i> Evidencias y Citaciones Exactas (Grounding):
-              </h4>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="pt-3 border-t border-brainBorder space-y-2">
+              <span class="text-[11px] font-bold text-brainMuted uppercase tracking-wider block">Citas Documentales:</span>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px]">
                 ${d.citations.map(c => `
-                  <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-[11px] space-y-1">
-                    <div class="flex justify-between text-slate-400 font-mono text-[10px]">
-                      <span class="text-brand-300 truncate">${c.doc_id}</span>
-                      <span class="text-emerald-400">${c.chunk_hash.slice(0, 10)}...</span>
-                    </div>
-                    <div class="font-medium text-slate-200">${c.section}</div>
-                    <div class="text-slate-400 italic">"${c.quote}"</div>
+                  <div class="p-2.5 bg-brainSurface rounded-lg border border-brainBorder">
+                    <div class="font-bold text-cyan-300">${c.doc_id} &bull; ${c.section}</div>
+                    <p class="text-slate-400 italic">"${c.quote}"</p>
                   </div>
                 `).join('')}
               </div>
             </div>
           </div>
         `;
+        showToast('Diagnóstico completado y sellado en Ledger', 'success');
       } catch (err) {
-        console.error('Diagnosis error:', err);
+        showToast('Error en diagnóstico: ' + err.message, 'error');
       } finally {
         btn.innerHTML = '<i class="fa-solid fa-play"></i> Diagnosticar con Evidencias';
         btn.disabled = false;
@@ -334,71 +740,59 @@
     }
 
     async function loadOnboarding() {
-      try {
-        const res = await fetch('/api/onboarding/TECH-042');
-        const data = await res.json();
-        
-        document.getElementById('onboarding-pct').innerText = `${data.progress_percentage}%`;
-        document.getElementById('onboarding-bar').style.width = `${data.progress_percentage}%`;
+      const res = await fetch('/api/onboarding/TECH-042');
+      const data = await res.json();
+      document.getElementById('onboarding-pct').innerText = `${data.progress_percentage}%`;
+      document.getElementById('onboarding-progress-bar').style.width = `${data.progress_percentage}%`;
 
-        const container = document.getElementById('curriculum-modules');
-        container.innerHTML = '';
-        data.modules.forEach(m => {
-          container.innerHTML += `
-            <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-2">
-              <div class="flex justify-between items-center">
-                <span class="font-semibold text-slate-200">${m.title}</span>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded ${
-                  m.status === 'COMPLETED' ? 'bg-emerald-500/20 text-emerald-300' :
-                  m.status === 'IN_PROGRESS' ? 'bg-brand-500/20 text-brand-300' : 'bg-slate-800 text-slate-400'
-                }">${m.status}</span>
-              </div>
-              <ul class="space-y-1 text-slate-400 text-[11px]">
-                ${m.tasks.map(t => `
-                  <li class="flex items-center gap-1.5">
-                    <i class="fa-solid ${t.done ? 'fa-square-check text-emerald-400' : 'fa-square text-slate-600'}"></i>
-                    <span class="${t.done ? 'line-through text-slate-500' : ''}">${t.desc}</span>
-                  </li>
-                `).join('')}
-              </ul>
+      const container = document.getElementById('onboarding-modules-container');
+      container.innerHTML = '';
+      data.modules.forEach(m => {
+        container.innerHTML += `
+          <div class="p-3 bg-slate-950 rounded-xl border border-brainBorder space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="font-semibold text-white">${m.title}</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded ${m.status === 'COMPLETED' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-purple-500/20 text-purple-300'} font-bold">${m.status}</span>
             </div>
-          `;
-        });
-      } catch (err) {
-        console.error('Error loading onboarding:', err);
-      }
+            <ul class="space-y-1 text-slate-400 text-[11px]">
+              ${m.tasks.map(t => `<li class="flex items-center gap-1.5"><i class="fa-solid ${t.done ? 'fa-check text-emerald-400' : 'fa-circle-dot text-slate-600'} text-[10px]"></i> <span class="${t.done ? 'line-through text-slate-500' : ''}">${t.desc}</span></li>`).join('')}
+            </ul>
+          </div>
+        `;
+      });
     }
 
-    async function validateKnowledge() {
-      const btn = document.getElementById('btn-validate');
+    async function evaluateOnboardingAnswer() {
+      const btn = document.getElementById('btn-quiz-eval');
       btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Evaluando...';
       btn.disabled = true;
 
-      const question = document.getElementById('quiz-question').value;
-      const technician_answer = document.getElementById('quiz-answer').value;
+      const q = document.getElementById('onboarding-quiz-q').value;
+      const a = document.getElementById('onboarding-quiz-a').value;
 
       try {
         const res = await fetch('/api/onboarding/validate', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ employee_id: 'TECH-042', question, technician_answer })
+          body: JSON.stringify({ employee_id: 'TECH-042', question: q, technician_answer: a })
         });
-        const d = await res.json();
+        const data = await res.json();
 
-        const box = document.getElementById('quiz-result-container');
+        const box = document.getElementById('quiz-eval-result');
         box.classList.remove('hidden');
         box.innerHTML = `
           <div class="flex justify-between items-center mb-1">
-            <span class="font-bold text-xs uppercase ${d.passed ? 'text-emerald-400' : 'text-amber-400'}">
-              <i class="fa-solid ${d.passed ? 'fa-check-circle' : 'fa-triangle-exclamation'} mr-1"></i>
-              ${d.passed ? 'Resultado: APROBADO' : 'Resultado: REQUIERE REPASO'}
+            <span class="font-bold text-xs uppercase ${data.passed ? 'text-emerald-400' : 'text-amber-400'}">
+              <i class="fa-solid ${data.passed ? 'fa-circle-check' : 'fa-triangle-exclamation'} mr-1"></i>
+              ${data.passed ? 'APROBADO' : 'REQUIERE REPASO'}
             </span>
-            <span class="font-mono text-[10px] text-slate-400">${d.source_model}</span>
+            <span class="font-mono text-[10px] text-slate-400">${data.source_model}</span>
           </div>
-          <div class="text-slate-300 whitespace-pre-line">${d.evaluation_report}</div>
+          <p class="text-slate-200 whitespace-pre-line leading-relaxed">${data.evaluation_report}</p>
         `;
+        showToast('Evaluación completada', 'success');
       } catch (err) {
-        console.error('Error validating knowledge:', err);
+        showToast('Error evaluando: ' + err.message, 'error');
       } finally {
         btn.innerHTML = '<i class="fa-solid fa-check-double"></i> Evaluar contra SOPs';
         btn.disabled = false;
@@ -406,106 +800,68 @@
     }
 
     async function loadHandoffs() {
-      try {
-        const res = await fetch('/api/handoff/history');
-        const history = await res.json();
-        const container = document.getElementById('handoff-content');
-
-        if (history.length === 0) {
-          container.innerHTML = '<div class="p-6 text-center text-slate-500 text-xs">No hay relevos registrados. Presiona "Sellar Relevo con Hash".</div>';
-          return;
-        }
-
-        container.innerHTML = '';
-        history.slice(-3).reverse().forEach(h => {
-          container.innerHTML += `
-            <div class="p-4 bg-slate-950 rounded-xl border border-slate-800 space-y-3 text-xs">
-              <div class="flex justify-between items-start">
-                <div>
-                  <span class="font-bold text-white">${h.handoff_id}</span>
-                  <p class="text-slate-400 text-[11px]">De: ${h.shift_lead} &rarr; A: ${h.target_shift}</p>
-                </div>
-                <div class="font-mono text-[10px] text-emerald-400">Hash: ${h.audit_hash.slice(0, 16)}...</div>
-              </div>
-              <div>
-                <h4 class="text-amber-400 font-semibold text-[11px]">Advertencias Críticas:</h4>
-                <ul class="list-disc list-inside text-slate-300 text-[11px]">
-                  ${h.critical_warnings.map(w => `<li>${w}</li>`).join('')}
-                </ul>
-              </div>
-            </div>
-          `;
-        });
-      } catch (err) {
-        console.error('Error loading handoffs:', err);
+      const res = await fetch('/api/handoff/history');
+      const history = await res.json();
+      const container = document.getElementById('handoff-history-container');
+      container.innerHTML = '';
+      if (history.length === 0) {
+        container.innerHTML = `<div class="p-8 text-center text-brainMuted text-xs border border-dashed border-brainBorder rounded-2xl">No hay relevos registrados. Haz clic en "Sellar Relevo con Hash".</div>`;
+        return;
       }
+
+      history.slice(-3).reverse().forEach(h => {
+        container.innerHTML += `
+          <div class="p-5 rounded-2xl bg-slate-950 border border-brainBorder space-y-3 text-xs">
+            <div class="flex justify-between items-start">
+              <div>
+                <span class="font-bold text-white text-sm font-mono">${h.handoff_id}</span>
+                <p class="text-brainMuted text-[11px]">De: ${h.shift_lead} &rarr; A: ${h.target_shift}</p>
+              </div>
+              <div class="font-mono text-[10px] text-emerald-400">Hash: ${h.audit_hash.slice(0, 16)}...</div>
+            </div>
+            <div class="space-y-1">
+              <span class="text-[11px] font-bold text-amber-400 block">Advertencias Críticas:</span>
+              <ul class="list-disc list-inside text-slate-300">
+                ${h.critical_warnings.map(w => `<li>${w}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        `;
+      });
     }
 
     async function generateShiftHandoff() {
       try {
         const res = await fetch('/api/handoff/generate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({}) });
         await res.json();
+        showToast('Relevo operacional sellado con hash SHA-256', 'success');
         loadHandoffs();
       } catch (err) {
-        console.error('Error generating handoff:', err);
+        showToast('Error generando relevo: ' + err.message, 'error');
       }
     }
 
-    async function executeSearch() {
-      const q = document.getElementById('search-input').value.trim() || 'Meraki DHCP pool';
-      try {
-        const res = await fetch('/api/knowledge/search', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ query: q, top_k: 4 })
-        });
-        const data = await res.json();
-        const container = document.getElementById('search-results-container');
-        container.innerHTML = '';
-
-        data.results.forEach(r => {
-          container.innerHTML += `
-            <div class="p-4 bg-slate-950 rounded-xl border border-slate-800 text-xs space-y-1.5">
-              <div class="flex justify-between font-mono text-[10px] text-slate-400">
-                <span class="text-brand-300 font-semibold">${r.chunk.doc_id} &bull; ${r.chunk.section}</span>
-                <span class="text-emerald-400">${r.chunk.chunk_hash.slice(0, 12)}...</span>
-              </div>
-              <h3 class="text-white font-bold">${r.chunk.title}</h3>
-              <p class="text-slate-300">${r.chunk.content.slice(0, 220)}...</p>
+    async function loadIntegrations() {
+      const res = await fetch('/api/integrations');
+      const data = await res.json();
+      const container = document.getElementById('brain-integrations-list');
+      container.innerHTML = '';
+      data.integrations.forEach(it => {
+        container.innerHTML += `
+          <div class="p-4 rounded-xl bg-slate-950 border border-brainBorder space-y-2 text-xs">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-white">${it.name}</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold ${it.status.includes('ACTIVE') || it.status.includes('READY') ? 'bg-emerald-500/20 text-emerald-300' : 'bg-purple-500/20 text-purple-300'}">${it.status}</span>
             </div>
-          `;
-        });
-      } catch (err) {
-        console.error('Search error:', err);
-      }
+            <p class="text-brainMuted text-[11px]">${it.description}</p>
+            <div class="text-[10px] font-mono text-slate-400">Modo: ${it.mode}</div>
+          </div>
+        `;
+      });
     }
 
-    async function loadAuditTrail() {
-      try {
-        const res = await fetch('/api/audit-trail');
-        const data = await res.json();
-        const container = document.getElementById('audit-blocks-list');
-        container.innerHTML = '';
-
-        data.blocks.slice(-8).reverse().forEach(b => {
-          container.innerHTML += `
-            <div class="p-2 border-b border-slate-800/80 flex flex-col gap-0.5">
-              <div class="flex justify-between text-slate-400 text-[10px]">
-                <span class="text-brand-400 font-semibold">Bloque #${b.index} [${b.event_type}]</span>
-                <span>${b.timestamp.split('T')[1].slice(0, 8)} UTC</span>
-              </div>
-              <div class="text-slate-300 truncate">Actor: <span class="text-white">${b.actor}</span></div>
-              <div class="text-emerald-400/90 truncate text-[10px]">Hash: ${b.hash}</div>
-            </div>
-          `;
-        });
-      } catch (err) {
-        console.error('Audit error:', err);
-      }
-    }
-
-    // Load initial
-    switchTab('tab-diagnostics');
+    // Initial boot
+    refreshAll();
   </script>
 </body>
 </html>
